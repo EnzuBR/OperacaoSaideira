@@ -2,6 +2,10 @@
 
 Churrasco na laje, do pôr do sol ao amanhecer. Você é o anfitrião: mantenha a cerveja gelada e a carne no ponto enquanto o tio quer só mais uma, a tia puxa conversa, o cunhado dá palpite, o cachorro rouba espetinho e a vizinha reclama do som. Para uma ou duas pessoas no mesmo computador.
 
+### [Baixar para Windows](https://github.com/EnzuBR/OperacaoSaideira/releases/latest/download/OperacaoSaideira-Windows.zip)
+
+São 47 MB, em zip. Descompacte e abra `OperacaoSaideira.exe`; não precisa instalar. O jogo ainda não tem assinatura digital, então o Windows pode mostrar um aviso na primeira vez: clique em **Mais informações** e depois em **Executar assim mesmo**.
+
 **Autor:** Enzo Provenza Trivellato Ristori  
 **Código-fonte:** [github.com/EnzuBR/OperacaoSaideira](https://github.com/EnzuBR/OperacaoSaideira)
 
