@@ -51,6 +51,7 @@ func redecorate(turn: int, trouble: String) -> void:
 	($Chao/Tapete as Rug).tile = "caquinho" if turn % 2 == 0 else "ladrilho"
 	var words: String = "hexa" if cup else ["uma", "laje", "fiado", "som"][turn % 4]
 	($Parede/Frase as Sprite2D).texture = load("res://art/enfeites/frase_%s.png" % words)
+	($Planta/Sprite as Sprite2D).texture = load("res://art/coisas/%s.png" % ["espada", "costela_de_adao", "arbusto"][turn % 3])
 	if trouble == "festa_crianca":
 		($Mureta/Baloes as Balloons).count = 7
 

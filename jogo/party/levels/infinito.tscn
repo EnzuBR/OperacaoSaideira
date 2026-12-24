@@ -154,7 +154,7 @@ position = Vector2(150, 316)
 [node name="Petiscos" parent="." instance=ExtResource("13")]
 position = Vector2(330, 334)
 
-[node name="Espada" parent="." instance=ExtResource("14")]
+[node name="Planta" parent="." instance=ExtResource("14")]
 position = Vector2(606, 336)
 
 [node name="Primavera" parent="." instance=ExtResource("15")]

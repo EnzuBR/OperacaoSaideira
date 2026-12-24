@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" path="res://party/pieces/samba.tscn" id="11"]
 [ext_resource type="PackedScene" path="res://party/pieces/table.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://party/pieces/snacks.tscn" id="13"]
-[ext_resource type="PackedScene" path="res://party/pieces/plant_sword.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://party/pieces/plant_monstera.tscn" id="14"]
 [ext_resource type="PackedScene" path="res://party/pieces/plant_bush.tscn" id="15"]
 [ext_resource type="PackedScene" path="res://party/pieces/chair.tscn" id="16"]
 [ext_resource type="PackedScene" path="res://party/pieces/spot.tscn" id="17"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" path="res://art/enfeites/frase_uma.png" id="e2"]
 [ext_resource type="Script" path="res://party/pieces/balloons.gd" id="e3"]
 [ext_resource type="Texture2D" path="res://art/enfeites/vasos.png" id="e4"]
+[ext_resource type="Texture2D" path="res://art/coisas/banquinho.png" id="e5"]
 
 [node name="Fase6" type="Node2D"]
 script = ExtResource("1")
@@ -120,6 +121,12 @@ centered = false
 region_enabled = true
 region_rect = Rect2(24, 0, 24, 30)
 
+[node name="Banquinho" type="Sprite2D" parent="Mureta"]
+position = Vector2(284.6667, 82)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e5")
+centered = false
+
 [node name="Vizinha" parent="." instance=ExtResource("3")]
 position = Vector2(54, 56)
 
@@ -160,7 +167,7 @@ position = Vector2(120, 322)
 [node name="Petiscos" parent="." instance=ExtResource("13")]
 position = Vector2(290, 334)
 
-[node name="Espada" parent="." instance=ExtResource("14")]
+[node name="Costela" parent="." instance=ExtResource("14")]
 position = Vector2(606, 330)
 
 [node name="Primavera" parent="." instance=ExtResource("15")]

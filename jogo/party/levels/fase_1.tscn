@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" path="res://art/enfeites/placa_gelo.png" id="e5"]
 [ext_resource type="Texture2D" path="res://art/coisas/cimento.png" id="e6"]
 [ext_resource type="Texture2D" path="res://art/enfeites/vasos.png" id="e7"]
+[ext_resource type="PackedScene" path="res://party/pieces/plant_monstera.tscn" id="e8"]
 
 [node name="Fase1" type="Node2D"]
 script = ExtResource("1")
@@ -180,7 +181,7 @@ position = Vector2(34, 124)
 [node name="Primavera" parent="." instance=ExtResource("9")]
 position = Vector2(548, 120)
 
-[node name="Espada2" parent="." instance=ExtResource("8")]
+[node name="Costela" parent="." instance=ExtResource("e8")]
 position = Vector2(36, 336)
 
 [node name="Engradado" parent="." instance=ExtResource("10")]

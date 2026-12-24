@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfb28gn2sms2p"
-path="res://.godot/imported/costela.png-a300a6bee410e16f45c9dd80d92b678d.ctex"
+uid="uid://ocbmnr40dxpe"
+path="res://.godot/imported/costela_de_adao.png-ea734b311357732b1e2a63353800c08d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/coisas/costela.png"
-dest_files=["res://.godot/imported/costela.png-a300a6bee410e16f45c9dd80d92b678d.ctex"]
+source_file="res://art/coisas/costela_de_adao.png"
+dest_files=["res://.godot/imported/costela_de_adao.png-ea734b311357732b1e2a63353800c08d.ctex"]
 
 [params]
 

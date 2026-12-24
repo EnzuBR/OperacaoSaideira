@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" path="res://art/enfeites/frase_hexa.png" id="e3"]
 [ext_resource type="Texture2D" path="res://art/enfeites/bandeira.png" id="e4"]
 [ext_resource type="Texture2D" path="res://art/enfeites/vasos.png" id="e5"]
+[ext_resource type="Texture2D" path="res://art/coisas/banquinho.png" id="e6"]
 
 [node name="Fase4" type="Node2D"]
 script = ExtResource("1")
@@ -98,6 +99,12 @@ centered = false
 position = Vector2(20, 31.3333)
 scale = Vector2(0.666667, 0.666667)
 texture = ExtResource("e4")
+centered = false
+
+[node name="Banquinho" type="Sprite2D" parent="Parede"]
+position = Vector2(253.3333, 82)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e6")
 centered = false
 
 [node name="Mureta" type="Node2D" parent="."]

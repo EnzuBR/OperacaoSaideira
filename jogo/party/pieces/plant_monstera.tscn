@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/coisas/costela_de_adao.png" id="1"]
+
+[sub_resource type="RectangleShape2D" id="forma_1"]
+size = Vector2(16, 8)
+
+[node name="CostelaDeAdao" type="StaticBody2D" groups=["solido"]]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-36, -90)
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("forma_1")
