@@ -43,6 +43,18 @@ extends Node2D
 @export_multiline var agenda := ""
 
 
+## No "Só mais uma", cada rodada parece outra laje. Troca só enfeite: os móveis ficam onde estão.
+func redecorate(turn: int, trouble: String) -> void:
+	var cup := trouble == "classico"
+	ground = ["cimento", "ceramica", "claro"][turn % 3]
+	flags = "copa" if cup else "junina"
+	($Chao/Tapete as Rug).tile = "caquinho" if turn % 2 == 0 else "ladrilho"
+	var words: String = "hexa" if cup else ["uma", "laje", "fiado", "som"][turn % 4]
+	($Parede/Frase as Sprite2D).texture = load("res://art/enfeites/frase_%s.png" % words)
+	if trouble == "festa_crianca":
+		($Mureta/Baloes as Balloons).count = 7
+
+
 func door() -> Vector2:
 	return $Porta.global_position
 

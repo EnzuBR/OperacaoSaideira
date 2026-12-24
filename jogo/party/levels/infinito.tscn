@@ -28,6 +28,7 @@ script = ExtResource("1")
 y_sort_enabled = true
 number = 7
 ground = "cimento"
+neon = false
 hour_start = 20.0
 hour_end = 27.0
 seconds = 80.0
@@ -68,7 +69,7 @@ size = Vector2(73.3333, 22.6667)
 count = 22
 luck = 7
 
-[node name="Caquinho1" type="Node2D" parent="Chao"]
+[node name="Tapete" type="Node2D" parent="Chao"]
 position = Vector2(222, 196)
 script = ExtResource("2")
 size = Vector2(180, 92)

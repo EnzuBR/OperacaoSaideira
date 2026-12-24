@@ -104,6 +104,8 @@ func _ready() -> void:
 			mods.calm()
 	level = (load(Game.level_scene()) as PackedScene).instantiate()
 	cast.add_child(level)
+	if Game.run != null:
+		level.redecorate(Game.run.round_number - 1, Game.run.trouble)
 	backdrop.adopt(level)
 	grid.build(level.solids(), FLOOR)
 	for i in Game.players:
