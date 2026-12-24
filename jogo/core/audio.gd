@@ -175,6 +175,12 @@ func stop_loops() -> void:
 		_loops[id].on = false
 
 
+## Silêncio na hora, para fechar o jogo.
+func hush() -> void:
+	for player: AudioStreamPlayer in find_children("*", "AudioStreamPlayer", false, false):
+		player.stop()
+
+
 # --- interno --------------------------------------------------------------
 
 func _load_music(id: String) -> AudioStream:

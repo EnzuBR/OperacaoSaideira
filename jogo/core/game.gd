@@ -36,9 +36,22 @@ var _frozen := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().auto_accept_quit = false
 	_curtain = Curtain.new()
 	add_child(_curtain)
 	add_child(Toast.new())
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		leave()
+
+
+## Fecha o jogo. O som para um instante antes: sair com a música tocando deixa erro no registro.
+func leave() -> void:
+	Audio.hush()
+	await get_tree().create_timer(0.08, true, false, true).timeout
+	get_tree().quit()
 
 
 ## Troca de tela por trás da espuma.
