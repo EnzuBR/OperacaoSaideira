@@ -18,6 +18,8 @@ static var _aloud: Array[Speech] = []
 var text := ""
 var seconds := 2.0
 var color := Ui.INK
+## É uma dica: perde a graça assim que a pessoa faz o que ela diz.
+var hint := false
 
 var _age := 0.0
 var _lines: PackedStringArray
@@ -26,6 +28,12 @@ var _size := Vector2.ZERO
 var _lift := -1.0
 ## Onde está na tela, em pixels.
 var _box := Rect2()
+
+
+static func cut_hints() -> void:
+	for speech in _aloud:
+		if speech.hint:
+			speech.seconds = minf(speech.seconds, speech._age + 0.12)
 
 
 func _enter_tree() -> void:

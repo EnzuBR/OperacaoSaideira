@@ -54,6 +54,7 @@ func heard(verb: String) -> void:
 	if verb == "SERVED" or (verb != "SERVE" and CYCLE.has(verb)):
 		_lost = 0.0
 		_next_word = SPEAK
+		Speech.cut_hints()
 	if verb == "SERVED":
 		_serves += 1
 		if _serves == 9:

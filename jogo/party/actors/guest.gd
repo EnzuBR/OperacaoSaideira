@@ -395,8 +395,11 @@ func on_shove(player: Player, way: Vector2) -> void:
 
 ## Conversa de convidado é tempero: com três balões na tela, os outros ficam quietos.
 func bark(id: String, seconds: float = 2.0) -> void:
-	if id in ["BARK_LEAVE", "BARK_YOURS", "BARK_WARM"] or id.begins_with("HINT_") or party.talkers() < 3:
+	var hint := id.begins_with("HINT_")
+	if hint or id in ["BARK_LEAVE", "BARK_YOURS", "BARK_WARM"] or party.talkers() < 3:
 		super(id, seconds)
+		if hint and talking():
+			_speech.hint = true
 
 
 ## Com um pedido no caminho, a fala sobe um andar.
