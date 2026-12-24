@@ -1,0 +1,108 @@
+# Operação Saideira: design
+
+Descreve o jogo que está em `jogo/` (Godot 4.7.2). Os números de cada fase moram na própria cena, em `jogo/party/levels/`, e se ajustam no Inspector; aqui fica a ideia por trás deles.
+
+## Em uma frase
+
+Você é o anfitrião de um churrasco na laje e precisa manter a cerveja gelada, a carne no ponto e os convidados felizes do pôr do sol ao amanhecer, sozinho ou em dupla, enquanto tudo dá errado ao mesmo tempo.
+
+## Pilares
+
+1. **Correria cômica.** Tarefas simples que colidem. O erro tem que ser engraçado antes de ser punição.
+2. **A garrafa é a vida.** Não existe barra de vida. Existe um número finito de cascos, e tudo o que dá errado custa um.
+3. **Cada objeto da laje serve para alguma coisa.** Isopor, churrasqueira, caixa de som, TV, varal: nada é só enfeite no caminho.
+4. **Brasil de verdade, legível para quem é de fora.** As piadas são locais; as regras se entendem por ícone.
+
+## Ciclo do casco
+
+```
+CESTA (sobe cheia, quente) > ISOPOR (gela) > CONVIDADO (bebe) > CASCO no chão > CESTA (desce vazia)
+```
+
+- O anfitrião carrega até 3 coisas, equilibradas acima da cabeça. A pilha balança.
+- Garrafa gelada fora do isopor esquenta aos poucos. Servir rápido vale mais.
+- Convidado que cansa de esperar vai embora **levando uma garrafa debaixo do braço**: um casco a menos. Se não houver nenhuma dando sopa, ele vai buscar na pilha do anfitrião. Servir quem está saindo ainda traz a pessoa de volta.
+- Garrafa que cai quebra e vira caco com poça: um casco a menos e um lugar para escorregar.
+- Sem casco, não tem festa: a fase acaba.
+
+A soma das garrafas espalhadas pela laje é sempre igual ao número do placar. Quem some com uma chama `lose_casco`, em `party.gd`, e os testes conferem a conta a cada quadro.
+
+**Sem beco sem saída.** Mãos cheias nunca podem travar a partida. Com cerveja quente na mão e isopor lotado, a ação troca uma pela outra. Com casco na mão e cesta lotada, também.
+
+## Verbos
+
+| Verbo | Para que serve |
+| --- | --- |
+| Andar | Desviar é o jogo. O corpo colide pelos pés. |
+| Ação | Pega, larga, serve, conserta. Segurar repete, então dá para sair coletando. |
+| Arrancada | Escapa do tio, tira o cunhado do lugar, recupera o casco de quem ia levando. Bater em alguém derruba o que está no topo da pilha. |
+| Arremesso | Joga o item do topo. Quem pega no ar salva a garrafa; se ninguém pega, quebra. Pedido entregue no arremesso vale mais. |
+
+Item derrubado voa para cima antes de cair. Quem chega embaixo a tempo pega de volta ("SALVOU!").
+
+## Quem atrapalha
+
+| Quem | O que faz | Como resolver |
+| --- | --- | --- |
+| **Tio do "só mais uma"** | Persegue cerveja gelada na sua mão e toma uma | Arrancada, ou dar uma para ele sossegar |
+| **Tia do "já vai?"** | Segura você numa conversa | Balançar o direcional, entregar comida, ou a dupla solta |
+| **Cunhado palpiteiro** | Mexe na grelha (queima rápido), abre o isopor, troca a música | Esbarrar nele ou dar uma cerveja |
+| **Caramelo** | Rouba carne da grelha ou da mão | Fazer carinho, ou jogar carne queimada para ele |
+| **Trenzinho** | Fila de convidados dançando que atravessa a laje, puxa quem encontra e não para nem para beber | Servir andando ou arremessar |
+
+## Confusões
+
+| Evento | Aviso | Se resolver | Se ignorar |
+| --- | --- | --- | --- |
+| **Chuva** | Vento, roupa balançando, trovão | Lona puxada: laje seca | Brasa apaga, poças por toda parte |
+| **Gol** | Convidados correm para a TV | Bombril na antena: GOL, todo mundo feliz e com sede | Convidados irritados |
+| **Vizinha** | Janela acende, "ABAIXA ESSE SOM!" | Abaixar o som ou levar um espetinho para ela | Balde d'água na brasa |
+
+Nos últimos 30 segundos de toda fase é a **saideira**: todos pedem ao mesmo tempo e cada entrega vale o dobro.
+
+## A noite toda
+
+| Fase | Hora | Ideia nova | Estrelas para abrir |
+| --- | --- | --- | ---: |
+| 1. Esquenta | 17h30 | Ciclo do casco, com o tio no final | 0 |
+| 2. Acende a brasa | 19h00 | Churrasqueira e Caramelo | 1 |
+| 3. Casa cheia | 20h30 | Tia, cunhado e trenzinho | 3 |
+| 4. Final do campeonato | 21h45 | TV e gol | 5 |
+| 5. Abaixa esse som | 22h30 | Duas lajes ligadas por uma tábua, e a vizinha | 7 |
+| 6. A última, mesmo | 00h00 | Temporal e amanhecer, com tudo junto | 9 |
+
+Chegar ao fim já vale uma estrela; as outras duas vêm da pontuação. A primeira fase só começa a contar o tempo depois da primeira entrega.
+
+## Só mais uma
+
+Rodadas de 80 segundos, com os cascos passando de uma para a outra.
+
+- **Meta de pontos** por rodada, que sobe sempre no mesmo passo. É ela que encerra a partida: sem a meta, dava para sobreviver para sempre segurando as garrafas na mão.
+- Vencida a rodada, chegam 2 cascos e o jogador escolhe **uma de três ajudas**, já sabendo qual **encrenca** vem a seguir.
+- A lotação cresce e a paciência encurta a cada rodada.
+- Partida jogada no modo tranquilo guarda recorde em casa, mas não disputa o placar mundial.
+
+## Dificuldade
+
+Os números foram ajustados com robôs que usam os mesmos botões de uma pessoa, em três níveis de habilidade, dezenas de partidas por fase. O alvo:
+
+- Quem está aprendendo termina as duas primeiras fases sempre e pode perder a partir da terceira.
+- A segunda estrela é o resultado de um jogo regular; a terceira pede sequência alta e saideira bem aproveitada.
+- No modo sem fim, o robô mais fraco para perto da rodada 6 e o mais forte perto da 9.
+
+## Som
+
+O pagode tem cinco faixas gravadas no mesmo andamento (104 batidas por minuto) e tocadas em sincronia. A festa esquenta e as faixas entram uma a uma; a batucada completa só aparece na saideira. Luzes, dança e balanço dos personagens seguem a mesma batida. Quando o cunhado mexe na caixa de som, entra a sofrência.
+
+Os personagens falam enrolado, em sílabas sem idioma, para a piada funcionar em qualquer língua.
+
+## Tela
+
+- Resolução interna de 640 x 360. Cresce de inteiro em inteiro quando cabe e estica quando a borda desperdiçaria a janela.
+- Personagem adulto tem cerca de 48 px de altura, e tudo está na mesma grade de pixel.
+- Câmera fixa, laje inteira visível, para funcionar em dupla.
+- O placar fica sobre o céu, nunca sobre a área jogável.
+
+## Steam
+
+`core/platform.gd` é o único arquivo que conversa com a loja. Sem a Steam, conquistas e recordes ficam no computador. Para ligar de verdade faltam o App ID e a extensão GodotSteam.

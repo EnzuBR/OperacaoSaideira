@@ -1,50 +1,73 @@
-# Operação Saideira: Churrasco na Laje
+# Operação Saideira
 
-Jogo 2D de coleta e entrega, com visual em pixel art, ambientado em um churrasco na laje.
+Churrasco na laje, do pôr do sol ao amanhecer. Você é o anfitrião: mantenha a cerveja gelada e a carne no ponto enquanto o tio quer só mais uma, a tia puxa conversa, o cunhado dá palpite, o cachorro rouba espetinho e a vizinha reclama do som. Para uma ou duas pessoas no mesmo computador.
 
 **Autor:** Enzo Provenza Trivellato Ristori  
-**Código-fonte:** [github.com/EnzuBR/introUnity](https://github.com/EnzuBR/introUnity)
+**Código-fonte:** [github.com/EnzuBR/OperacaoSaideira](https://github.com/EnzuBR/OperacaoSaideira)
+
+![A festa na terceira fase, com trenzinho atravessando a laje](docs/imagens/casa-cheia.png)
 
 ## Como jogar
 
-Controle o personagem destacado, recolha as garrafas e leve-as ao **isopor no canto superior direito**. Basta encostar nas garrafas para coletar e se aproximar do isopor para entregar automaticamente.
+A festa tem um número contado de garrafas, os cascos. Pegue uma gelada no isopor, sirva quem está pedindo, recolha o casco vazio e devolva na cesta. O bar lá embaixo troca por uma cheia, que sobe quente e precisa gelar de novo.
 
-Você pode carregar **até 3 garrafas por viagem**. Quando estiver com três, volte ao isopor; as garrafas que ficaram no chão continuam disponíveis. Para concluir uma fase, é necessário entregar todas as garrafas dentro do tempo.
+- Quem cansa de esperar vai embora com uma garrafa debaixo do braço.
+- Garrafa que cai quebra, mas dá para salvar no ar chegando embaixo a tempo.
+- Quando os cascos acabam, a festa acaba.
+- Nos últimos 30 segundos é a saideira: todo mundo pede e tudo vale o dobro.
 
-| Fase | Garrafas para entregar | Tempo | Convidados | Poças |
-| --- | ---: | ---: | ---: | ---: |
-| 1 | 6 | 30 segundos | 2 | 0 |
-| 2 | 9 | 35 segundos | 3 | 2 |
-| 3 | 12 | 40 segundos | 4 | 4 |
+**A noite toda** tem seis fases, cada uma com uma confusão nova: churrasqueira, tia e cunhado, final do campeonato na TV, vizinha e, por fim, um temporal com todo mundo junto. As estrelas ganhas abrem as próximas.
 
-Você tem **3 vidas**. Cada esbarrão em um convidado tira uma vida; após o dano, há 1,6 segundo de proteção. O tempo ou as vidas acabarem causa derrota. Depois de uma derrota, você pode repetir a mesma fase. Depois de uma vitória, pode avançar; entregar tudo na terceira fase conclui a campanha.
-
-Os convidados dançarinos patrulham a laje. Os de camisa mostarda também patrulham, mas passam a seguir você quando está perto e à vista. As poças reduzem sua velocidade enquanto você passa por elas. Use as passagens entre as mesas, o isopor, a churrasqueira e a caixa de som para desviar. Os convidados ficam mais rápidos nas fases seguintes.
-
-O resultado mostra o tempo gasto na fase e, ao concluir a campanha, o tempo total das três fases. Voltar ao menu e começar novamente inicia a primeira fase.
+**Só mais uma** é o modo sem fim, liberado depois da terceira fase. A meta de pontos sobe a cada rodada. Entre uma e outra, você escolhe uma de três ajudas e descobre qual é a próxima encrenca.
 
 ## Controles
 
-| Ação | Teclado e mouse | Controle Xbox |
-| --- | --- | --- |
-| Mover | WASD ou setas | Analógico esquerdo ou direcional |
-| Navegar nos menus | Mouse ou setas | Analógico ou direcional |
-| Confirmar nos menus | Clique ou Enter | A |
-| Pausar ou continuar | Esc | Start |
-| Ligar ou desligar o som | M | — |
-| Coletar e entregar | Automático por proximidade | Automático por proximidade |
+| | Sozinho | Dupla, lado esquerdo | Dupla, lado direito | Controle |
+| --- | --- | --- | --- | --- |
+| Andar | WASD ou setas | WASD | Setas | Analógico ou direcional |
+| Pegar, servir, consertar | Espaço, E ou Z | Espaço ou E | Enter ou Num 0 | A |
+| Arrancada | Shift ou X | Shift | Shift direito ou Num . | B ou RB |
+| Jogar o que está na mão | Q, F ou C | Q ou F | Ponto ou Num Enter | X ou LB |
+| Pausar | Esc | Esc | Esc | Start |
 
-## Abrir e compilar
+As teclas podem ser trocadas em **Opções**. Ali também ficam o modo tranquilo, com mais folga nos tempos, e os ajustes de som, tremor de tela e idioma (português e inglês).
 
-1. Abra a pasta do projeto pelo Unity Hub com o **Unity 6000.3.26f1** e o módulo **WebGL Build Support** instalado.
-2. Abra a cena `Assets/Saideira/Scenes/Laje.unity` e pressione **Play** para jogar no editor.
-3. Em **File > Build Profiles**, selecione a plataforma **Web** e gere uma compilação em `Builds/WebGL`. A cena da laje já está configurada para a compilação.
-4. Para publicar no itch.io, compacte o conteúdo de `Builds/WebGL`, mantendo `index.html` na raiz do ZIP, e envie como um jogo HTML.
+## Abrir e exportar
 
-## Créditos e referências
+O jogo é feito em **Godot 4.7.2**. Abra `jogo/project.godot` no editor e pressione F5.
 
-- Base de aprendizado: [Tutorial — Introdução Rápida da disciplina](https://slender-ceder-1da.notion.site/Tutorial-Introdu-o-R-pida-1a6d1ae1773780a7a59cf823a8b599ec).
-- Referência técnica: [Documentação oficial do Unity](https://docs.unity3d.com/).
-- **Tiny5:** The Tiny5 Project Authors, copyright 2022–2024. [Projeto da fonte](https://github.com/Gissio/font_tiny5). Licença SIL Open Font License 1.1 em `Assets/Saideira/Fonts/Tiny5-OFL.txt`.
-- **Chakra Petch:** The Chakra Petch Project Authors, copyright 2018. [Projeto da fonte](https://github.com/m4rc1e/Chakra-Petch.git). Licença SIL Open Font License 1.1 em `Assets/Saideira/Fonts/ChakraPetch-OFL.txt`.
-- Arte e áudio produzidos para este projeto, sem músicas ou samples externos.
+As exportações para Windows, Linux e navegador já estão configuradas em **Projeto > Exportar**. Pela linha de comando:
+
+```
+godot --headless --path jogo --import
+godot --headless --path jogo --export-release Windows
+godot --headless --path jogo --export-release Web
+```
+
+Os arquivos saem em `jogo/build/`.
+
+## Testes
+
+```
+godot --headless --path jogo res://tests/check.tscn
+godot --headless --path jogo --fixed-fps 60 res://tests/play.tscn -- level=2 players=2 skill=0.6 seed=7
+```
+
+O primeiro confere se todos os scripts e cenas abrem. O segundo põe robôs para jogar uma fase inteira, conta as garrafas a cada quadro e resume a partida em uma linha.
+
+## Pastas
+
+| Pasta | O que tem |
+| --- | --- |
+| `jogo/` | O projeto do Godot |
+| `docs/design.md` | Regras, personagens e o motivo das escolhas |
+| `Assets/`, `Packages/`, `ProjectSettings/` | A primeira versão, feita em Unity 6000.3.26f1 para a disciplina Jogos Digitais |
+
+## Créditos
+
+- **Jersey 10:** The Soft Type Project Authors. Licença SIL Open Font License 1.1 em `jogo/fonts/Jersey10-OFL.txt`.
+- **Shrikhand:** Jonny Pinhorn. Licença SIL Open Font License 1.1. Usada só para desenhar o logotipo.
+- **Godot Engine:** Juan Linietsky, Ariel Manzur e colaboradores. Licença MIT.
+- Arte, música e efeitos produzidos para este projeto, sem amostras externas.
+
+Na versão em Unity: **Tiny5** (The Tiny5 Project Authors) e **Chakra Petch** (The Chakra Petch Project Authors), ambas SIL OFL 1.1, com as licenças em `Assets/Saideira/Fonts/`, e o [tutorial da disciplina](https://slender-ceder-1da.notion.site/Tutorial-Introdu-o-R-pida-1a6d1ae1773780a7a59cf823a8b599ec) como base de aprendizado.
