@@ -460,7 +460,8 @@ func guest_quit(guest: Guest) -> void:
 	stats.quit += 1
 	break_combo()
 	Audio.play("desistiu")
-	fx.word(guest.position + Vector2(0, -66), tr("QUIT"), Ui.CORAL)
+	# No pé: em cima da cabeça já estão o balão e o que a pessoa fala.
+	fx.word(guest.position + Vector2(0, 20), tr("QUIT"), Ui.CORAL)
 	used("QUIT")
 
 

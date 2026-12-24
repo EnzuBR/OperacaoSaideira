@@ -162,7 +162,7 @@ func key_name(code: int) -> String:
 		KEY_SHIFT: return "Shift"
 		RIGHT_SHIFT: return tr("KEY_RSHIFT")
 		KEY_ENTER: return "Enter"
-		KEY_PERIOD: return "."
+		KEY_PERIOD: return tr("KEY_DOT")
 		KEY_KP_0: return "Num 0"
 	# O navegador não sabe dizer qual letra está em cada posição do teclado.
 	var knows := not DisplayServer.get_name() in ["headless", "web"]

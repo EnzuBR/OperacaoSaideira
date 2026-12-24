@@ -30,7 +30,7 @@ const TROUBLE_CAST := {
 	"dois_cunhados": ["atores/cunhado 3", "coisas/grelha_acesa", "atores/cunhado 3"],
 	"trenzinho": ["atores/conv_1 7", "atores/conv_5 7", "atores/conv_3 7", "atores/conv_9 7"],
 }
-const BOX := Rect2(180, 88, 600, 352)
+const BOX := Rect2(158, 88, 644, 352)
 
 var party: Party
 
@@ -109,7 +109,7 @@ func _draw() -> void:
 	if Game.run != null:
 		Ui.small(self, Vector2(Ui.MIDDLE, y + 5), tr("QUOTA_ROUND") % party.quota, Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
 	_draw_pictures(box.position.y + 232.0)
-	draw_rect(Rect2(210, box.position.y + 246, 540, 2), Ui.LINE)
+	draw_rect(Rect2(box.position.x + 30, box.position.y + 246, box.size.x - 60, 2), Ui.LINE)
 	for i in party.players.size():
 		_draw_controls(box.position.y + (268 if party.players.size() == 1 else 256) + i * 30, i)
 	if fposmod(_age, 1.0) < 0.7:
@@ -144,10 +144,12 @@ func _draw_controls(y: float, player: int) -> void:
 			Controls.key_name(Controls.keys("left", "up")[0]), Controls.key_name(Controls.keys("left", "left")[0]),
 			Controls.key_name(Controls.keys("left", "down")[0]), Controls.key_name(Controls.keys("left", "right")[0])]
 	var pairs := [[moves, "DO_MOVE"], [Controls.label(player, "act"), "DO_ACT"], [Controls.label(player, "dash"), "DO_DASH"], [Controls.label(player, "throw"), "DO_THROW"]]
-	var width := 22.0 - 16.0
+	var width := 22.0
 	for pair: Array in pairs:
-		width += Ui.key_width(pair[0]) + 6.0 + Ui.small_width(tr(pair[1])) + 16.0
-	var x := roundf(Ui.MIDDLE - width / 2.0)
+		width += Ui.key_width(pair[0]) + 6.0 + Ui.small_width(tr(pair[1]))
+	# Tecla de nome comprido aperta as outras em vez de sair da ficha.
+	var gap := clampf(floorf((BOX.size.x - 44.0 - width) / 3.0), 6.0, 16.0)
+	var x := roundf(Ui.MIDDLE - (width + gap * 3.0) / 2.0)
 	draw_circle(Vector2(x + 7, y + 11), 7.0, Ui.INK)
 	draw_circle(Vector2(x + 7, y + 11), 5.0, Ui.PLAYER[player])
 	x += 22.0
@@ -155,4 +157,4 @@ func _draw_controls(y: float, player: int) -> void:
 		x += Ui.key(self, Vector2(x, y), pair[0]) + 6.0
 		var text := tr(pair[1])
 		Ui.small(self, Vector2(x, y + 17), text, Ui.MUTED, HORIZONTAL_ALIGNMENT_LEFT, false)
-		x += roundf(Ui.small_width(text)) + 16.0
+		x += roundf(Ui.small_width(text)) + gap

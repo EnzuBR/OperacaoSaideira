@@ -70,6 +70,7 @@ KEY_DASH,Arrancada,Dash
 KEY_THROW,Jogar,Throw
 KEY_SPACE,Espaço,Space
 KEY_RSHIFT,Shift dir.,R Shift
+KEY_DOT,Ponto,Period
 PARTY_WON,A festa vingou!,What a party!
 PARTY_LOST,Acabaram os cascos,Out of bottles
 RESULT_WON,A festa vingou!,What a party!
