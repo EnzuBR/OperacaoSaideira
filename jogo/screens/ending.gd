@@ -47,6 +47,7 @@ func _ready() -> void:
 	_actor("caramelo", Vector2(208, 272), 5, 1, 0.0, 54.0)
 	_uncle = _actor("tio", DOOR, 0, 1)
 	_uncle.visible = false
+	_sky.shine_on(_cast)
 	_mess.draw.connect(_draw_mess)
 	var front := CanvasLayer.new()
 	front.add_child(_text)

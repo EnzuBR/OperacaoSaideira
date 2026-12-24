@@ -14,14 +14,19 @@
 [ext_resource type="PackedScene" path="res://party/pieces/parasol.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://party/pieces/ball.tscn" id="13"]
 [ext_resource type="PackedScene" path="res://party/pieces/spot.tscn" id="14"]
+[ext_resource type="Texture2D" path="res://art/enfeites/golzinho.png" id="e1"]
+[ext_resource type="Texture2D" path="res://art/enfeites/giz.png" id="e2"]
+[ext_resource type="Script" path="res://party/pieces/litter.gd" id="e3"]
+[ext_resource type="Texture2D" path="res://art/enfeites/frase_fiado.png" id="e4"]
+[ext_resource type="Texture2D" path="res://art/enfeites/placa_gelo.png" id="e5"]
+[ext_resource type="Texture2D" path="res://art/coisas/cimento.png" id="e6"]
+[ext_resource type="Texture2D" path="res://art/enfeites/vasos.png" id="e7"]
 
 [node name="Fase1" type="Node2D"]
 script = ExtResource("1")
 y_sort_enabled = true
 number = 1
 ground = "cimento"
-painting = 0
-painting_x = 450.0
 hour_start = 17.5
 hour_end = 19.0
 seconds = 150.0
@@ -46,10 +51,110 @@ position = Vector2(344, 232)
 
 [node name="Chao" type="Node2D" parent="."]
 
+[node name="Golzinho" type="Sprite2D" parent="Chao"]
+position = Vector2(154.6667, 256)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e1")
+centered = false
+
+[node name="GizSol" type="Sprite2D" parent="Chao"]
+position = Vector2(466.6667, 261.3333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 60, 48)
+
+[node name="GizCasa" type="Sprite2D" parent="Chao"]
+position = Vector2(337.3333, 313.3333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e2")
+centered = false
+region_enabled = true
+region_rect = Rect2(60, 0, 60, 48)
+
+[node name="GizCoracao" type="Sprite2D" parent="Chao"]
+position = Vector2(148, 286.6667)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e2")
+centered = false
+region_enabled = true
+region_rect = Rect2(120, 0, 60, 48)
+
+[node name="Petalas" type="Node2D" parent="Chao"]
+position = Vector2(513.3333, 114.6667)
+script = ExtResource("e3")
+kind = 2
+size = Vector2(73.3333, 22.6667)
+count = 26
+luck = 4
+
+[node name="Tampinhas" type="Node2D" parent="Chao"]
+position = Vector2(269.3333, 174.6667)
+script = ExtResource("e3")
+kind = 1
+size = Vector2(100, 29.3333)
+count = 9
+luck = 2
+
+[node name="Folhas" type="Node2D" parent="Chao"]
+position = Vector2(6.6667, 114.6667)
+script = ExtResource("e3")
+kind = 3
+size = Vector2(73.3333, 26.6667)
+count = 9
+luck = 5
+
 [node name="Amarelinha" type="Sprite2D" parent="Chao"]
 position = Vector2(424, 252)
 scale = Vector2(0.666667, 0.666667)
 texture = ExtResource("2")
+
+[node name="Parede" type="Node2D" parent="."]
+
+[node name="Frase" type="Sprite2D" parent="Parede"]
+position = Vector2(313.3333, 78)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e4")
+centered = false
+
+[node name="PlacaGelo" type="Sprite2D" parent="Parede"]
+position = Vector2(22.6667, 26.6667)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e5")
+centered = false
+
+[node name="Cimento" type="Sprite2D" parent="Parede"]
+position = Vector2(61.3333, 56)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e6")
+centered = false
+
+[node name="Mureta" type="Node2D" parent="."]
+
+[node name="Vaso1" type="Sprite2D" parent="Mureta"]
+position = Vector2(304, 51.3333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e7")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 30)
+
+[node name="Vaso2" type="Sprite2D" parent="Mureta"]
+position = Vector2(321.3333, 51.3333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e7")
+centered = false
+region_enabled = true
+region_rect = Rect2(24, 0, 24, 30)
+
+[node name="Vaso3" type="Sprite2D" parent="Mureta"]
+position = Vector2(389.3333, 51.3333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e7")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 24, 30)
 
 [node name="Cesta" parent="." instance=ExtResource("3")]
 position = Vector2(150, 112)

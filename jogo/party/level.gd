@@ -6,11 +6,15 @@ extends Node2D
 
 @export var number := 1
 
+## Os nós `Chao`, `Parede` e `Mureta` guardam só enfeite: o fundo toma conta deles, para
+## receberem a mesma luz do piso, das paredes e do que aparece contra o céu.
 @export_group("Cenário")
 @export_enum("cimento", "ceramica", "claro") var ground := "cimento"
-## Frase pintada na mureta, na ordem da folha, e onde ela começa, em pixels.
-@export_range(0, 5) var painting := 0
-@export var painting_x := 452.0
+## Piso da laje do lado, a partir de `beyond_x`, em pixels.
+@export_enum("nenhum", "cimento", "ceramica", "claro") var ground_beyond := "nenhum"
+@export var beyond_x := 516.0
+@export_enum("junina", "copa") var flags := "junina"
+@export var neon := true
 
 @export_group("Relógio")
 ## Hora da noite no começo e no fim. 25.5 é uma e meia da manhã.

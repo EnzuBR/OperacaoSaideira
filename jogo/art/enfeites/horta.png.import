@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cq41xoch30mgk"
-path="res://.godot/imported/pinturas.png-97465d1453e21a07b2243e0248401538.ctex"
+uid="uid://crepu875qirhx"
+path="res://.godot/imported/horta.png-ea997d855e3aabc4b9b89ecc6306bfd7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cenario/pinturas.png"
-dest_files=["res://.godot/imported/pinturas.png-97465d1453e21a07b2243e0248401538.ctex"]
+source_file="res://art/enfeites/horta.png"
+dest_files=["res://.godot/imported/horta.png-ea997d855e3aabc4b9b89ecc6306bfd7.ctex"]
 
 [params]
 

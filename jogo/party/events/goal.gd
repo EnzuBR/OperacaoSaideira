@@ -70,6 +70,7 @@ func _scored(party: Party) -> void:
 	party.tv.cheering = 4.0
 	party.hud.banner(tr("GOAL"), Ui.GOLD, true)
 	party.fx.confetti()
+	party.backdrop.sky.celebrate(9)
 	party.shake(6.0)
 	Audio.duck(14.0)
 	Audio.play("gol", 2.0)

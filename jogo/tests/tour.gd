@@ -48,6 +48,7 @@ class Driver extends Node:
 			"pontos": Party.now.add_score(int(first), Party.now.players[0].position + Vector2(0, -60))
 			"relogio": Party.now.clock = first.to_float()
 			"cascos": Party.now.cascos = int(first)
+			"placar": Party.now.hud.visible = first == "1"
 			"ajudas":
 				Game.run = EndlessRun.new()
 				Game.run.begin()

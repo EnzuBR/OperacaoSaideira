@@ -104,7 +104,7 @@ func _ready() -> void:
 			mods.calm()
 	level = (load(Game.level_scene()) as PackedScene).instantiate()
 	cast.add_child(level)
-	backdrop.lay(level.get_node("Chao"))
+	backdrop.adopt(level)
 	grid.build(level.solids(), FLOOR)
 	for i in Game.players:
 		var player := Player.make(i, level.start(i))
@@ -280,6 +280,7 @@ func finish(victory: bool) -> void:
 	Audio.speed(1.0)
 	if victory:
 		fx.confetti(70)
+		backdrop.sky.celebrate(12)
 		Audio.play("vitoria")
 		for player in players:
 			player.cheer(3.0)

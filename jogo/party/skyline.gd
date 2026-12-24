@@ -7,14 +7,14 @@ extends Node2D
 ## Desenha em pixels da tela.
 
 const ART := "res://art/cenario/"
-## hora, clima, cor da laje, cor das pessoas, força das lâmpadas
+## hora, clima, cor da laje na sombra, cor das pessoas na sombra, força das lâmpadas
 const MOODS := [
-	[17.0, "tarde", Color(1.0, 0.9, 0.82), Color(1.0, 0.97, 0.93), 0.12],
-	[18.3, "crepusculo", Color(0.88, 0.7, 0.78), Color(0.98, 0.92, 0.95), 0.6],
-	[20.0, "noite", Color(0.52, 0.54, 0.78), Color(0.9, 0.9, 1.0), 1.0],
-	[28.0, "noite", Color(0.5, 0.54, 0.8), Color(0.9, 0.9, 1.0), 1.0],
-	[29.2, "amanhecer", Color(0.9, 0.78, 0.84), Color(1.0, 0.95, 0.95), 0.45],
-	[30.0, "amanhecer", Color(1.04, 0.95, 0.88), Color(1.0, 1.0, 0.97), 0.05],
+	[17.0, "tarde", Color(0.68, 0.52, 0.64), Color(1.0, 0.95, 0.94), 0.12],
+	[18.3, "crepusculo", Color(0.56, 0.42, 0.62), Color(0.95, 0.87, 0.95), 0.6],
+	[20.0, "noite", Color(0.3, 0.31, 0.56), Color(0.8, 0.83, 1.0), 1.0],
+	[28.0, "noite", Color(0.28, 0.31, 0.58), Color(0.8, 0.84, 1.0), 1.0],
+	[29.2, "amanhecer", Color(0.55, 0.46, 0.64), Color(0.95, 0.9, 0.97), 0.45],
+	[30.0, "amanhecer", Color(0.72, 0.6, 0.66), Color(1.0, 0.98, 0.95), 0.05],
 ]
 const STORM := "chuva"
 ## Cor das nuvens de longe e das de perto.
@@ -71,14 +71,21 @@ func _ready() -> void:
 		# Mais estrela no alto que perto do horizonte.
 		var y := area.position.y + area.size.y * pow(luck.randf(), 1.5)
 		_stars.append(Vector3(roundf(luck.randf_range(area.position.x, area.end.x)), roundf(y), luck.randf()))
+	if wide:
+		# O Cruzeiro do Sul, com a Intrometida.
+		for star: Vector3 in [Vector3(118, 24, 0.95), Vector3(126, 66, 1.0), Vector3(104, 47, 0.97), Vector3(139, 41, 0.92), Vector3(133, 51, 0.5)]:
+			_stars.append(star)
 
 
 func _process(delta: float) -> void:
 	_time += delta
 	_bolt_life = maxf(0.0, _bolt_life - delta)
+	# Nos menus, alguma festa da cidade sempre solta um rojão.
+	if wide and light() > 0.8 and randf() < delta * 0.14:
+		celebrate(randi_range(1, 3))
 	for i in range(_rockets.size() - 1, -1, -1):
 		_rockets[i].age += delta
-		if _rockets[i].age > 1.5:
+		if _rockets[i].age > 1.9:
 			_rockets.remove_at(i)
 	queue_redraw()
 
@@ -105,8 +112,21 @@ func sun() -> Vector3:
 ## Fogos na cidade: o morro inteiro viu o gol.
 func celebrate(count: int = 7) -> void:
 	for i in count:
-		var at := Vector2(randf_range(200, 760), randf_range(30, 120)) if wide else Vector2(randf_range(190, 690), randf_range(10, 58))
-		_rockets.append({"at": at.round(), "age": -randf_range(0.0, 0.32) * i, "color": SPARKS.pick_random(), "size": randf_range(17, 30)})
+		var at := Vector2(randf_range(200, 760), randf_range(30, 120))
+		if not wide:
+			# Nas duas pontas da mureta: o meio some atrás do placar e dos avisos.
+			at = Vector2(randf_range(214, 386) if i % 2 == 0 else randf_range(560, 682), randf_range(44, 80))
+		_rockets.append({"at": at.round(), "age": -randf_range(0.12, 0.3) * i, "color": SPARKS.pick_random(), "size": randf_range(20, 36), "turn": randf()})
+
+
+## O que os fogos e o raio acrescentam à luz da laje.
+func blaze() -> Color:
+	var sum := Color(0, 0, 0, 0)
+	for rocket in _rockets:
+		var glow := 1.0 - absf((rocket.age as float) - 0.5) / 0.4
+		if glow > 0.0:
+			sum += (rocket.color as Color) * glow * 0.12
+	return sum + Color(0.5, 0.58, 0.72) * (_bolt_life / 0.34)
 
 
 func flash() -> void:
@@ -142,6 +162,7 @@ func _draw() -> void:
 	for layer: Array in layers:
 		draw_texture(_cities[layer[0]], corner, Color(1, 1, 1, layer[1]))
 	_draw_windows(corner)
+	_draw_cable_car()
 	_draw_kites()
 	_draw_birds()
 	_draw_rockets()
@@ -226,6 +247,21 @@ func _draw_windows(corner: Vector2) -> void:
 			draw_texture_rect_region(_windows, Rect2(corner, size), Rect2(Vector2(0, i * size.y), size), Color(1.12, 1.06, 1.0, on * wobble))
 
 
+## O bondinho, do Morro da Urca ao Pão de Açúcar.
+func _draw_cable_car() -> void:
+	if storm > 0.5:
+		return
+	var low := Vector2(452, 180) if wide else Vector2(450, 100)
+	var high := Vector2(385, 147) if wide else Vector2(395, 74)
+	var night := light()
+	draw_line(low, high, Color(0.12, 0.1, 0.2, 0.5), 1.0)
+	# Vai, espera na estação e volta.
+	var way := clampf(pingpong(_time / 26.0, 1.0) * 1.3 - 0.15, 0.0, 1.0)
+	var at := low.lerp(high, way).round()
+	draw_rect(Rect2(at + Vector2(-2, 1), Vector2(5, 3)), Color(0.16, 0.13, 0.24))
+	draw_rect(Rect2(at + Vector2(-1, 2), Vector2(3, 1)), Color(1.0, 0.88, 0.6) if night > 0.3 else Color(0.86, 0.9, 0.96))
+
+
 ## Avião chegando no Santos Dumont, com a luzinha piscando.
 func _draw_plane() -> void:
 	var h := hour if hour >= 12.0 else hour + 24.0
@@ -292,12 +328,20 @@ func _draw_rockets() -> void:
 			var rise := at + Vector2(0, (0.35 - age) * 200.0)
 			draw_rect(Rect2(rise.round(), Vector2(2, 5)), Color(tone, 0.8))
 			continue
-		var t := (age - 0.35) / 1.15
+		var t := (age - 0.35) / 1.55
 		var spread: float = rocket.size * (1.0 - pow(1.0 - t, 3.0))
-		if t < 0.12:
-			draw_circle(at, 14.0, Color(1, 1, 1, 0.25))
-		for i in 18:
-			var ring := 1.0 if i % 3 > 0 else 0.55
-			var spark := at + Vector2.from_angle(i * TAU / 18.0) * spread * ring + Vector2(0, t * t * 14.0)
-			var side := 2.0 if t < 0.55 else 1.0
-			draw_rect(Rect2(spark.round(), Vector2(side, side)), Color(tone if i % 2 == 0 else tone.lightened(0.5), 1.0 - t * t))
+		draw_circle(at, spread * 1.15, Color(tone, 0.16 * (1.0 - t)))
+		if t < 0.1:
+			draw_circle(at, 9.0, Color(1, 1, 1, 0.7))
+		for i in 24:
+			# Estala no fim: cada faísca pisca antes de apagar.
+			if t > 0.6 and fposmod(age * 13.0 + i * 0.37, 1.0) < 0.45:
+				continue
+			var way := Vector2.from_angle((i + (rocket.turn as float)) * TAU / 24.0)
+			var ring := 1.0 if i % 2 > 0 else 0.62
+			var spark := (at + way * spread * ring + Vector2(0, t * t * 16.0)).round()
+			var color := tone if i % 2 > 0 else tone.lightened(0.55)
+			if t < 0.45:
+				draw_line(spark - way * 5.0 * (1.0 - t), spark, Color(color, 0.7), 1.0)
+			var side := 2.0 if t < 0.7 else 1.0
+			draw_rect(Rect2(spark, Vector2(side, side)), Color(color, 1.0 - t * t * 0.7))

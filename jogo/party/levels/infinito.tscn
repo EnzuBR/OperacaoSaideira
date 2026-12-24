@@ -18,14 +18,16 @@
 [ext_resource type="PackedScene" path="res://party/pieces/parasol.tscn" id="16"]
 [ext_resource type="PackedScene" path="res://party/pieces/ball.tscn" id="17"]
 [ext_resource type="PackedScene" path="res://party/pieces/spot.tscn" id="18"]
+[ext_resource type="Script" path="res://party/pieces/litter.gd" id="e1"]
+[ext_resource type="Texture2D" path="res://art/enfeites/frase_uma.png" id="e2"]
+[ext_resource type="Script" path="res://party/pieces/balloons.gd" id="e3"]
+[ext_resource type="Texture2D" path="res://art/enfeites/vasos.png" id="e4"]
 
 [node name="Infinito" type="Node2D"]
 script = ExtResource("1")
 y_sort_enabled = true
 number = 7
 ground = "cimento"
-painting = 5
-painting_x = 450.0
 hour_start = 20.0
 hour_end = 27.0
 seconds = 80.0
@@ -50,10 +52,66 @@ position = Vector2(340, 200)
 
 [node name="Chao" type="Node2D" parent="."]
 
+[node name="Tampinhas" type="Node2D" parent="Chao"]
+position = Vector2(253.3333, 177.3333)
+script = ExtResource("e1")
+kind = 1
+size = Vector2(100, 22.6667)
+count = 10
+luck = 9
+
+[node name="Petalas" type="Node2D" parent="Chao"]
+position = Vector2(0, 114.6667)
+script = ExtResource("e1")
+kind = 2
+size = Vector2(73.3333, 22.6667)
+count = 22
+luck = 7
+
 [node name="Caquinho1" type="Node2D" parent="Chao"]
 position = Vector2(222, 196)
 script = ExtResource("2")
 size = Vector2(180, 92)
+
+[node name="Confete" type="Node2D" parent="Chao"]
+position = Vector2(173.3333, 140)
+script = ExtResource("e1")
+kind = 0
+size = Vector2(293.3333, 153.3333)
+count = 130
+luck = 15
+
+[node name="Parede" type="Node2D" parent="."]
+
+[node name="Frase" type="Sprite2D" parent="Parede"]
+position = Vector2(316, 78)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e2")
+centered = false
+
+[node name="Mureta" type="Node2D" parent="."]
+
+[node name="Baloes" type="Node2D" parent="Mureta"]
+position = Vector2(320, 71.3333)
+script = ExtResource("e3")
+count = 4
+first = 3
+
+[node name="Vaso1" type="Sprite2D" parent="Mureta"]
+position = Vector2(346.6667, 51.3333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e4")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 30)
+
+[node name="Vaso2" type="Sprite2D" parent="Mureta"]
+position = Vector2(389.3333, 51.3333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("e4")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 24, 30)
 
 [node name="Vizinha" parent="." instance=ExtResource("3")]
 position = Vector2(54, 56)

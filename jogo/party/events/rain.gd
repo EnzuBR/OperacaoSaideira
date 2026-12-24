@@ -27,7 +27,7 @@ func begin() -> void:
 	_timer = WARNING_SECONDS
 	var party := Party.now
 	party.director.rain_coming = true
-	_flash = 0.5
+	_strike(0.5)
 	Audio.play("trovao", -2.0)
 	party.hud.banner(tr("EVENT_RAIN"), Ui.ICE)
 
@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 				party.director.rain_coming = false
 				Audio.play("trovao")
 				Audio.loop("chuva", true, -9.0)
-				_flash = 0.6
+				_strike(0.6)
 				party.shake(3.0)
 				for guest in party.guests:
 					if party.rng.randf() < 0.35:
@@ -63,7 +63,7 @@ func _physics_process(delta: float) -> void:
 				_puddle = 1.5
 				_drop_puddle(party)
 			if party.rng.randf() < delta * 0.12:
-				_flash = 0.4
+				_strike(0.4)
 				Audio.play("trovao", -8.0, party.rng.randf_range(0.8, 1.2))
 			if _timer <= 0.0:
 				doing = Doing.ENDING
@@ -82,6 +82,13 @@ func _process(delta: float) -> void:
 		if not party.is_covered(at):
 			party.fx.splash(at)
 	queue_redraw()
+
+
+## Raio no morro e clarão na laje. Quem desligou o tremor da tela fica sem nenhum dos dois.
+func _strike(power: float) -> void:
+	_flash = power
+	if Save.setting("shake") > 0.0:
+		Party.now.backdrop.sky.flash()
 
 
 func _drop_puddle(party: Party) -> void:
