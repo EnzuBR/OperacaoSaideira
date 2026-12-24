@@ -3,12 +3,14 @@ extends Node
 ##
 ## Uso: godot --headless --fixed-fps 60 --path jogo res://tests/play.tscn -- level=0 players=1 skill=0.6 seed=7
 ## Outras opções: endless=1, perks=a+b, trouble=x, fotos=3+20+60 pasta=C:/x (precisa de janela), idle=1, limite=30
+## rajada=17+52 guarda 24 quadros seguidos a partir desses segundos, e suave=0 desliga a interpolação.
 ## Com endless=1 e rodadas=12, joga o infinito inteiro, escolhendo ajudas ao acaso.
 
-var _args := {"level": "0", "players": "1", "skill": "0.6", "seed": "7", "endless": "0", "perks": "", "trouble": "", "fotos": "", "pasta": "", "idle": "0", "limite": "0", "calm": "0", "lang": "pt_BR", "round": "1", "rodadas": "1", "meta": "1", "tutoria": "0", "log": "0"}
+var _args := {"level": "0", "players": "1", "skill": "0.6", "seed": "7", "endless": "0", "perks": "", "trouble": "", "fotos": "", "pasta": "", "idle": "0", "limite": "0", "calm": "0", "lang": "pt_BR", "round": "1", "rodadas": "1", "meta": "1", "tutoria": "0", "log": "0", "suave": "", "rajada": ""}
 var _party: Party
 var _bots: Array[Bot] = []
 var _photos: Array[float] = []
+var _bursts: Array[float] = []
 var _bad := 0
 var _first_bad := ""
 var _lowest := 999
@@ -33,10 +35,13 @@ func _ready() -> void:
 		Save.record(0, 1, 1, 1)
 		Save.record(0, 2, 1, 1)
 	Game.freezes = false
+	if _args.suave != "":
+		get_tree().physics_interpolation = _args.suave == "1"
 	Party.fixed_seed = int(_args.seed)
 	seed(int(_args.seed))
 	Game.players = int(_args.players)
 	Game.level = int(_args.level)
+	Controls.assign(Game.players)
 	if _args.endless == "1":
 		Game.run = EndlessRun.new()
 		Game.run.begin(int(_args.seed))
@@ -46,6 +51,8 @@ func _ready() -> void:
 			Game.run.perks.append(id)
 	for t in (_args.fotos as String).split("+", false):
 		_photos.append(t.to_float())
+	for t in (_args.rajada as String).split("+", false):
+		_bursts.append(t.to_float())
 	_open()
 	for i in Game.players:
 		var bot := Bot.make(i, float(_args.skill))
@@ -79,6 +86,9 @@ func _next_round() -> void:
 	var pick: String = Game.run.choices[Game.run.rng.randi_range(0, Game.run.choices.size() - 1)]
 	Game.run.choose(pick)
 	print("ajuda: %s, agora com %s" % [pick, Game.run.perks])
+	print("memória: %d objetos, %d nós, %d soltos, %.1f MB" % [
+		Performance.get_monitor(Performance.OBJECT_COUNT), Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+		Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
 	_party.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -105,6 +115,8 @@ func _physics_process(delta: float) -> void:
 			_curve.append("%d/%d" % [_party.score, _party.cascos])
 	if not _photos.is_empty() and _party.clock >= _photos[0]:
 		_photo("%03d" % int(_photos.pop_front()))
+	if not _bursts.is_empty() and _party.clock >= _bursts[0]:
+		_burst("%05.1f" % _bursts.pop_front())
 	if _party.state == Party.State.OVER and _party.won and Game.run != null and Game.run.round_number < int(_args.rodadas):
 		_next_round()
 		return
@@ -145,6 +157,11 @@ func _photo(id: String) -> void:
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
 	image.save_png("%s/%s.png" % [_args.pasta, id])
+
+
+func _burst(id: String) -> void:
+	for i in 24:
+		await _photo("%s_%02d" % [id, i])
 
 
 func _report() -> void:

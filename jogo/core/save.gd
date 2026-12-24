@@ -47,24 +47,21 @@ func load_file() -> void:
 	data = DEFAULTS.duplicate(true)
 	# Quem abre o jogo pronto espera tela cheia; quem testa pelo editor, uma janela.
 	data.settings.fullscreen = OS.has_feature("template") and not OS.has_feature("web")
-	if not FileAccess.file_exists(PATH):
-		if not FileAccess.file_exists(PATH + ".novo"):
+	# O computador pode cair no meio de uma gravação: vale a primeira que abrir inteira.
+	for path: String in [PATH, PATH + ".novo", PATH + ".antes"]:
+		if not FileAccess.file_exists(path):
+			continue
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if parsed is Dictionary:
+			_merge(data, parsed)
 			return
-		# O computador caiu bem na hora da troca de arquivos.
-		DirAccess.open("user://").rename(PATH.get_file() + ".novo", PATH.get_file())
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
-	if parsed is Dictionary:
-		_merge(data, parsed)
-	else:
-		# Arquivo corrompido: guarda uma cópia em vez de apagar o progresso de vez.
-		DirAccess.copy_absolute(ProjectSettings.globalize_path(PATH), ProjectSettings.globalize_path(PATH + ".quebrado"))
 
 
 func write() -> void:
 	changed.emit()
 	if not persistent:
 		return
-	# Grava ao lado e troca no fim, para uma queda no meio não perder tudo.
+	# Grava ao lado e troca no fim. A gravação anterior fica de reserva.
 	var file := FileAccess.open(PATH + ".novo", FileAccess.WRITE)
 	if file == null:
 		push_warning("Não foi possível salvar: %s" % error_string(FileAccess.get_open_error()))
@@ -72,9 +69,10 @@ func write() -> void:
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
 	var dir := DirAccess.open("user://")
-	if dir.file_exists(PATH.get_file()):
-		dir.remove(PATH.get_file())
-	dir.rename(PATH.get_file() + ".novo", PATH.get_file())
+	var main := PATH.get_file()
+	if dir.file_exists(main):
+		dir.rename(main, main + ".antes")
+	dir.rename(main + ".novo", main)
 
 
 func setting(key: String) -> Variant:
@@ -106,6 +104,15 @@ func apply_settings() -> void:
 	var wanted := Window.MODE_EXCLUSIVE_FULLSCREEN if setting("fullscreen") else Window.MODE_WINDOWED
 	if window.mode != wanted and not (wanted == Window.MODE_WINDOWED and window.mode == Window.MODE_MAXIMIZED):
 		window.mode = wanted
+	_smooth_motion()
+
+
+## A festa anda a 60 passos por segundo. Num monitor mais rápido, o desenho completa o
+## caminho entre um passo e o próximo. Num de 60 Hz isso só atrasaria a imagem.
+func _smooth_motion() -> void:
+	var fast := DisplayServer.screen_get_refresh_rate(get_window().current_screen) > 75.0
+	get_tree().physics_interpolation = fast
+	Engine.physics_jitter_fix = 0.0 if fast else 0.5
 
 
 ## Muita gente no Brasil usa o Windows em inglês: ter um teclado em português também conta.
