@@ -38,10 +38,6 @@ func _ready() -> void:
 	steam.storeStats()
 
 
-func online() -> bool:
-	return steam != null
-
-
 func achieve(id: String) -> void:
 	assert(id in ACHIEVEMENTS, "Conquista desconhecida: " + id)
 	if id in Save.data.achievements:
@@ -71,8 +67,11 @@ func submit_endless(players: int, round_reached: int, score: int, relaxed: bool 
 
 
 func _on_board_found(handle: int, found: int) -> void:
-	if found == 0 or _pending.is_empty():
+	if _pending.is_empty():
 		return
+	# As respostas chegam na ordem dos pedidos: a que falhou também sai da fila.
 	var entry: Dictionary = _pending.pop_front()
+	if found == 0:
+		return
 	_boards[entry.board] = handle
 	steam.uploadLeaderboardScore(entry.score, true, PackedInt32Array([entry.round]), handle)

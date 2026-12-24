@@ -27,14 +27,12 @@ var _prey: Dictionary = {}
 var _rethink := 0.0
 var _dances := false
 var _thirsty := false
-var _look := ""
 
 
 func setup() -> void:
 	speed = party.rng.randf_range(42.0, 52.0)
 	voice = "conv"
-	_look = party.free_look()
-	dress(_look)
+	dress(party.free_look())
 	_dances = party.rng.randf() < 0.55
 	add_child(bubble)
 	touch = Touch.make(self, 33.0, _check, _use)
@@ -49,10 +47,6 @@ func _exit_tree() -> void:
 	if Party.now != null:
 		party.touches.erase(touch)
 		party.guests.erase(self)
-
-
-func look_name() -> String:
-	return _look
 
 
 ## Já começa a fase no lugar, sem precisar entrar pela porta.

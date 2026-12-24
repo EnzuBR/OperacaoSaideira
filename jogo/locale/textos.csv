@@ -1,6 +1,4 @@
 keys,pt_BR,en
-GAME_TITLE_1,Operação,Operation
-GAME_TITLE_2,Saideira,Last Call
 PLAY,Jogar,Play
 PLAYERS_1,1 jogador,1 player
 PLAYERS_2,2 jogadores,2 players
@@ -348,7 +346,6 @@ PERK_FITA_CREPE,Fita crepe,Duct tape
 PERK_FITA_CREPE_INFO,As 2 primeiras quedas da rodada não quebram,The first 2 drops each round don't break
 PERK_ANTIDERRAPANTE,Antiderrapante,Non-slip soles
 PERK_ANTIDERRAPANTE_INFO,Nunca mais escorrega,Never slip again
-ACHIEVED,Conquista,Achievement
 ACH_PRIMEIRA_GELADA,Primeira gelada,First cold one
 ACH_PRIMEIRA_GELADA_INFO,Chegue ao fim de uma festa,Make it to the end of a party
 ACH_SALVOU,Mão santa,Safe hands
