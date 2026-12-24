@@ -14,7 +14,8 @@ var _roof := Node2D.new()
 func setup() -> void:
 	party.tarp = self
 	reach(30.0, _check, _use, 1.3)
-	_roof.z_index = 40
+	# Por cima das pessoas, por baixo dos pedidos e das falas.
+	_roof.z_index = 5
 	_roof.scale = Vector2.ONE * Ui.PX
 	party.air.add_child(_roof)
 	_roof.draw.connect(_draw_roof)
