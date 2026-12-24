@@ -25,12 +25,12 @@ A festa tem um número contado de garrafas, os cascos. Pegue uma gelada no isopo
 | | Sozinho | Dupla, lado esquerdo | Dupla, lado direito | Controle |
 | --- | --- | --- | --- | --- |
 | Andar | WASD ou setas | WASD | Setas | Analógico ou direcional |
-| Pegar, servir, consertar | Espaço, E ou Z | Espaço ou E | Enter ou Num 0 | A |
-| Arrancada | Shift ou X | Shift | Shift direito ou Num . | B ou RB |
-| Jogar o que está na mão | Q, F ou C | Q ou F | Ponto ou Num Enter | X ou LB |
+| Pegar, servir, consertar | Espaço, E, Z ou J | Espaço ou E | Enter ou Num 0 | A |
+| Arrancada | Shift, X ou K | Shift | Shift direito ou Num . | B ou RB |
+| Jogar o que está na mão | Q, F, C ou L | Q ou F | Ponto ou Num Enter | X ou LB |
 | Pausar | Esc | Esc | Esc | Start |
 
-As teclas podem ser trocadas em **Opções**. Ali também ficam o modo tranquilo, com mais folga nos tempos, e os ajustes de som, tremor de tela e idioma (português e inglês).
+F11 ou Alt+Enter liga e desliga a tela cheia. As teclas podem ser trocadas em **Opções**. Ali também ficam o modo tranquilo, com mais folga nos tempos, e os ajustes de som, tremor de tela e idioma (português e inglês).
 
 ## Abrir e exportar
 

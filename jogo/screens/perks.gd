@@ -28,7 +28,7 @@ func _ready() -> void:
 			Audio.play("foco", -10.0)
 			card.queue_redraw())
 		card.focus_exited.connect(card.queue_redraw)
-		card.mouse_entered.connect(card.grab_focus)
+		Controls.follow_mouse(card)
 		add_child(card)
 		_cards.append(card)
 	for i in _cards.size():

@@ -56,11 +56,9 @@ func achieve(id: String) -> void:
 
 ## Envia o resultado do infinito. Guarda no computador de qualquer jeito.
 ## Partida no modo tranquilo (`relaxed`) não disputa o placar mundial.
-func submit_endless(players: int, round_reached: int, score: int, relaxed: bool = false) -> bool:
+func submit_endless(players: int, round_reached: int, score: int, relaxed: bool = false) -> void:
 	var mine: Dictionary = Save.data.endless[str(players)]
-	var beaten := score > int(mine.score)
-	if beaten:
-		mine.score = score
+	mine.score = maxi(int(mine.score), score)
 	mine.round = maxi(int(mine.round), round_reached)
 	Save.write()
 	if steam != null and not relaxed:
@@ -70,7 +68,6 @@ func submit_endless(players: int, round_reached: int, score: int, relaxed: bool 
 		else:
 			_pending.append({"board": board, "score": score, "round": round_reached})
 			steam.findOrCreateLeaderboard(board, steam.LEADERBOARD_SORT_METHOD_DESCENDING, steam.LEADERBOARD_DISPLAY_TYPE_NUMERIC)
-	return beaten
 
 
 func _on_board_found(handle: int, found: int) -> void:

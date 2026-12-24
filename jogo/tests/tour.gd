@@ -6,6 +6,7 @@ extends Node
 const KEYS := {
 	"enter": KEY_ENTER, "esc": KEY_ESCAPE, "up": KEY_UP, "down": KEY_DOWN, "left": KEY_LEFT, "right": KEY_RIGHT,
 	"space": KEY_SPACE, "shift": KEY_SHIFT, "w": KEY_W, "a": KEY_A, "s": KEY_S, "d": KEY_D, "q": KEY_Q, "p": KEY_P,
+	"f11": KEY_F11, "alt_enter": KEY_ENTER | KEY_MASK_ALT,
 }
 
 
@@ -82,6 +83,12 @@ class Driver extends Node:
 			"foto":
 				await RenderingServer.frame_post_draw
 				get_viewport().get_texture().get_image().save_png("%s/%s.png" % [_folder, first])
+			"opcao": Save.set_setting(first, str_to_var(args[1]))
+			"perde_foco": get_tree().root.propagate_notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+			"janela":
+				var window := get_window()
+				print("%s: modo %d, janela %s, monitor %s, inteiro %s" % [first, window.mode, window.size, DisplayServer.screen_get_size(window.current_screen), window.content_scale_stretch == Window.CONTENT_SCALE_STRETCH_INTEGER])
+			"recorde": print("%s: %s" % [first, JSON.stringify(Save.data.endless)])
 			"diz":
 				var scene := get_tree().current_scene
 				var focus := get_viewport().gui_get_focus_owner()
@@ -90,7 +97,8 @@ class Driver extends Node:
 
 	func _key(id: String, down: bool) -> void:
 		var event := InputEventKey.new()
-		event.physical_keycode = KEYS[id]
-		event.keycode = KEYS[id]
+		event.physical_keycode = KEYS[id] & KEY_CODE_MASK
+		event.keycode = KEYS[id] & KEY_CODE_MASK
+		event.alt_pressed = KEYS[id] & KEY_MASK_ALT != 0
 		event.pressed = down
 		Input.parse_input_event(event)

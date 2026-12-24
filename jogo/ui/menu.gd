@@ -21,9 +21,7 @@ func add(text: String, action: Callable, enabled: bool = true) -> Button:
 		Audio.play("clique")
 		action.call())
 	button.focus_entered.connect(func() -> void: Audio.play("foco", -10.0))
-	button.mouse_entered.connect(func() -> void:
-		if enabled:
-			button.grab_focus())
+	Controls.follow_mouse(button)
 	add_child(button)
 	return button
 

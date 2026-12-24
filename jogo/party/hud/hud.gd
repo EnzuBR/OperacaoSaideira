@@ -83,6 +83,17 @@ func _show(panel: Control) -> void:
 	add_child(panel)
 
 
+func _notification(what: int) -> void:
+	match what:
+		# Trocou de janela, ou o Windows abriu um aviso por cima: a festa espera.
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			if Controls.bots[0] == null:
+				pause.call_deferred()
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			if Game.run != null and party != null and party.state == Party.State.PLAYING:
+				Game.run.bank(party.score)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		pause()

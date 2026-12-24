@@ -27,6 +27,8 @@ var _tip_left := 0.0
 var _queue: Array[String] = []
 var _serves := 0
 var _time := 0.0
+## Para quem a seta aponta. Fica no mesmo até ele ser servido.
+var _guest: Guest = null
 
 
 func setup(owner_party: Party) -> void:
@@ -90,13 +92,13 @@ func _draw() -> void:
 	var at := _place(step.point)
 	if at == Vector2.INF:
 		return
-	_panel(tr(step.text))
 	var bob := roundf(absf(sin(_time * 5.0)) * 5.0)
 	var tip := at - Vector2(0, bob)
 	draw_colored_polygon(PackedVector2Array([tip + Vector2(-8, -11), tip + Vector2(8, -11), tip + Vector2(0, 1)]), Ui.INK)
 	draw_rect(Rect2(tip + Vector2(-4, -20), Vector2(8, 10)), Ui.INK)
 	draw_colored_polygon(PackedVector2Array([tip + Vector2(-5, -10), tip + Vector2(5, -10), tip + Vector2(0, -2)]), Ui.GOLD)
 	draw_rect(Rect2(tip + Vector2(-2, -18), Vector2(4, 8)), Ui.GOLD)
+	_panel(tr(step.text))
 
 
 func _panel(text: String) -> void:
@@ -119,11 +121,27 @@ func _place(what: String) -> Vector2:
 				return party.coolers[0].global_position + Vector2(0, -44)
 			return basket.global_position + Vector2(0, -50)
 		"guest":
-			for guest in party.guests:
-				if guest.mood == Guest.Mood.WANTING:
-					return guest.position + Vector2(0, -86 + guest.sink)
+			if not is_instance_valid(_guest) or _guest.mood != Guest.Mood.WANTING:
+				_guest = _closest_guest()
+			if _guest != null:
+				return _guest.position + Vector2(0, -86 + _guest.sink)
 		"empty":
 			for node in party.floor_items:
 				if node.item.kind == Item.Kind.EMPTY:
 					return node.position + Vector2(0, -12)
 	return Vector2.INF
+
+
+## O mais perto de quem joga. Encostado na mureta fica por último, porque lá a seta
+## divide espaço com o texto.
+func _closest_guest() -> Guest:
+	var best: Guest = null
+	var least := INF
+	for guest in party.guests:
+		if guest.mood != Guest.Mood.WANTING:
+			continue
+		var cost := guest.position.distance_to(party.players[0].position) + (300.0 if guest.position.y < 160.0 else 0.0)
+		if cost < least:
+			least = cost
+			best = guest
+	return best

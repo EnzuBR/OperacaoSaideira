@@ -33,6 +33,7 @@ var _fitted := Vector2i.ZERO
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_file()
+	_open_window()
 	apply_settings()
 
 
@@ -44,8 +45,13 @@ func _process(_delta: float) -> void:
 
 func load_file() -> void:
 	data = DEFAULTS.duplicate(true)
+	# Quem abre o jogo pronto espera tela cheia; quem testa pelo editor, uma janela.
+	data.settings.fullscreen = OS.has_feature("template") and not OS.has_feature("web")
 	if not FileAccess.file_exists(PATH):
-		return
+		if not FileAccess.file_exists(PATH + ".novo"):
+			return
+		# O computador caiu bem na hora da troca de arquivos.
+		DirAccess.open("user://").rename(PATH.get_file() + ".novo", PATH.get_file())
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	if parsed is Dictionary:
 		_merge(data, parsed)
@@ -84,7 +90,7 @@ func set_setting(key: String, value: Variant) -> void:
 func apply_settings() -> void:
 	var lang: String = setting("lang")
 	if lang.is_empty():
-		lang = "pt_BR" if OS.get_locale_language() == "pt" else "en"
+		lang = _guess_lang()
 	TranslationServer.set_locale(lang)
 	_volume("Music", setting("music"))
 	_volume("Effects", setting("effects"))
@@ -95,9 +101,37 @@ func apply_settings() -> void:
 		return
 	var window := get_window()
 	window.min_size = Vector2i(640, 360)
-	var wanted := Window.MODE_FULLSCREEN if setting("fullscreen") else Window.MODE_WINDOWED
+	# O modo exclusivo ocupa a tela exata. O outro deixa uma linha de fora, e a escala
+	# inteira cairia para a de baixo.
+	var wanted := Window.MODE_EXCLUSIVE_FULLSCREEN if setting("fullscreen") else Window.MODE_WINDOWED
 	if window.mode != wanted and not (wanted == Window.MODE_WINDOWED and window.mode == Window.MODE_MAXIMIZED):
 		window.mode = wanted
+
+
+## Muita gente no Brasil usa o Windows em inglês: ter um teclado em português também conta.
+func _guess_lang() -> String:
+	if OS.get_locale_language() == "pt":
+		return "pt_BR"
+	if not DisplayServer.get_name() in ["headless", "web"]:
+		for i in DisplayServer.keyboard_get_layout_count():
+			if DisplayServer.keyboard_get_layout_language(i).begins_with("pt"):
+				return "pt_BR"
+	return "en"
+
+
+## Fora da tela cheia, a janela abre no maior múltiplo inteiro do jogo que couber no monitor.
+func _open_window() -> void:
+	if not OS.has_feature("template") or OS.has_feature("web") or DisplayServer.get_name() == "headless":
+		return
+	var window := get_window()
+	# Desconta a moldura e a barra de título.
+	var room := DisplayServer.screen_get_usable_rect(window.current_screen).size - Vector2i(40, 80)
+	var times := mini(room.x / 640, room.y / 360)
+	if times < 2:
+		window.mode = Window.MODE_MAXIMIZED
+	elif times > 2:
+		window.size = Vector2i(640, 360) * times
+		window.move_to_center()
 
 
 ## Pixel exato só cresce de inteiro em inteiro e deixa borda. Quando a borda

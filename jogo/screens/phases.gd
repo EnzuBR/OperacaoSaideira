@@ -26,7 +26,7 @@ func _ready() -> void:
 			_shown = i
 			Audio.play("foco", -10.0)
 			queue_redraw())
-		card.mouse_entered.connect(card.grab_focus)
+		Controls.follow_mouse(card)
 		add_child(card)
 		_cards.append(card)
 	_back = _button("BACK", Vector2(17, 322), func() -> void: Game.go("title"))
@@ -63,7 +63,7 @@ func _button(text: String, at: Vector2, action: Callable) -> Button:
 		Audio.play("clique")
 		action.call())
 	button.focus_entered.connect(func() -> void: Audio.play("foco", -10.0))
-	button.mouse_entered.connect(button.grab_focus)
+	Controls.follow_mouse(button)
 	add_child(button)
 	return button
 

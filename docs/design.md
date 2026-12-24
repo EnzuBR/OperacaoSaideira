@@ -80,6 +80,7 @@ Rodadas de 80 segundos, com os cascos passando de uma para a outra.
 - **Meta de pontos** por rodada, que sobe sempre no mesmo passo. É ela que encerra a partida: sem a meta, dava para sobreviver para sempre segurando as garrafas na mão.
 - Vencida a rodada, chegam 2 cascos e o jogador escolhe **uma de três ajudas**, já sabendo qual **encrenca** vem a seguir.
 - A lotação cresce e a paciência encurta a cada rodada.
+- O recorde é gravado a cada rodada vencida e também na desistência: sair no meio nunca joga fora o que já foi feito.
 - Partida jogada no modo tranquilo guarda recorde em casa, mas não disputa o placar mundial.
 
 ## Dificuldade
@@ -88,7 +89,7 @@ Os números foram ajustados com robôs que usam os mesmos botões de uma pessoa,
 
 - Quem está aprendendo termina as duas primeiras fases sempre e pode perder a partir da terceira.
 - A segunda estrela é o resultado de um jogo regular; a terceira pede sequência alta e saideira bem aproveitada.
-- No modo sem fim, o robô mais fraco para perto da rodada 6 e o mais forte perto da 9.
+- No modo sem fim, os robôs param em média entre as rodadas 6 e 10; em dupla se vai um pouco mais longe.
 
 ## Som
 
@@ -102,7 +103,8 @@ Os personagens falam enrolado, em sílabas sem idioma, para a piada funcionar em
 - Personagem adulto tem cerca de 48 px de altura, e tudo está na mesma grade de pixel.
 - Câmera fixa, laje inteira visível, para funcionar em dupla.
 - O placar fica sobre o céu, nunca sobre a área jogável.
+- O jogo pronto abre em tela cheia. Trocar de janela no meio da festa pausa sozinho.
 
 ## Steam
 
-`core/platform.gd` é o único arquivo que conversa com a loja. Sem a Steam, conquistas e recordes ficam no computador. Para ligar de verdade faltam o App ID e a extensão GodotSteam.
+`core/platform.gd` é o único arquivo que conversa com a loja. Sem a Steam, conquistas e recordes ficam no computador. Para ligar de verdade faltam o App ID e a extensão GodotSteam. Quando ela entrar, abrir o painel da Steam no meio da festa também deve pausar.

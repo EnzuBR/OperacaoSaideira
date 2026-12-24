@@ -15,6 +15,7 @@ BACK,Voltar,Back
 RESUME,Continuar,Resume
 RETRY,De novo,Retry
 LEAVE_PARTY,Sair da festa,Leave the party
+SURE,Certeza?,Are you sure?
 PAUSED,Pausa,Paused
 PHASES,Fases,Parties
 PHASES_TITLE,A noite toda,All night long
@@ -51,7 +52,7 @@ OPT_MUSIC,Música,Music
 OPT_EFFECTS,Efeitos,Effects
 OPT_SHAKE,Tremor e clarões,Shake and flashes
 OPT_RUMBLE,Vibração do controle,Controller rumble
-OPT_FULLSCREEN,Tela cheia,Fullscreen
+OPT_FULLSCREEN,Tela cheia (F11),Fullscreen (F11)
 OPT_SHARP,Pixel exato,Exact pixels
 OPT_CALM,Modo tranquilo,Relaxed mode
 OPT_LANG,Idioma,Language

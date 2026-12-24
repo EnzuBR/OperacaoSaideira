@@ -49,7 +49,8 @@ func _main_page() -> void:
 	_row(list, OptionRow.Kind.BAR, "OPT_SHAKE", "shake")
 	_row(list, OptionRow.Kind.TOGGLE, "OPT_RUMBLE", "rumble")
 	if not OS.has_feature("web"):
-		_row(list, OptionRow.Kind.TOGGLE, "OPT_FULLSCREEN", "fullscreen")
+		var full := _row(list, OptionRow.Kind.TOGGLE, "OPT_FULLSCREEN", "fullscreen")
+		Save.changed.connect(full.follow.bind("fullscreen"))
 	_row(list, OptionRow.Kind.TOGGLE, "OPT_SHARP", "sharp")
 	_row(list, OptionRow.Kind.TOGGLE, "OPT_CALM", "calm")
 	var lang := _row(list, OptionRow.Kind.CHOICE, "OPT_LANG", "lang")

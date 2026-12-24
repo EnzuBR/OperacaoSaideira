@@ -69,7 +69,7 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _age < 0.4 or Game.busy:
+	if _age < 0.4 or Game.busy or (event is InputEventKey and event.alt_pressed):
 		return
 	var go: bool = event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed)
 	if event is InputEventKey and event.pressed and not event.echo:

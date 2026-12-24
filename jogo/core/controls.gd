@@ -28,8 +28,8 @@ const DEFAULT_KEYS := {
 		"act": [KEY_ENTER, KEY_KP_0], "dash": [RIGHT_SHIFT, KEY_KP_PERIOD],
 		"throw": [KEY_PERIOD, KEY_KP_ENTER],
 	},
-	# Só no solo: quem joga com as setas usa Z, X e C.
-	"solo": {"act": [KEY_Z], "dash": [KEY_X], "throw": [KEY_C]},
+	# Só no solo: quem joga com as setas usa Z, X e C; com WASD, a outra mão pode ficar em J, K e L.
+	"solo": {"act": [KEY_Z, KEY_J], "dash": [KEY_X, KEY_K], "throw": [KEY_C, KEY_L]},
 }
 
 const PAD := {
@@ -44,6 +44,8 @@ var sources: Array[int] = [KEYS_ALL, NONE]
 var bots: Array = [null, null]
 ## O último aparelho usado decide se as dicas mostram tecla ou botão.
 var using_pad := false
+## O cursor some quando se joga com teclas ou controle e volta quando o mouse anda.
+var using_mouse := true
 
 var _keys: Dictionary = {}
 var _move: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
@@ -67,10 +69,16 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.echo:
 			return
+		if event.pressed and (event.physical_keycode == KEY_F11 or (event.alt_pressed and event.physical_keycode == KEY_ENTER)):
+			get_viewport().set_input_as_handled()
+			if not OS.has_feature("web"):
+				Save.set_setting("fullscreen", not Save.setting("fullscreen"))
+			return
 		var code := key_code(event)
 		if event.pressed:
 			_keys[code] = true
 			using_pad = false
+			_show_mouse(false)
 		else:
 			_keys.erase(code)
 			if event.physical_keycode == KEY_SHIFT and event.location == KEY_LOCATION_UNSPECIFIED:
@@ -78,8 +86,12 @@ func _input(event: InputEvent) -> void:
 				_keys.erase(RIGHT_SHIFT)
 	elif event is InputEventJoypadButton and event.pressed:
 		using_pad = true
+		_show_mouse(false)
 	elif event is InputEventJoypadMotion and absf(event.axis_value) > 0.6:
 		using_pad = true
+		_show_mouse(false)
+	elif event is InputEventMouseButton or (event is InputEventMouseMotion and event.relative != Vector2.ZERO):
+		_show_mouse(true)
 
 
 func _physics_process(_delta: float) -> void:
@@ -158,12 +170,12 @@ func key_name(code: int) -> String:
 	return OS.get_keycode_string(shown if shown != KEY_NONE else code)
 
 
-## Aparelhos livres que apertaram ação agora. Usado para o segundo jogador entrar.
-func find_join() -> int:
-	for id in Input.get_connected_joypads():
-		if id < 8 and not id in sources and Input.is_joy_button_pressed(id, JOY_BUTTON_A):
-			return id
-	return NONE
+## Passar o mouse por cima escolhe o botão, mas só se for a pessoa mexendo o mouse: um
+## menu que abre embaixo do cursor parado não rouba a escolha de quem usa teclas.
+func follow_mouse(control: Control) -> void:
+	control.mouse_entered.connect(func() -> void:
+		if using_mouse and control.focus_mode != Control.FOCUS_NONE:
+			control.grab_focus())
 
 
 ## Distribui os aparelhos conforme o número de jogadores e os controles ligados.
@@ -242,6 +254,12 @@ func _read_pad_plain(id: int) -> Dictionary:
 	buttons[Btn.DASH] = buttons[Btn.DASH] or Input.get_joy_axis(id, JOY_AXIS_TRIGGER_RIGHT) > 0.5
 	buttons[Btn.THROW] = buttons[Btn.THROW] or Input.get_joy_axis(id, JOY_AXIS_TRIGGER_LEFT) > 0.5
 	return {"move": pad if pad != Vector2.ZERO else dir, "buttons": buttons}
+
+
+func _show_mouse(on: bool) -> void:
+	if using_mouse != on:
+		using_mouse = on
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_HIDDEN
 
 
 func _any(codes: Array) -> bool:

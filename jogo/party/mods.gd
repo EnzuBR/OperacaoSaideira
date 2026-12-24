@@ -10,8 +10,8 @@ const PERKS: Array[String] = [
 	"mais_cascos", "carvao_bom", "caramelo_adestrado", "fone", "disk_gelada",
 	"pagode_90", "pe_firme", "caixa_termica", "fita_crepe", "antiderrapante",
 ]
-## Estas só fazem sentido uma vez por partida.
-const ONCE: Array[String] = ["primo", "caramelo_adestrado", "fone", "antiderrapante"]
+## Quantas vezes a mesma ajuda pode sair por partida. Quem não está aqui sai até três.
+const LIMIT := {"primo": 1, "caramelo_adestrado": 1, "fone": 1, "antiderrapante": 1, "mao_cheia": 2}
 
 const TROUBLES: Array[String] = [
 	"sem_gelo", "sofrencia", "tres_tias", "classico", "toro", "festa_crianca",

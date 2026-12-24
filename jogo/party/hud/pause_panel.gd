@@ -19,12 +19,27 @@ func _build() -> void:
 	_menu.position = Vector2(236, 118)
 	_menu.back.connect(_resume)
 	_menu.add("RESUME", _resume)
-	_menu.add("RETRY", func() -> void: Game.retry())
+	_leaving("RETRY", Game.retry)
 	_menu.add("OPTIONS", _options)
-	_menu.add("LEAVE_PARTY", func() -> void: Game.go("title" if Game.run != null else "phases"))
+	_leaving("LEAVE_PARTY", Game.go.bind("title" if Game.run != null else "phases"))
 	add_child(_menu)
 	_menu.ready_up()
 	queue_redraw()
+
+
+## Botão que abandona a partida. No modo sem fim ela pode valer meia hora, então pede
+## para apertar duas vezes e guarda o recorde.
+func _leaving(text: String, action: Callable) -> void:
+	var button := _menu.add(text, func() -> void: pass)
+	button.focus_exited.connect(button.set_text.bind(text))
+	button.pressed.connect(func() -> void:
+		if Game.run == null:
+			action.call()
+		elif button.text == "SURE":
+			Game.run.bank(Party.now.score)
+			action.call()
+		else:
+			button.text = "SURE")
 
 
 func _options() -> void:

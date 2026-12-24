@@ -30,8 +30,7 @@ func _ready() -> void:
 func _count_up() -> void:
 	var players := party.players.size()
 	if Game.run != null:
-		if not party.won:
-			_beaten = Platform.submit_endless(players, Game.run.round_number, Game.run.score + party.score, Game.run.relaxed)
+		_beaten = Game.run.bank(party.score) and not party.won
 		if Game.run.round_number >= 5:
 			Platform.achieve("so_mais_uma_5")
 		if Game.run.round_number >= 10:

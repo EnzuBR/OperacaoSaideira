@@ -39,7 +39,13 @@ func _ready() -> void:
 	focus_exited.connect(func() -> void:
 		listening = false
 		queue_redraw())
-	mouse_entered.connect(grab_focus)
+	Controls.follow_mouse(self)
+
+
+## Para a opção que também muda por fora, como a tela cheia pelo F11.
+func follow(key: String) -> void:
+	value = Save.setting(key)
+	queue_redraw()
 
 
 func _gui_input(event: InputEvent) -> void:

@@ -23,10 +23,12 @@ var rng := RandomNumberGenerator.new()
 var relaxed := false
 
 var _recent: Array[String] = []
+var _to_beat := 0
 
 
 ## `fixed` repete o mesmo sorteio, para os testes.
 func begin(fixed: int = 0) -> void:
+	_to_beat = int(Save.data.endless[str(Game.players)].score)
 	if fixed != 0:
 		rng.seed = fixed
 	else:
@@ -64,6 +66,13 @@ func patience() -> float:
 	return maxf(0.5, 1.0 - 0.04 * float(round_number - 1))
 
 
+## Grava o recorde com o que foi feito até aqui: vale na derrota, na rodada vencida e na
+## desistência. Devolve se passou do recorde que havia quando a partida começou.
+func bank(points: int) -> bool:
+	Platform.submit_endless(Game.players, round_number, score + points, relaxed)
+	return score + points > _to_beat
+
+
 func finish_round(points: int, cascos_left: int) -> void:
 	score += points
 	cascos = maxi(cascos_left, mini(cascos_left + REFILL, MAX_CASCOS))
@@ -82,7 +91,7 @@ func choose(perk: String) -> void:
 func _draw_choices() -> Array[String]:
 	var pool: Array[String] = []
 	for id in Mods.PERKS:
-		if id in perks and (id in Mods.ONCE or perks.count(id) >= 3):
+		if perks.count(id) >= Mods.LIMIT.get(id, 3):
 			continue
 		pool.append(id)
 	var picked: Array[String] = []
