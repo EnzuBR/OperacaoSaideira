@@ -1,0 +1,384 @@
+keys,pt_BR,en
+GAME_TITLE_1,Operação,Operation
+GAME_TITLE_2,Saideira,Last Call
+PLAY,Jogar,Play
+PLAYERS_1,1 jogador,1 player
+PLAYERS_2,2 jogadores,2 players
+ENDLESS,Só mais uma,Just one more
+ENDLESS_INFO,"Bata a meta da rodada, escolha uma ajuda e encare a próxima encrenca. Casco perdido não volta.","Hit the round goal, pick some help and face the next trouble. Lost bottles stay lost."
+ENDLESS_LOCKED,Passe da Casa cheia para liberar,Clear Full house to unlock
+ENDLESS_BEST,Recorde: rodada %d · %d pontos,Best: round %d · %d points
+OPTIONS,Opções,Options
+CREDITS,Créditos,Credits
+QUIT_GAME,Sair,Quit
+BACK,Voltar,Back
+RESUME,Continuar,Resume
+RETRY,De novo,Retry
+LEAVE_PARTY,Sair da festa,Leave the party
+PAUSED,Pausa,Paused
+PHASES,Fases,Parties
+PHASES_TITLE,A noite toda,All night long
+PHASE_LOCKED,Vença a anterior para abrir,Clear the previous one to unlock
+PHASE_GATE,Estrelas que faltam para abrir: %d,Stars still needed: %d
+NEXT_GATE,Estrelas que faltam para a próxima festa: %d,Stars needed for the next party: %d
+PHASE_BEST,Recorde %d,Best %d
+PHASE_1,Esquenta,Warm-up
+PHASE_1_INFO,"Sirva cerveja gelada e traga os cascos de volta: sem casco, o bar não manda mais.","Serve cold beer and bring the empties back: no empties, no refills from the bar."
+PHASE_2,Acende a brasa,Light the grill
+PHASE_2_INFO,"Agora tem espetinho. Asse, sirva no ponto e fique de olho no Caramelo.","Skewers are on. Grill them, serve them just right and keep an eye on Caramelo."
+PHASE_3,Casa cheia,Full house
+PHASE_3_INFO,"A tia quer conversar, o cunhado quer ajudar e a pista atravessou o caminho.","Auntie wants to talk, your brother-in-law wants to help and the dance floor is in the way."
+PHASE_4,Final do campeonato,Championship final
+PHASE_4_INFO,A TV só pega se alguém segurar a antena. Adivinha quem.,The TV only works if someone holds the antenna. Guess who.
+PHASE_5,Abaixa esse som!,Turn that down!
+PHASE_5_INFO,A festa pulou para a laje do lado. A vizinha quer dormir.,The party spilled onto the next rooftop. The neighbor wants to sleep.
+PHASE_6,"A última, mesmo","The last one, really"
+PHASE_6_INFO,"Chuva, tio, tia, cunhado e vizinha. Aguente até o sol nascer.","Rain, uncle, auntie, brother-in-law and neighbor. Hold out until sunrise."
+ROUND,Rodada %d,Round %d
+ROUND_DONE,Rodada %d fechada,Round %d done
+ENDLESS_OVER,Parou na rodada %d,Ended on round %d
+PRESS_START,%s para começar,%s to start
+DO_MOVE,andar,move
+DO_ACT,pegar e servir,grab and serve
+DO_DASH,arrancada,dash
+DO_THROW,jogar,throw
+STICK,Direcional,Stick
+ARROWS,Setas,Arrows
+ON,Sim,On
+OFF,Não,Off
+PRESS_KEY,Aperte a tecla,Press a key
+OPT_MUSIC,Música,Music
+OPT_EFFECTS,Efeitos,Effects
+OPT_SHAKE,Tremor e clarões,Shake and flashes
+OPT_RUMBLE,Vibração do controle,Controller rumble
+OPT_FULLSCREEN,Tela cheia,Fullscreen
+OPT_SHARP,Pixel exato,Exact pixels
+OPT_CALM,Modo tranquilo,Relaxed mode
+OPT_LANG,Idioma,Language
+OPT_KEYS,Trocar teclas,Change keys
+KEYS_LEFT_TITLE,Teclas: lado esquerdo,Keys: left side
+KEYS_RIGHT_TITLE,Teclas: lado direito,Keys: right side
+KEYS_OTHER_SIDE,Outro lado,Other side
+KEYS_RESET,Restaurar,Reset
+KEY_UP,Cima,Up
+KEY_DOWN,Baixo,Down
+KEY_LEFT,Esquerda,Left
+KEY_RIGHT,Direita,Right
+KEY_ACT,Pegar e servir,Grab and serve
+KEY_DASH,Arrancada,Dash
+KEY_THROW,Jogar,Throw
+KEY_SPACE,Espaço,Space
+KEY_RSHIFT,Shift dir.,R Shift
+PARTY_WON,A festa vingou!,What a party!
+PARTY_LOST,Acabaram os cascos,Out of bottles
+RESULT_WON,A festa vingou!,What a party!
+RESULT_LOST,A festa secou,The party ran dry
+LOST_WHY,"Sem casco, o bar não manda cerveja.","No empties, no beer from the bar."
+PARTY_COLD,A festa esfriou,The party fizzled out
+LOST_QUOTA,Faltaram %d pontos para a meta da rodada.,%d points short of the round goal.
+QUOTA,Meta %d,Goal %d
+QUOTA_DONE,Meta batida,Goal met
+QUOTA_MET,Meta batida!,Goal met!
+QUOTA_ROUND,Meta da rodada: %d pontos,Round goal: %d points
+CASCOS_LEFT,Cascos que sobraram: %d,Bottles left: %d
+POINTS,%d pontos,%d points
+NEW_RECORD,Novo recorde!,New record!
+NEXT_STAR,Faltaram %d para a próxima estrela,%d short of the next star
+NEXT_PHASE,Próxima festa,Next party
+SEE_DAWN,Ver o sol nascer,Watch the sunrise
+CHOOSE_HELP,Escolher ajuda,Pick your help
+FACT_AUNT,A tia segurou a conversa por %d s,Auntie kept you talking for %d s
+FACT_SAVES,Garrafas salvas no ar: %d,Mid-air saves: %d
+FACT_BROKEN,Garrafas quebradas: %d,Bottles broken: %d
+FACT_STOLEN,Cascos que foram embora: %d,Bottles that walked out: %d
+FACT_UNCLE,Geladas por conta do tio: %d,Cold ones uncle drank: %d
+FACT_DOG,Espetinhos que o Caramelo roubou: %d,Skewers Caramelo stole: %d
+FACT_PETS,Carinhos no Caramelo: %d,Times you petted Caramelo: %d
+FACT_SLIPS,Tombos no molhado: %d,Slips on the wet floor: %d
+FACT_BURNT,Espetinhos que viraram carvão: %d,Skewers turned to charcoal: %d
+FACT_GOALS,Gols que a galera viu: %d,Goals the crowd got to see: %d
+FACT_RESCUED,Cascos recuperados na porta: %d,Bottles recovered at the door: %d
+FACT_SERVED,Pedidos entregues: %d,Orders served: %d
+FACT_COMBO,Maior sequência: x%d,Best streak: x%d
+PERKS_TITLE,Quem vai te ajudar?,Who's going to help?
+PERKS_NEXT,Próxima rodada:,Next round:
+PERKS_OWNED,Já na festa:,Already in:
+WHOA,Opa!,Whoa!
+FIVE_SECONDS,Regra dos 5 segundos!,Five-second rule!
+COLD_ONE,gelada,cold one
+MINE,Essa é minha!,Mine!
+WOOF,Au!,Woof!
+WARMING,Esquentando!,Warming up!
+FIRE_OUT,A brasa apagou!,The fire went out!
+PAGODE_BACK,Voltou o pagode!,Pagode's back!
+LOW_VOLUME,som baixo,low volume
+SPLASH,Balde d'água da vizinha!,A bucket from next door!
+ICY,Trincando!,Ice cold!
+JUICY,No ponto!,Just right!
+NICE_THROW,Que mira!,Nice throw!
+CAME_BACK,Voltou!,Won back!
+QUIT,Cansou de esperar,Tired of waiting
+SAVED,Salvou!,Saved!
+TAPED,Fita crepe!,Taped up!
+MINUS_CASCO,-1 casco,-1 bottle
+GOAL,GOOOL!,GOOOAL!
+GOAL_MISSED,O sinal caiu na hora do gol,The signal dropped right on the goal
+LAST_CALL,SAIDEIRA! Tudo vale o dobro,LAST CALL! Double points
+EVENT_NEIGHBOR,A vizinha abriu a janela,The neighbor opened her window
+EVENT_RAIN,Vai chover!,Rain is coming!
+EVENT_GOAL,É ataque! Todo mundo na TV,They're attacking! Everyone to the TV
+EVENT_CONGA,Trenzinho!,Conga line!
+VERB_PICK,Pegar,Pick up
+VERB_CHILL,Gelar,Chill
+VERB_SWAP,Trocar por gelada,Swap for a cold one
+VERB_TRADE,Trocar por cheia,Swap for a full one
+VERB_TAKE_COLD,Pegar gelada,Take a cold one
+VERB_RETURN,Devolver casco,Return bottle
+VERB_TAKE_FULL,Pegar cerveja,Take beer
+VERB_GRILL,Pôr na brasa,Grill it
+VERB_TAKE_MEAT,Pegar espeto,Take skewer
+VERB_TAKE_BURNT,Tirar queimado,Clear burnt one
+VERB_LIGHT,Acender (segure),Light it (hold)
+VERB_TAKE_RAW,Pegar espeto cru,Take raw skewer
+VERB_MUSIC_BACK,Voltar o pagode (segure),Pagode back on (hold)
+VERB_TURN_DOWN,Abaixar o som (segure),Turn it down (hold)
+VERB_TURN_UP,Aumentar o som (segure),Turn it up (hold)
+VERB_FIX,Segurar a antena,Hold the antenna
+VERB_COVER,Puxar a lona (segure),Pull the tarp (hold)
+VERB_SERVE,Servir,Serve
+VERB_GIVE,Dar,Give
+VERB_FREE,Resgatar,Rescue
+VERB_PET,Carinho (segure),Pet (hold)
+TIP_TAKE,{act} no isopor: pegue uma gelada. Cabem três na mão.,{act} at the cooler: grab a cold one. You can carry three.
+TIP_SERVE,"Leve para quem está pedindo, antes que esquente.","Take it to whoever is asking, before it warms up."
+TIP_PICK,"Bebeu, largou o casco no chão. Recolha com {act}.","Done drinking, bottle on the floor. Pick it up with {act}."
+TIP_RETURN,Leve o casco para a cesta: o bar troca por uma cheia.,Take the empty to the basket: the bar swaps it for a full one.
+TIP_CHILL,A cerveja sobe quente. Ponha no isopor para gelar.,Refills come up warm. Put them in the cooler to chill.
+TIP_UNCLE,"O tio fareja gelada na mão dos outros. Corra, ou dê uma para ele sossegar.","Uncle can smell a cold one in your hands. Run, or give him one."
+TIP_AUNT,A tia puxou conversa: balance o direcional para escapar.,Auntie wants to chat: wiggle left and right to escape.
+TIP_BROTHER,O cunhado mexe no que não deve. Um esbarrão com {dash} resolve.,Your brother-in-law tampers with things. A bump with {dash} fixes it.
+TIP_DOG,"O Caramelo rouba carne sozinha. Carinho acalma: chegue perto, segure {act}.","Caramelo steals unguarded meat. Petting calms him: get close, hold {act}."
+TIP_RAIN,Chuva apaga a brasa e molha o chão. Segure {act} na manivela da lona.,Rain kills the fire and wets the floor. Hold {act} at the tarp crank.
+TIP_GOAL,O sinal vai cair! Segure {act} na TV para ninguém perder o gol.,The signal will drop! Hold {act} at the TV so nobody misses the goal.
+TIP_NEIGHBOR,Abaixe o som na caixa ou leve um espetinho até a janela.,"Turn the music down at the speaker, or take a skewer to the window."
+TIP_QUIT,Quem cansa de esperar leva um casco embora. Recupere com {dash}.,Guests who give up walk off with a bottle. Get it back with {dash}.
+TIP_CONGA,O trenzinho não para nem para beber: sirva andando ou jogue.,The conga won't even stop for a beer: serve on the move or throw it.
+TIP_LAST_CALL,Últimos 30 segundos: todo mundo pede e tudo vale o dobro.,Last 30 seconds: everyone orders and everything counts double.
+TIP_GRILL,"Espere o marcador ficar verde. Passou disso, queima.","Wait for the marker to turn green. Past that, it burns."
+TIP_DASH,{dash} dá uma arrancada. Em cima de poça é tombo.,{dash} to dash. Over a puddle you'll slip.
+TIP_THROW,"{throw} joga o que está na mão: segure para mirar, solte para jogar.","{throw} to throw what you carry: hold to aim, release to let go."
+BARK_HEY,Ei! Devolve!,Hey! Give it back!
+BARK_BREAK,Êêêêê!,Heeey!
+BARK_AUNT_SPOT,"Ô, vem cá!",There you are!
+BARK_AUNT_BYE,"Tá, vai lá, vai.","Fine, off you go."
+BARK_AUNT_BUMP,Que pressa é essa?,What's the rush?
+BARK_BROTHER_NUDGE,"Calma, eu entendo disso.","Relax, I know this stuff."
+BARK_BEER_1,Tem gelada?,Got a cold one?
+BARK_BEER_2,Desce uma!,Pour me one!
+BARK_BEER_3,Garganta seca...,So thirsty...
+BARK_BEER_4,"Uma geladinha, por favor.","A cold one, please."
+BARK_BEER_5,Cadê a cerveja?,Where's the beer?
+BARK_MEAT_1,E a carne?,How's the meat?
+BARK_MEAT_2,Sai um espetinho?,Got a skewer?
+BARK_MEAT_3,"Esse cheiro, viu...","That smell, though..."
+BARK_MEAT_4,Que fome!,I'm starving!
+BARK_WARM_1,Tá quente!,It's warm!
+BARK_WARM_2,Isso é chá?,Is this tea?
+BARK_WARM_3,Gela mais um pouco.,Chill it some more.
+BARK_WARM_4,"Quente não, né?","Not warm, come on."
+BARK_BUMP_1,Opa!,Whoa!
+BARK_BUMP_2,Olha a frente!,Watch it!
+BARK_BUMP_3,Meu pé!,My foot!
+BARK_BUMP_4,Calma aí!,Easy there!
+BARK_LEAVE_1,Vou pro bar.,I'm off to the bar.
+BARK_LEAVE_2,Levo a minha.,Taking mine with me.
+BARK_LEAVE_3,Festa sem cerveja? Fui.,No beer? I'm out.
+BARK_LEAVE_4,Essa fica de lembrança.,This one's a souvenir.
+BARK_THANKS_1,Aí sim!,Now we're talking!
+BARK_THANKS_2,Valeu!,Cheers!
+BARK_THANKS_3,Melhor laje da rua!,Best rooftop in town!
+BARK_THANKS_4,Salvou minha noite!,You saved my night!
+BARK_ARRIVE_1,Cheguei!,I'm here!
+BARK_ARRIVE_2,Trouxe gelo! Mentira.,I brought ice! Kidding.
+BARK_ARRIVE_3,Cadê o povo?,Where's everyone?
+BARK_ARRIVE_4,Só vim dar um oi.,Just popping in.
+BARK_ARRIVE_5,Que cheiro bom!,Smells great!
+BARK_RAIN_1,Minha chapinha!,My hair!
+BARK_RAIN_2,Olha a roupa no varal!,Get the laundry in!
+BARK_RAIN_3,É só uma garoa.,It's just a drizzle.
+BARK_RAIN_4,Cobre a carne!,Cover the meat!
+BARK_SIGNAL_1,A antena!,The antenna!
+BARK_SIGNAL_2,Logo agora?!,"Now, of all times?!"
+BARK_SIGNAL_3,Segura a antena!,Hold the antenna!
+BARK_SIGNAL_4,Mexe na palha de aço!,Wiggle the steel wool!
+BARK_MISSED_1,Não acredito!,I can't believe it!
+BARK_MISSED_2,Foi gol?!,Was that a goal?!
+BARK_MISSED_3,Perdi o gol...,I missed it...
+BARK_MISSED_4,O vizinho gritou antes!,The neighbors yelled first!
+BARK_UNCLE_IN_1,Só uma passadinha.,Just dropping by.
+BARK_UNCLE_IN_2,Uma só e eu vou embora.,One beer and I'm gone.
+BARK_UNCLE_IN_3,"Opa, tem cerveja?","Oh, is that beer?"
+BARK_UNCLE_1,Só mais uma!,Just one more!
+BARK_UNCLE_2,Essa aí é minha?,Is that one mine?
+BARK_UNCLE_3,"Opa, gelada!","Ooh, a cold one!"
+BARK_UNCLE_4,Guarda uma pra mim!,Save me one!
+BARK_UNCLE_TIRED_1,"Ai, meu joelho...","Ow, my knee..."
+BARK_UNCLE_TIRED_2,"Peraí, peraí...","Hold on, hold on..."
+BARK_UNCLE_TIRED_3,Já não corro como antes.,I used to be faster.
+BARK_UNCLE_HAPPY_1,Essa foi a última.,That was the last one.
+BARK_UNCLE_HAPPY_2,Agora eu vou. Mentira.,Leaving now. Kidding.
+BARK_UNCLE_HAPPY_3,No meu tempo...,Back in my day...
+BARK_YOURS_1,Então me dá a sua!,Then I'll take yours!
+BARK_YOURS_2,Essa aí serve!,That one will do!
+BARK_YOURS_3,Levo de lembrança!,Consider it a souvenir!
+BARK_UNCLE_GOT_1,Peguei!,Got it!
+BARK_UNCLE_GOT_2,"Valeu, família!","Thanks, family!"
+BARK_UNCLE_GOT_3,Essa eu levo.,I'll take that.
+BARK_UNCLE_GIFT_1,Aí eu te vi!,That's the spirit!
+BARK_UNCLE_GIFT_2,Melhor festa do ano!,Party of the year!
+BARK_UNCLE_GIFT_3,Eu que criei!,I raised this one!
+BARK_AUNT_IN_1,Que laje linda! Já comeu?,Lovely place! Have you eaten?
+BARK_AUNT_IN_2,Vim cedo pra ajudar.,I came early to help.
+BARK_AUNT_IN_3,Cadê meu abraço?,Where's my hug?
+BARK_AUNT_TALK_1,Já vai? Fica mais!,Leaving already? Stay!
+BARK_AUNT_TALK_2,E os namoradinhos?,"So, seeing anyone?"
+BARK_AUNT_TALK_3,Você emagreceu!,You've lost weight!
+BARK_AUNT_TALK_4,Lembra da Cleusa?,Remember Cleusa?
+BARK_AUNT_TALK_5,Tá comendo direito?,Are you eating well?
+BARK_AUNT_TALK_6,Te peguei no colo!,I held you as a baby!
+BARK_AUNT_TALK_7,A filha da Neide casou.,Neide's girl got married.
+BARK_AUNT_TALK_8,Leva um casaco!,Take a jacket!
+BARK_AUNT_GIFT_1,"Ai, que amor!","Aww, how sweet!"
+BARK_AUNT_GIFT_2,Vale ouro!,Worth gold!
+BARK_AUNT_GIFT_3,Não precisava!,You shouldn't have!
+BARK_BROTHER_IN_1,Deixa que eu ajudo.,Let me help.
+BARK_BROTHER_IN_2,"Tá fazendo errado, hein?",You're doing it wrong.
+BARK_BROTHER_IN_3,Eu faria diferente.,I'd do it differently.
+BARK_BROTHER_GO_1,Deixa comigo!,I've got this!
+BARK_BROTHER_GO_2,Vou dar um jeito nisso.,Let me fix that.
+BARK_BROTHER_GO_3,Assim não dá.,This won't do.
+BARK_BROTHER_GRILL_1,Falta fogo!,Needs more fire!
+BARK_BROTHER_GRILL_2,Carne é fogo alto!,Meat wants high heat!
+BARK_BROTHER_GRILL_3,Abana que melhora!,"Fan it, trust me!"
+BARK_BROTHER_COOLER_1,Tem que deixar respirar.,It has to breathe.
+BARK_BROTHER_COOLER_2,Abre que gela mais!,Lid off chills faster!
+BARK_BROTHER_COOLER_3,Conheço um truque.,I know a trick.
+BARK_BROTHER_SPEAKER_1,Agora uma pra sofrer!,"Now, a sad one!"
+BARK_BROTHER_SPEAKER_2,Essa aqui é boa!,This one's good!
+BARK_BROTHER_SPEAKER_3,Pagode de novo?,Pagode again?
+BARK_BROTHER_DONE_1,De nada!,You're welcome!
+BARK_BROTHER_DONE_2,Viu como ficou?,See? Perfect.
+BARK_BROTHER_DONE_3,"Se precisar, tô aqui.",Call me if you need me.
+BARK_BROTHER_GIFT_1,Agora sim!,Now that's better!
+BARK_BROTHER_GIFT_2,"Tá, tá, faz do seu jeito.","Fine, have it your way."
+BARK_BROTHER_GIFT_3,"Cerveja boa, hein?","Good beer, huh?"
+BARK_BROTHER_SHOVE_1,Grosseria!,Rude!
+BARK_BROTHER_SHOVE_2,Só queria ajudar!,I was only helping!
+BARK_BROTHER_SHOVE_3,Vou contar pra sua mãe!,I'm telling your mother!
+BARK_HELPER_1,Deixa os cascos comigo!,Leave the bottles to me!
+BARK_HELPER_2,Vim dar uma força.,Here to lend a hand.
+BARK_KID_1,Tá com você!,You're it!
+BARK_KID_2,Iuhuuu!,Wheee!
+BARK_KID_3,Não me pega!,Can't catch me!
+BARK_NEIGHBOR_1,Abaixa esse som!,Turn that down!
+BARK_NEIGHBOR_2,Tem gente dormindo!,People are sleeping!
+BARK_NEIGHBOR_3,Olha a hora!,Look at the time!
+BARK_NEIGHBOR_4,Vou chamar o síndico!,I'm calling the super!
+BARK_NEIGHBOR_FOOD_1,Hmm... pode aumentar!,Mmm... turn it up!
+BARK_NEIGHBOR_FOOD_2,Tem mais desse?,Got any more?
+BARK_NEIGHBOR_FOOD_3,Até que a festa tá boa.,"Not a bad party, actually."
+BARK_NEIGHBOR_OK_1,Assim tá bom.,That's better.
+BARK_NEIGHBOR_OK_2,"Obrigada, viu?","Thank you, dear."
+BARK_NEIGHBOR_OK_3,"Juízo, hein!","Behave, now!"
+TROUBLE_SEM_GELO,Acabou o gelo,Out of ice
+TROUBLE_SEM_GELO_INFO,O isopor gela na metade do ritmo.,The cooler chills at half speed.
+TROUBLE_SOFRENCIA,Noite de sofrência,Heartbreak night
+TROUBLE_SOFRENCIA_INFO,"Música triste, paciência curta.","Sad music, short patience."
+TROUBLE_TRES_TIAS,Três tias,Three aunties
+TROUBLE_TRES_TIAS_INFO,Todas com saudade de você.,They all missed you.
+TROUBLE_CLASSICO,Dia de clássico,Derby day
+TROUBLE_CLASSICO_INFO,Dois ataques na mesma rodada.,Two attacks in one round.
+TROUBLE_TORO,Toró,Downpour
+TROUBLE_TORO_INFO,Chove duas vezes. A lona é sua amiga.,It rains twice. The tarp is your friend.
+TROUBLE_FESTA_CRIANCA,Festa das crianças,Kids' party
+TROUBLE_FESTA_CRIANCA_INFO,Três crianças correndo sem olhar.,Three kids running without looking.
+TROUBLE_MATILHA,A matilha,The pack
+TROUBLE_MATILHA_INFO,O Caramelo trouxe os amigos.,Caramelo brought friends.
+TROUBLE_CHAO_ENSABOADO,Chão ensaboado,Soapy floor
+TROUBLE_CHAO_ENSABOADO_INFO,Alguém lavou a laje. Arrancada é tombo.,Someone washed the floor. Dash and you slip.
+TROUBLE_SEDE,Sede de deserto,Desert thirst
+TROUBLE_SEDE_INFO,"Todo mundo quer cerveja, o tempo todo.","Everyone wants beer, all the time."
+TROUBLE_CASCO_FRACO,Casco fraco,Thin glass
+TROUBLE_CASCO_FRACO_INFO,Garrafa derrubada chega mais rápido ao chão.,Dropped bottles hit the floor sooner.
+TROUBLE_VIZINHA_PLANTAO,Vizinha de plantão,Neighbor on duty
+TROUBLE_VIZINHA_PLANTAO_INFO,Ela reclama duas vezes.,She complains twice.
+TROUBLE_DOIS_CUNHADOS,Dois cunhados,Two brothers-in-law
+TROUBLE_DOIS_CUNHADOS_INFO,O dobro de ajuda que você não pediu.,Twice the help you didn't ask for.
+TROUBLE_TRENZINHO,Trenzinho sem freio,Runaway conga
+TROUBLE_TRENZINHO_INFO,"A fila sai três vezes, e continua com sede.","The line starts up three times, and stays thirsty."
+PERK_ISOPOR_MAIOR,Isopor maior,Bigger cooler
+PERK_ISOPOR_MAIOR_INFO,+3 vagas no isopor,+3 cooler slots
+PERK_GELO_SECO,Gelo seco,Dry ice
+PERK_GELO_SECO_INFO,Gela 60% mais rápido,Chills 60% faster
+PERK_CHINELO_NOVO,Chinelo novo,New flip-flops
+PERK_CHINELO_NOVO_INFO,Anda 12% mais rápido,Walk 12% faster
+PERK_MAO_CHEIA,Mão cheia,Full hands
+PERK_MAO_CHEIA_INFO,Cabe mais um item na mão,Carry one more item
+PERK_PRIMO,Primo na área,Cousin on call
+PERK_PRIMO_INFO,Um primo recolhe cascos para você,A cousin picks up empties for you
+PERK_MAIS_CASCOS,Engradado extra,Extra crate
+PERK_MAIS_CASCOS_INFO,+3 cascos agora,+3 bottles right now
+PERK_CARVAO_BOM,Carvão do bom,Good charcoal
+PERK_CARVAO_BOM_INFO,Assa mais rápido e demora a queimar,Cooks faster and burns slower
+PERK_CARAMELO_ADESTRADO,Caramelo adestrado,Trained Caramelo
+PERK_CARAMELO_ADESTRADO_INFO,Traz casco em vez de roubar carne,Fetches empties instead of stealing meat
+PERK_FONE,Fone de ouvido,Headphones
+PERK_FONE_INFO,"A tia fala, você não ouve","Auntie talks, you don't hear"
+PERK_DISK_GELADA,Disk-gelada,Beer hotline
+PERK_DISK_GELADA_INFO,A cesta volta quase duas vezes mais rápido,The basket comes back almost twice as fast
+PERK_PAGODE_90,Pagode anos 90,'90s pagode
+PERK_PAGODE_90_INFO,Convidados esperam 20% mais,Guests wait 20% longer
+PERK_PE_FIRME,Pé firme,Steady feet
+PERK_PE_FIRME_INFO,Esbarrão balança menos a pilha,Bumps shake your stack less
+PERK_CAIXA_TERMICA,Cervegela,Beer koozie
+PERK_CAIXA_TERMICA_INFO,A gelada quase não esquenta na mão,Beer barely warms in your hands
+PERK_FITA_CREPE,Fita crepe,Duct tape
+PERK_FITA_CREPE_INFO,As 2 primeiras quedas da rodada não quebram,The first 2 drops each round don't break
+PERK_ANTIDERRAPANTE,Antiderrapante,Non-slip soles
+PERK_ANTIDERRAPANTE_INFO,Nunca mais escorrega,Never slip again
+ACHIEVED,Conquista,Achievement
+ACH_PRIMEIRA_GELADA,Primeira gelada,First cold one
+ACH_PRIMEIRA_GELADA_INFO,Chegue ao fim de uma festa,Make it to the end of a party
+ACH_SALVOU,Mão santa,Safe hands
+ACH_SALVOU_INFO,Salve 10 garrafas no ar,Catch 10 falling bottles
+ACH_CARINHO,Bom garoto,Good boy
+ACH_CARINHO_INFO,Faça carinho no Caramelo,Pet Caramelo
+ACH_TIA,Resgate na laje,Rooftop rescue
+ACH_TIA_INFO,"Em dupla, tire alguém da conversa da tia","In co-op, free your partner from auntie"
+ACH_GOL,Técnico de TV,TV technician
+ACH_GOL_INFO,Segure a antena a tempo do gol,Fix the antenna in time for a goal
+ACH_VIZINHA,Boa vizinhança,Good neighbors
+ACH_VIZINHA_INFO,Faça as pazes com a vizinha,Make peace with the neighbor
+ACH_CASCO_ZERO,Nenhum a menos,Not one less
+ACH_CASCO_ZERO_INFO,Termine uma festa sem perder casco,Finish a party without losing a bottle
+ACH_TRES_ESTRELAS,Festa do ano,Party of the year
+ACH_TRES_ESTRELAS_INFO,Ganhe três estrelas numa fase,Earn three stars at a party
+ACH_AMANHECEU,Amanheceu,Sunrise
+ACH_AMANHECEU_INFO,Termine a última festa,Finish the last party
+ACH_SO_MAIS_UMA_5,Só mais cinco,Just five more
+ACH_SO_MAIS_UMA_5_INFO,Chegue à rodada 5 do Só mais uma,Reach round 5 of Just one more
+ACH_SO_MAIS_UMA_10,Só mais dez,Just ten more
+ACH_SO_MAIS_UMA_10_INFO,Chegue à rodada 10 do Só mais uma,Reach round 10 of Just one more
+ACH_DUPLA,Festa a dois,Party of two
+ACH_DUPLA_INFO,Termine uma festa em dupla,Finish a party in co-op
+ENDING_1,O sol nasceu.,The sun came up.
+ENDING_2,O último casco voltou para o bar.,The last bottle went back to the bar.
+ENDING_3,A vizinha dormiu. Finalmente.,The neighbor is asleep. Finally.
+ENDING_4,O Caramelo também. De barriga cheia.,So is Caramelo. With a full belly.
+ENDING_5,Só faltou uma coisa...,Only one thing left...
+ENDING_6,— Só mais uma?,— Just one more?
+CREDITS_BY,Um jogo de,A game by
+CREDITS_MADE,Feito com Godot Engine,Made with Godot Engine
+CREDITS_FONT,Fonte Jersey 10: The Soft Type Project Authors (SIL OFL 1.1),Jersey 10 font: The Soft Type Project Authors (SIL OFL 1.1)
+CREDITS_LICENSES,Licenças,Licenses
+CREDITS_THANKS,Beba com moderação. Vendido só para maiores de 18 anos.,Drink responsibly. Adults only.

@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://party/level.gd" id="1"]
+[ext_resource type="Script" path="res://party/pieces/rug.gd" id="2"]
+[ext_resource type="PackedScene" path="res://party/pieces/neighbor.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://party/pieces/basket.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://party/pieces/crates.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://party/pieces/cooler.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://party/pieces/grill.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://party/pieces/meat_box.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://party/pieces/tarp.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://party/pieces/speaker.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://party/pieces/samba.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://party/pieces/table.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://party/pieces/snacks.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://party/pieces/plant_sword.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://party/pieces/plant_bush.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://party/pieces/chair.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://party/pieces/spot.tscn" id="17"]
+
+[node name="Fase6" type="Node2D"]
+script = ExtResource("1")
+y_sort_enabled = true
+number = 6
+hour_start = 24.0
+hour_end = 30.0
+seconds = 210.0
+guests_start = Vector2i(4, 6)
+guests_max = Vector2i(6, 9)
+patience = 28.0
+rest = Vector2(4, 8)
+meat = 0.35
+cascos = Vector2i(10, 13)
+two_stars = Vector2i(650, 1300)
+three_stars = Vector2i(1350, 3000)
+agenda = "5 caramelo
+20 tia
+35 chuva
+60 tio
+75 vizinha
+95 trenzinho
+105 cunhado
+120 chuva
+160 vizinha"
+
+[node name="Porta" type="Marker2D" parent="."]
+position = Vector2(604, 112)
+
+[node name="Inicio1" type="Marker2D" parent="."]
+position = Vector2(260, 200)
+
+[node name="Inicio2" type="Marker2D" parent="."]
+position = Vector2(340, 200)
+
+[node name="Chao" type="Node2D" parent="."]
+
+[node name="Caquinho1" type="Node2D" parent="Chao"]
+position = Vector2(200, 200)
+script = ExtResource("2")
+size = Vector2(180, 92)
+
+[node name="Vizinha" parent="." instance=ExtResource("3")]
+position = Vector2(54, 56)
+
+[node name="Cesta" parent="." instance=ExtResource("4")]
+position = Vector2(150, 112)
+
+[node name="Pilha" parent="." instance=ExtResource("5")]
+position = Vector2(204, 114)
+
+[node name="Isopor" parent="." instance=ExtResource("6")]
+position = Vector2(300, 176)
+
+[node name="Churrasqueira" parent="." instance=ExtResource("7")]
+position = Vector2(500, 158)
+
+[node name="Carnes" parent="." instance=ExtResource("8")]
+position = Vector2(440, 128)
+
+[node name="Lona" parent="." instance=ExtResource("9")]
+position = Vector2(572, 160)
+cover = Rect2(392, 112, 168, 96)
+
+[node name="CaixaDeSom" parent="." instance=ExtResource("10")]
+position = Vector2(392, 122)
+
+[node name="Pagode" parent="." instance=ExtResource("11")]
+position = Vector2(250, 122)
+
+[node name="Mesa" parent="." instance=ExtResource("12")]
+position = Vector2(92, 206)
+
+[node name="Mesa2" parent="." instance=ExtResource("12")]
+position = Vector2(456, 300)
+
+[node name="Mesa3" parent="." instance=ExtResource("12")]
+position = Vector2(120, 322)
+
+[node name="Petiscos" parent="." instance=ExtResource("13")]
+position = Vector2(290, 334)
+
+[node name="Espada" parent="." instance=ExtResource("14")]
+position = Vector2(606, 330)
+
+[node name="Primavera" parent="." instance=ExtResource("15")]
+position = Vector2(34, 124)
+
+[node name="Cadeira" parent="." instance=ExtResource("16")]
+position = Vector2(560, 250)
+
+[node name="Lugares" type="Node2D" parent="."]
+
+[node name="Lugar1" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(228, 226)
+
+[node name="Lugar2" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(290, 238)
+
+[node name="Lugar3" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(352, 224)
+
+[node name="Lugar4" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(246, 274)
+
+[node name="Lugar5" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(330, 276)
+
+[node name="Lugar6" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(536, 236)
+
+[node name="Lugar7" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(580, 288)
+
+[node name="Lugar8" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(404, 212)
+
+[node name="Lugar9" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(180, 178)
+
+[node name="Lugar10" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(380, 318)
+
+[node name="Lugar11" parent="Lugares" instance=ExtResource("17")]
+position = Vector2(180, 262)

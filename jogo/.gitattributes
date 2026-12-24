@@ -1,0 +1,10 @@
+# O Godot grava sempre com LF. Sem isto, o Git no Windows marcaria tudo como alterado.
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.cfg text eol=lf
+*.import text eol=lf
+*.csv text eol=lf
+*.fnt text eol=lf
+*.txt text eol=lf
