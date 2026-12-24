@@ -12,6 +12,10 @@ var throw := false
 
 var index := 0
 var skill := 0.6
+## Abaixo de zero é alguém que nunca jogou: no esquenta, só vai até o que está chamando.
+var novice := false
+## Segundos apertando qualquer coisa antes de começar a jogar.
+var mess := 0.0
 ## O outro robô, para os dois não correrem atrás da mesma coisa.
 var partner: Bot
 var job := {}
@@ -34,6 +38,7 @@ static func make(number: int, level_of_skill: float) -> Bot:
 	var bot := Bot.new()
 	bot.index = number
 	bot.skill = level_of_skill
+	bot.novice = level_of_skill < 0.0
 	return bot
 
 
@@ -45,6 +50,9 @@ func tick(party: Party, delta: float) -> void:
 	move = Vector2.ZERO
 	_dash_wait -= delta
 	if party.state != Party.State.PLAYING:
+		return
+	if party.age < mess:
+		_fumble(party)
 		return
 	if player.mode == Player.Mode.HUGGED:
 		_wiggle_wait -= delta
@@ -64,6 +72,18 @@ func tick(party: Party, delta: float) -> void:
 	_do(party, player, delta)
 
 
+## Anda para um lado qualquer, segura e solta os botões sem saber o que fazem.
+func _fumble(party: Party) -> void:
+	var beat := int(party.age / 0.35)
+	var dice := RandomNumberGenerator.new()
+	dice.seed = hash([beat / 2, index, Party.fixed_seed])
+	move = Vector2.from_angle(dice.randf() * TAU) if dice.randf() < 0.85 else Vector2.ZERO
+	dice.seed = hash([beat, index, Party.fixed_seed, "botões"])
+	act = dice.randf() < 0.45
+	dash = dice.randf() < 0.12
+	throw = dice.randf() < 0.3
+
+
 # --- escolher ---------------------------------------------------------------------
 
 func _still_good(party: Party, player: Player) -> bool:
@@ -75,10 +95,25 @@ func _still_good(party: Party, player: Player) -> bool:
 		return is_instance_valid(job.npc)
 	if not is_instance_valid(job.touch.node):
 		return false
-	return not job.touch.verb(player).is_empty() or player.position.distance_to(job.touch.place()) > 60.0 or party.clock < 0.1
+	return not job.touch.verb(player).is_empty() or player.position.distance_to(job.touch.place()) > 60.0 or party.age < 0.1
+
+
+func _follow(party: Party, player: Player) -> void:
+	job = {}
+	_path = PackedVector2Array()
+	_repath = 0.0
+	var least := INF
+	for touch in party.hud.coach.useful_to(player):
+		var distance := player.position.distance_to(touch.place())
+		if distance < least:
+			least = distance
+			job = {"touch": touch, "verb": touch.verb(player)}
 
 
 func _choose(party: Party, player: Player) -> void:
+	if novice and party.warm_up:
+		_follow(party, player)
+		return
 	var options: Array[Dictionary] = []
 	var wants := {Item.Kind.BEER: 0, Item.Kind.MEAT: 0}
 	var least := 1.0
@@ -193,7 +228,7 @@ func _choose(party: Party, player: Player) -> void:
 
 func _do(party: Party, player: Player, delta: float) -> void:
 	if job.has("throw"):
-		var hold := fposmod(party.clock, 0.5) < 0.25
+		var hold := fposmod(party.age, 0.5) < 0.25
 		throw = hold
 		move = Vector2(0, 1) if player.position.y < 230 else Vector2(0, -1)
 		return

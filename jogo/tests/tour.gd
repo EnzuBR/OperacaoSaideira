@@ -58,6 +58,8 @@ class Driver extends Node:
 				Game.run.finish_round(640, 9)
 				Game.go("perks")
 			"jogadores": Game.players = int(first)
+			# aparelho:0:2 põe o jogador 1 no controle 2, com ou sem controle ligado.
+			"aparelho": Controls.sources[int(first)] = int(args[1])
 			"lang":
 				Save.data.settings.lang = first
 				TranslationServer.set_locale(first)
@@ -84,7 +86,7 @@ class Driver extends Node:
 			"foto":
 				await RenderingServer.frame_post_draw
 				get_viewport().get_texture().get_image().save_png("%s/%s.png" % [_folder, first])
-			"opcao": Save.set_setting(first, str_to_var(args[1]))
+			"opcao": Save.set_setting(first, str_to_var(":".join(args.slice(1))))
 			"perde_foco": get_tree().root.propagate_notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
 			"janela":
 				var window := get_window()
