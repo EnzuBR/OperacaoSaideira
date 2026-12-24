@@ -4,9 +4,10 @@ extends Node
 ## Uso: godot --headless --fixed-fps 60 --path jogo res://tests/play.tscn -- level=0 players=1 skill=0.6 seed=7
 ## Outras opções: endless=1, perks=a+b, trouble=x, fotos=3+20+60 pasta=C:/x (precisa de janela), idle=1, limite=30
 ## rajada=17+52 guarda 24 quadros seguidos a partir desses segundos, e suave=0 desliga a interpolação.
+## peso=1 diz a cada segundo quanto custa um quadro (precisa de janela, --disable-vsync e --max-fps 0).
 ## Com endless=1 e rodadas=12, joga o infinito inteiro, escolhendo ajudas ao acaso.
 
-var _args := {"level": "0", "players": "1", "skill": "0.6", "seed": "7", "endless": "0", "perks": "", "trouble": "", "fotos": "", "pasta": "", "idle": "0", "limite": "0", "calm": "0", "lang": "pt_BR", "round": "1", "rodadas": "1", "meta": "1", "tutoria": "0", "log": "0", "suave": "", "rajada": ""}
+var _args := {"level": "0", "players": "1", "skill": "0.6", "seed": "7", "endless": "0", "perks": "", "trouble": "", "fotos": "", "pasta": "", "idle": "0", "limite": "0", "calm": "0", "lang": "pt_BR", "round": "1", "rodadas": "1", "meta": "1", "tutoria": "0", "log": "0", "suave": "", "rajada": "", "peso": "0"}
 var _party: Party
 var _bots: Array[Bot] = []
 var _photos: Array[float] = []
@@ -17,6 +18,7 @@ var _lowest := 999
 var _held := 0.0
 var _curve := PackedStringArray()
 var _said := ""
+var _weight_left := 3.0
 
 
 func _ready() -> void:
@@ -99,6 +101,23 @@ func _next_round() -> void:
 		_party.hud._panel.queue_free()
 	_party.begin()
 	set_physics_process(true)
+
+
+func _process(delta: float) -> void:
+	if _args.peso != "1":
+		return
+	_weight_left -= delta
+	if _weight_left > 0.0:
+		return
+	_weight_left = 1.0
+	var view := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(view, true)
+	print("PESO %d quadros/s, contas %.2f ms, física %.2f ms, desenho %.2f ms na CPU e %.2f ms na GPU, %d chamadas, %d peças" % [
+		Performance.get_monitor(Performance.TIME_FPS), Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+		Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
+		RenderingServer.viewport_get_measured_render_time_cpu(view) + RenderingServer.get_frame_setup_time_cpu(),
+		RenderingServer.viewport_get_measured_render_time_gpu(view),
+		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)])
 
 
 func _physics_process(delta: float) -> void:

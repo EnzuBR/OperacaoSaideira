@@ -12,15 +12,15 @@ const CLOTHES := preload("res://art/coisas/roupas.png")
 const MAT := preload("res://art/enfeites/capacho.png")
 const NEON := preload("res://art/enfeites/neon.png")
 const SOOT := preload("res://art/enfeites/fuligem.png")
+const BUNTING := preload("res://art/enfeites/bandeirinhas.png")
+const LAMP := preload("res://art/enfeites/lampada.png")
 const STORM_FLOOR := Color(0.3, 0.37, 0.54)
 const STORM_PEOPLE := Color(0.78, 0.86, 1.0)
 const BULB := Color(1.0, 0.84, 0.58)
 const EMBER := Color(1.0, 0.62, 0.36)
 const DISCO: Array[Color] = [Color("86e6c4"), Color("ffb347"), Color("f47a74"), Color("7aa8ff")]
-const FLAGS := {
-	"junina": [Color("ffca73"), Color("f47a74"), Color("86e6c4"), Color("8fb8ff"), Color("fff1d0")],
-	"copa": [Color("4cc46e"), Color("ffd84e"), Color("4cc46e"), Color("ffd84e"), Color("5c8cf0")],
-}
+## Linha da folha de bandeirinhas.
+const FLAGS := {"junina": 0, "copa": 1}
 ## Canto da porta, topo da mureta e as duas pontas de cada poste.
 const DOOR := Vector2(876, 64)
 const LEDGE := 105.0
@@ -52,9 +52,10 @@ var _bulbs := Node2D.new()
 var _floor: Sprite2D
 var _door := 0.0
 var _bulb_places := PackedVector2Array()
+var _wire := PackedVector2Array()
 var _furniture: Array[Sprite2D] = []
 var _clothes: Array[int] = [0, 4, 1]
-var _flags: Array = FLAGS.junina
+var _flags := 0
 var _beyond: Texture2D
 var _beyond_x := 0.0
 var _neon := true
@@ -135,15 +136,19 @@ func adopt(level: Level) -> void:
 
 func open_door() -> void:
 	_door = 0.9
+	_fixed.queue_redraw()
 
 
 func _process(delta: float) -> void:
-	_door = maxf(0.0, _door - delta)
+	if _door > 0.0:
+		_door = maxf(0.0, _door - delta)
+		if _door == 0.0:
+			_fixed.queue_redraw()
 	if party != null:
 		hour = party.hour()
 		storm = party.storm
 	apply()
-	for layer: Node2D in [_marks, _shade, _wet, _fixed, _trims, _glow, _bulbs]:
+	for layer: Node2D in [_shade, _wet, _trims, _glow, _bulbs]:
 		layer.queue_redraw()
 
 
@@ -315,28 +320,30 @@ func _print(layer: Node2D, sprite: Sprite2D, tone: Color) -> void:
 # --- paredes -----------------------------------------------------------------------------
 
 func _hang(from: Vector2, to: Vector2, sag: float) -> void:
+	_wire.append(from)
 	for i in 12:
 		var t := (i + 0.5) / 12.0
-		_bulb_places.append(from.lerp(to, t) + Vector2(0, sin(t * PI) * sag))
+		var at := (from.lerp(to, t) + Vector2(0, sin(t * PI) * sag)).round()
+		_bulb_places.append(at)
+		_wire.append(at)
+	_wire.append(to)
 
 
 ## Cordão de bandeirinhas, sobra da festa junina.
 func _draw_flags(from: Vector2, to: Vector2, sag: float) -> void:
 	var time := Time.get_ticks_msec() * 0.001
 	var count := int(from.distance_to(to) / 17.0)
-	var last := from
+	var points := PackedVector2Array()
 	for i in count + 1:
 		var t := float(i) / count
-		var at := (from.lerp(to, t) + Vector2(0, sin(t * PI) * sag)).round()
-		_trims.draw_line(last, at, Color("4a4458"), 1.0)
-		last = at
-		if i == 0 or i == count:
-			continue
+		points.append((from.lerp(to, t) + Vector2(0, sin(t * PI) * sag)).round())
+	_trims.draw_polyline(points, Color("4a4458"), 1.0)
+	for i in range(1, count):
+		# Presa em cima, a bandeira entorta para onde o vento leva a barra.
 		var sway := roundf(sin(time * (2.0 + storm * 5.0) + i * 0.8) * (1.4 + storm * 4.0))
-		var tone: Color = _flags[i % _flags.size()]
-		var hem := Vector2(sway, 0)
-		_trims.draw_colored_polygon(PackedVector2Array([at + Vector2(-5, 0), at + Vector2(6, 0), at + Vector2(6, 13) + hem, at + Vector2(0.5, 8) + hem, at + Vector2(-5, 13) + hem]), tone)
-		_trims.draw_rect(Rect2(at + Vector2(-5, 0), Vector2(11, 2)), tone.lightened(0.35))
+		_trims.draw_set_transform_matrix(Transform2D(Vector2.RIGHT, Vector2(sway / 13.0, 1.0), points[i]))
+		_trims.draw_texture_rect_region(BUNTING, Rect2(-5, 0, 11, 14), Rect2((i % 5) * 11, _flags * 14, 11, 14))
+	_trims.draw_set_transform(Vector2.ZERO)
 
 
 ## Tudo que está preso nas paredes.
@@ -443,25 +450,19 @@ func _draw_bulbs() -> void:
 	var tubes := _sign_light()
 	if tubes > 0.0:
 		c.draw_texture_rect_region(NEON, Rect2(SIGN, SIGN_SIZE), Rect2(Vector2(SIGN_SIZE.x, 0), SIGN_SIZE), Color(1, 1, 1, tubes))
-	var wire := Color("1a1a2c")
-	var last := Vector2(168, 48)
+	c.draw_polyline(_wire, Color("1a1a2c"), 1.0)
+	# Uma leva de cada vez, para a placa de vídeo desenhar todas de uma vez só.
+	if light > 0.05:
+		var beat := int(Audio.beat())
+		var sad := party != null and party.speaker != null and (party.speaker.sad or not party.speaker.loud)
+		for i in _bulb_places.size():
+			var bright := light * (0.75 + 0.25 * float((i + beat) % 2 == 0)) if not sad else light * 0.6
+			c.draw_texture(_brilho, _bulb_places[i] - Vector2(24, 19), Color(1.0, 0.72, 0.34, 0.5 * bright))
+	var glass := minf(1.0, light * 1.6) if light > 0.05 else 0.0
 	for at in _bulb_places:
-		c.draw_line(last, at, wire, 1.0)
-		last = at
-	c.draw_line(last, Vector2(702, 46), wire, 1.0)
-	var beat := int(Audio.beat())
-	var sad := party != null and party.speaker != null and (party.speaker.sad or not party.speaker.loud)
-	var on := light > 0.05
-	for i in _bulb_places.size():
-		var at := _bulb_places[i].round()
-		var bright := light * (0.75 + 0.25 * float((i + beat) % 2 == 0)) if not sad else light * 0.6
-		if on:
-			c.draw_texture(_brilho, at - Vector2(24, 19), Color(1.0, 0.72, 0.34, 0.5 * bright))
-		var glass := Color("ffe2a0").lerp(Color("8c8478"), 1.0 - minf(1.0, light + 0.2)) if on else Color("b8b0a0")
-		c.draw_rect(Rect2(at + Vector2(-1, 0), Vector2(3, 3)), Color("3a3040"))
-		c.draw_rect(Rect2(at + Vector2(-2, 3), Vector2(5, 4)), glass)
-		c.draw_rect(Rect2(at + Vector2(-1, 7), Vector2(3, 1)), glass.darkened(0.15))
-		c.draw_rect(Rect2(at + Vector2(-1, 3), Vector2(1, 2)), Color(1, 1, 1, 0.9 if on else 0.4))
+		c.draw_texture_rect_region(LAMP, Rect2(at - Vector2(3, 1), Vector2(7, 11)), Rect2(0, 0, 7, 11))
+		if glass > 0.0:
+			c.draw_texture_rect_region(LAMP, Rect2(at - Vector2(3, 1), Vector2(7, 11)), Rect2(7, 0, 7, 11), Color(1, 1, 1, glass))
 	_draw_moths()
 
 
