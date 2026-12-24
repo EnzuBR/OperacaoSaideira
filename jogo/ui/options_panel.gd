@@ -44,6 +44,7 @@ func _settle(list: Menu) -> void:
 func _main_page() -> void:
 	var list := _page("OPTIONS")
 	list.back.connect(_leave)
+	_row(list, OptionRow.Kind.BAR, "OPT_VOLUME", "volume")
 	_row(list, OptionRow.Kind.BAR, "OPT_MUSIC", "music")
 	_row(list, OptionRow.Kind.BAR, "OPT_EFFECTS", "effects")
 	_row(list, OptionRow.Kind.BAR, "OPT_SHAKE", "shake")

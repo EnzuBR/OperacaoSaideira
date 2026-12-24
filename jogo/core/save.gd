@@ -11,7 +11,7 @@ const GATES: Array[int] = [0, 1, 3, 5, 7, 9]
 const DEFAULTS := {
 	"version": VERSION,
 	"settings": {
-		"music": 0.8, "effects": 0.9, "shake": 1.0, "rumble": true,
+		"volume": 1.0, "music": 0.8, "effects": 0.9, "shake": 1.0, "rumble": true,
 		"fullscreen": false, "exact": false, "calm": false, "lang": "", "keys": {},
 	},
 	# Uma lista por quantidade de jogadores: recorde de solo não disputa com o de dupla.
@@ -82,6 +82,7 @@ func apply_settings() -> void:
 	if lang.is_empty():
 		lang = _guess_lang()
 	TranslationServer.set_locale(lang)
+	_volume("Master", setting("volume"))
 	_volume("Music", setting("music"))
 	_volume("Effects", setting("effects"))
 	if DisplayServer.get_name() == "headless" or OS.has_feature("web"):
