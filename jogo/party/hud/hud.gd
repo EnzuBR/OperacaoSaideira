@@ -260,16 +260,18 @@ func _draw_world() -> void:
 	if party == null or party.state != Party.State.PLAYING:
 		return
 	var c := _world
+	var prompts: Array[Rect2] = []
 	_draw_danger(c)
 	for player in party.players:
 		_draw_aim(c, player)
 		_draw_progress(c, player)
-		_draw_prompt(c, player)
+		_draw_prompt(c, player, prompts)
 		if player.mode == Player.Mode.HUGGED:
 			_draw_wiggle(c, player)
 
 
-func _draw_prompt(c: Node2D, player: Player) -> void:
+## `taken` guarda onde já há dica escrita, para a do outro jogador ir para a linha de baixo.
+func _draw_prompt(c: Node2D, player: Player, taken: Array[Rect2]) -> void:
 	if player.target == null or player.mode != Player.Mode.FREE:
 		return
 	var verb: String = player.target.verb(player)
@@ -283,6 +285,12 @@ func _draw_prompt(c: Node2D, player: Player) -> void:
 	if at.y > 342.0:
 		at.y = player.position.y - 88.0
 	at = at.round()
+	var box := Rect2(at, Vector2(width, 14))
+	for other in taken:
+		if other.intersects(box):
+			box.position.y = other.end.y
+	taken.append(box)
+	at = box.position
 	var used := Ui.key(c, at, label, Controls.held(player.index, Controls.Btn.ACT))
 	if not text.is_empty():
 		Ui.small(c, at + Vector2(used + 4.0, 9.0), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_LEFT)

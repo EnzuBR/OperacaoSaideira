@@ -38,6 +38,8 @@ func _build() -> void:
 	_menu.add("PLAY", func() -> void: Game.go("phases"))
 	_players = _menu.add("PLAYERS_%d" % Game.players, _toggle_players)
 	_endless = _menu.add("ENDLESS", func() -> void: Game.start_endless(), Save.endless_unlocked())
+	if not Save.endless_unlocked():
+		_show_lock(_endless)
 	_menu.add("OPTIONS", _options)
 	_menu.add("CREDITS", func() -> void: Game.go("credits"))
 	if not OS.has_feature("web"):
@@ -46,13 +48,23 @@ func _build() -> void:
 	_menu.ready_up(_start)
 
 
+## Trancado não aperta, mas aceita o foco: é parando em cima que se lê como abrir.
+func _show_lock(button: Button) -> void:
+	var ring := StyleBoxFlat.new()
+	ring.draw_center = false
+	ring.border_color = Ui.GOLD
+	ring.set_border_width_all(1)
+	button.add_theme_stylebox_override("focus", ring)
+	button.focus_mode = Control.FOCUS_ALL
+
+
 func _toggle_players() -> void:
 	Game.players = 3 - Game.players
 	_players.text = "PLAYERS_%d" % Game.players
 
 
 func _options() -> void:
-	_start = 2 if not Save.endless_unlocked() else 3
+	_start = 3
 	_menu.queue_free()
 	var panel := OptionsPanel.new()
 	panel.closed.connect(_build)
@@ -76,9 +88,9 @@ func _hint() -> String:
 	if _players.has_focus():
 		Controls.assign(Game.players)
 		return _describe(0) if Game.players == 1 else "%s   |   %s" % [_describe(0), _describe(1)]
-	if not Save.endless_unlocked():
-		return "" if not _endless.is_hovered() else tr("ENDLESS_LOCKED")
 	if _endless.has_focus():
+		if not Save.endless_unlocked():
+			return tr("ENDLESS_LOCKED")
 		var best: Dictionary = Save.data.endless[str(Game.players)]
 		return tr("ENDLESS_BEST") % [best.round, best.score] if int(best.round) > 0 else ""
 	return ""
