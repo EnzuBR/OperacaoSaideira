@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _build() -> void:
 	_menu = Menu.new()
-	_menu.position = Vector2(236, 118)
+	_menu.position = Vector2(354, 192)
 	_menu.back.connect(_resume)
 	_menu.add("RESUME", _resume)
 	_leaving("RETRY", Game.retry)
@@ -65,6 +65,6 @@ func _input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), Color(Ui.INK, 0.72))
+	draw_rect(Ui.SCREEN, Color(Ui.INK, 0.72))
 	if is_instance_valid(_menu) and not _menu.is_queued_for_deletion():
-		Ui.big(self, Vector2(320, 100), tr("PAUSED"), Ui.GOLD)
+		Ui.huge(self, Vector2(Ui.MIDDLE, 164), tr("PAUSED"), Ui.GOLD)

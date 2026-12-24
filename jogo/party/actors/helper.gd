@@ -15,7 +15,7 @@ func setup() -> void:
 	speed = 74.0
 	if as_dog:
 		dress("caramelo")
-		sprite.offset = Vector2(-24, -36)
+		sprite.offset = Vector2(-36, -54)
 		grooves = false
 	else:
 		dress("conv_7")
@@ -94,7 +94,7 @@ func animate(delta: float) -> void:
 		frame = 4
 	sprite.frame = frame
 	sprite.flip_h = flip
-	sprite.scale = _squash
+	sprite.scale = _squash * Ui.PX
 	queue_redraw()
 
 

@@ -48,10 +48,11 @@ func _size() -> float:
 
 func _draw() -> void:
 	var size := _size()
-	var tint := Color(1.0, 0.72, 0.34, 0.75) if glass else Color(1, 1, 1, 0.72)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(size, size))
-	draw_texture_rect_region(WATER, Rect2(-20, -11, 48, 24), Rect2(_kind * 48, 0, 48, 24), tint)
-	draw_set_transform(Vector2.ZERO)
+	var tint := Color(1.0, 0.72, 0.34, 0.8) if glass else Color(1, 1, 1, 0.78)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * size * Ui.PX)
+	draw_texture_rect_region(WATER, Rect2(-36, -18, 72, 36), Rect2(_kind * 72, 0, 72, 36), tint)
 	if glass and size > 0.5:
-		draw_texture_rect_region(Item.ATLAS, Rect2(-10, -16, 16, 24), Rect2(112, 0, 16, 24))
-		draw_texture_rect_region(Item.ATLAS, Rect2(1, -12, 16, 24), Rect2(112, 0, 16, 24))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * Ui.PX)
+		draw_texture_rect_region(Item.ATLAS, Rect2(-19, -25, 24, 36), Rect2(168, 0, 24, 36))
+		draw_texture_rect_region(Item.ATLAS, Rect2(0, -19, 24, 36), Rect2(168, 0, 24, 36))
+	draw_set_transform(Vector2.ZERO)

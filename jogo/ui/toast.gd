@@ -34,10 +34,10 @@ func _draw_note() -> void:
 		return
 	var title := tr("ACH_" + _queue[0].to_upper())
 	var line := tr("ACH_%s_INFO" % _queue[0].to_upper())
-	var width := maxf(Ui.big_width(title), Ui.small_width(line)) + 44.0
+	var width := ceilf(maxf(Ui.big_width(title), Ui.small_width(line))) + 72.0
 	var slide := minf(1.0, _age * 5.0) * clampf((SECONDS - _age) * 5.0, 0.0, 1.0)
-	var box := Rect2(roundf(634.0 - width), roundf(366.0 - 46.0 * slide), width, 38)
+	var box := Rect2(951.0 - width, roundf(549.0 - 69.0 * slide), width, 58)
 	Ui.panel(_canvas, box, Ui.PANEL, Ui.GOLD)
-	Ui.star(_canvas, box.position + Vector2(18, 19), 10.0, true)
-	Ui.big(_canvas, box.position + Vector2(34, 18), title, Ui.GOLD, HORIZONTAL_ALIGNMENT_LEFT, false)
-	Ui.small(_canvas, box.position + Vector2(34, 31), line, Ui.CREAM, HORIZONTAL_ALIGNMENT_LEFT, false)
+	Ui.star(_canvas, box.position + Vector2(29, 30), 17.0, true)
+	Ui.big(_canvas, box.position + Vector2(56, 27), title, Ui.GOLD, HORIZONTAL_ALIGNMENT_LEFT, false)
+	Ui.small(_canvas, box.position + Vector2(56, 47), line, Ui.CREAM, HORIZONTAL_ALIGNMENT_LEFT, false)

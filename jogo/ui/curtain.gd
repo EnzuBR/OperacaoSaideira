@@ -54,19 +54,29 @@ func _draw_beer() -> void:
 		return
 	# Enche de baixo para cima; na saída, a cor escorre para fora por cima.
 	var c := _canvas
-	var top := lerpf(384.0, -24.0, _level)
-	var rect := Rect2(0, top, 640, 384.0 - top + 4.0)
+	var top := roundf(lerpf(576.0, -36.0, _level))
+	var rect := Rect2(0, top, 960, 576.0 - top + 6.0)
 	if _falling:
-		rect = Rect2(0, -4, 640, lerpf(0.0, 392.0, _level))
-	c.draw_rect(rect, Color("e8a33c"))
-	c.draw_rect(Rect2(0, rect.position.y, 640, rect.size.y), Color("f0b352", 0.5))
-	for i in 34:
-		var y := fposmod(i * 71.3 - _time * (40.0 + i % 4 * 18.0), 400.0) - 20.0
-		if y > rect.position.y + 10.0 and y < rect.end.y - 10.0:
-			c.draw_rect(Rect2(fposmod(i * 137.1, 640.0), y, 2, 2), Color("ffe2a0"))
+		rect = Rect2(0, -6, 960, roundf(lerpf(0.0, 588.0, _level)))
+	c.draw_rect(rect, Color("eaa63f"))
+	# O copo é mais claro onde a luz bate.
+	for stripe: Vector3 in [Vector3(0, 60, 0.10), Vector3(96, 150, 0.16), Vector3(300, 54, 0.10), Vector3(690, 84, 0.12), Vector3(852, 108, 0.07)]:
+		c.draw_rect(Rect2(stripe.x, rect.position.y, stripe.y, rect.size.y), Color(1.0, 0.9, 0.6, stripe.z))
+	for i in 60:
+		var size := 3.0 + i % 3
+		var y := roundf(fposmod(i * 107.3 - _time * (60.0 + i % 4 * 27.0), 600.0) - 30.0)
+		if y > rect.position.y + 15.0 and y < rect.end.y - 15.0:
+			var x := roundf(fposmod(i * 205.7, 960.0) + sin(_time * 3.0 + i) * 3.0)
+			c.draw_rect(Rect2(x + 1.0, y, size - 2.0, size), Color("ffe2a0"))
+			c.draw_rect(Rect2(x, y + 1.0, size, size - 2.0), Color("ffe2a0"))
 	var edge := rect.position.y if not _falling else rect.end.y
-	for i in 27:
-		var x := i * 25.0 - 4.0
-		var size := 15.0 + 5.0 * sin(i * 2.4 + _time * 5.0)
-		c.draw_circle(Vector2(x, edge + (4.0 if not _falling else -4.0)), size, Color("fff6e0"))
-	c.draw_rect(Rect2(0, edge - 5.0 if not _falling else edge - 14.0, 640, 19), Color("fff6e0"))
+	var way := 1.0 if not _falling else -1.0
+	for i in 34:
+		var x := i * 30.0 - 10.0
+		var size := roundf(20.0 + 7.0 * sin(i * 2.4 + _time * 5.0))
+		c.draw_circle(Vector2(x, edge + way * 9.0), size, Color("f3dcae"))
+	for i in 34:
+		var x := i * 30.0 - 6.0
+		var size := roundf(21.0 + 7.0 * sin(i * 2.4 + _time * 5.0))
+		c.draw_circle(Vector2(x, edge + way * 3.0), size, Color("fff6e0"))
+	c.draw_rect(Rect2(0, edge - 8.0 if not _falling else edge - 20.0, 960, 28), Color("fff6e0"))

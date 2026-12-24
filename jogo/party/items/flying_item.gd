@@ -70,9 +70,12 @@ func _try_players() -> bool:
 func _draw() -> void:
 	var t := clampf(progress(), 0.0, 1.0)
 	var lift := lerpf(_start_height, 0.0, t) + sin(t * PI) * height
-	draw_rect(Rect2(-6, -2, 12, 3), Color(0.03, 0.04, 0.1, 0.35))
+	draw_texture_rect(Npc.SHADOW, Rect2(-8, -3, 16, 6), false)
 	# Alvo no chão para quem quiser salvar.
 	if fell and item.is_bottle():
-		var pulse := 11.0 + sin(_time * 24.0) * 2.0
-		draw_arc(Vector2.ZERO, pulse, 0.0, TAU, 16, Ui.CORAL, 1.0)
-	item.draw(self, Vector2(0, -lift - 8.0) + Vector2(0, 8).rotated(_spin * _time), _spin * _time)
+		var pulse := 17.0 + sin(_time * 24.0) * 3.0
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * Ui.PX)
+		draw_arc(Vector2.ZERO, pulse, 0.0, TAU, 24, Ui.INK, 4.0)
+		draw_arc(Vector2.ZERO, pulse, 0.0, TAU, 24, Ui.CORAL, 2.0)
+		draw_set_transform(Vector2.ZERO)
+	item.draw(self, Vector2(0, -lift - 10.0) + Vector2(0, 10).rotated(_spin * _time), _spin * _time)

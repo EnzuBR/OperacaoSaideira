@@ -92,21 +92,22 @@ func _draw() -> void:
 	var at := _place(step.point)
 	if at == Vector2.INF:
 		return
-	var bob := roundf(absf(sin(_time * 5.0)) * 5.0)
-	var tip := at - Vector2(0, bob)
-	draw_colored_polygon(PackedVector2Array([tip + Vector2(-8, -11), tip + Vector2(8, -11), tip + Vector2(0, 1)]), Ui.INK)
-	draw_rect(Rect2(tip + Vector2(-4, -20), Vector2(8, 10)), Ui.INK)
-	draw_colored_polygon(PackedVector2Array([tip + Vector2(-5, -10), tip + Vector2(5, -10), tip + Vector2(0, -2)]), Ui.GOLD)
-	draw_rect(Rect2(tip + Vector2(-2, -18), Vector2(4, 8)), Ui.GOLD)
+	var bob := roundf(absf(sin(_time * 5.0)) * 8.0)
+	var tip := Hud.on_screen(at) - Vector2(0, bob)
+	draw_colored_polygon(PackedVector2Array([tip + Vector2(-13, -17), tip + Vector2(13, -17), tip + Vector2(0, 2)]), Ui.INK)
+	draw_rect(Rect2(tip + Vector2(-7, -31), Vector2(14, 16)), Ui.INK)
+	draw_colored_polygon(PackedVector2Array([tip + Vector2(-9, -15), tip + Vector2(9, -15), tip + Vector2(0, -2)]), Ui.GOLD)
+	draw_rect(Rect2(tip + Vector2(-4, -28), Vector2(8, 14)), Ui.GOLD)
+	draw_rect(Rect2(tip + Vector2(-4, -28), Vector2(2, 14)), Color("ffe6b0"))
 	_panel(tr(step.text))
 
 
 func _panel(text: String) -> void:
 	text = text.replace("{act}", Controls.label(0, "act")).replace("{dash}", Controls.label(0, "dash")).replace("{throw}", Controls.label(0, "throw"))
-	var width := Ui.small_width(text) + 18.0
-	var box := Rect2(roundf(320.0 - width / 2.0), 29, width, 16)
+	var width := Ui.small_width(text) + 28.0
+	var box := Rect2(roundf(Ui.MIDDLE - width / 2.0), 52, width, 26)
 	Ui.panel(self, box, Color(Ui.PANEL, 0.96), Ui.GOLD)
-	Ui.small(self, Vector2(320, 40), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_CENTER, false)
+	Ui.small(self, Vector2(Ui.MIDDLE, 71), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_CENTER, false)
 
 
 func _place(what: String) -> Vector2:

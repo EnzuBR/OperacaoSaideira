@@ -2,11 +2,15 @@ class_name Dog
 extends Npc
 ## Caramelo, dono da laje. Quer carne. Aceita carinho.
 ##
-## Quadros: 0 em pé, 1 a 3 correndo, 4 sentado, 5 dormindo, 6 barriga, 7 latindo.
+## Quadros de 72 x 60: 0 em pé, 1 a 3 correndo, 4 sentado, 5 dormindo, 6 barriga, 7 latindo.
 
 enum Doing { SLEEP, STROLL, SNEAK, FLEE, EAT, HAPPY, BEG }
 
 const NOSE := 210.0
+## Onde fica a boca em cada quadro, em unidades, olhando para a direita.
+const MOUTH: Array[Vector2] = [
+	Vector2(9, -18), Vector2(13, -16), Vector2(14, -15), Vector2(10, -17), Vector2(0, -20), Vector2(0, -8), Vector2(-8, -10), Vector2(9, -19),
+]
 
 var doing := Doing.SLEEP
 var timer := 12.0
@@ -22,7 +26,7 @@ var _woof := 0.0
 
 func setup() -> void:
 	dress("caramelo")
-	sprite.offset = Vector2(-24, -36)
+	sprite.offset = Vector2(-36, -54)
 	voice = ""
 	grooves = false
 	speed = 50.0
@@ -232,13 +236,15 @@ func animate(delta: float) -> void:
 			_: frame = 7 if _woof > 1.0 else (4 if fposmod(party.clock, 7.0) > 4.0 else 0)
 	sprite.frame = frame
 	sprite.flip_h = flip
-	sprite.scale = _squash
+	sprite.scale = _squash * Ui.PX
 	sprite.rotation = 0.0
-	sprite.position.y = -1.0 if doing == Doing.HAPPY and int(party.clock * 8.0) % 2 == 0 else 0.0
+	sprite.position.y = -2.0 * Ui.PX if doing == Doing.HAPPY and int(party.clock * 8.0) % 2 == 0 else 0.0
 	queue_redraw()
 
 
 func _draw() -> void:
-	draw_texture(preload("res://art/cenario/sombra.png"), Vector2(-12, -4))
+	draw_texture_rect(SHADOW, Rect2(-14, -5, 28, 9), false)
 	if mouth != null:
-		mouth.draw(self, Vector2(-14.0 if flip else 14.0, -10), PI / 2.0)
+		# O espeto fica atravessado: metade para cada lado da boca.
+		var at := MOUTH[sprite.frame]
+		mouth.draw(self, Vector2((-at.x if flip else at.x) - 10.0, at.y), PI / 2.0)

@@ -114,14 +114,10 @@ func gossip() -> String:
 
 func _draw_top() -> void:
 	# Duas fileiras quando não cabe numa só. Só o gargalo aparece acima do gelo.
-	var count := slots.size()
-	var per_row := 6
-	for i in count:
-		var row := i / per_row
-		var column := i % per_row
-		var x := -16.0 + column * 6.4 + (3.0 if row == 1 else 0.0)
-		var y := -28.0 + row * 5.0
-		var cut := 12.0
-		top.draw_texture_rect_region(Item.ATLAS, Rect2(roundf(x) - 8.0, y - cut, 16, cut), Rect2(slots[i].frame() * 16, 5, 16, cut))
+	for i in slots.size():
+		var row := i / 6
+		var x := roundf(-24.0 + (i % 6) * 9.6 + (4.0 if row == 1 else 0.0))
+		var y := -41.0 + row * 7.0
+		top.draw_texture_rect_region(Item.ATLAS, Rect2(x - 12.0, y - 20.0, 24, 20), Rect2(slots[i].frame() * 24, 2, 24, 20))
 	if meddler != null and fposmod(party.clock, 0.5) < 0.3:
-		Ui.small(top, Vector2(0, -52), tr("WARMING"), Ui.CORAL)
+		Ui.small(top, Vector2(0, -78), tr("WARMING"), Ui.CORAL)

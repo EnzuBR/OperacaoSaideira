@@ -48,13 +48,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(-8, -1, 16, 3), Color(0.03, 0.04, 0.1, 0.35))
+	draw_texture_rect(Npc.SHADOW, Rect2(-11, -3, 22, 6), false)
 	var lift := absf(sin(_hop * PI * 2.0)) * 5.0 * _hop
 	# Deitada: o meio da garrafa fica no ponto do chão.
-	item.draw(self, Vector2(-8.0 * signf(tilt), -3.0 - lift), tilt)
+	item.draw(self, Vector2(-10.0 * signf(tilt), -3.0 - lift), tilt)
 	if item.is_food() and item.kind != Item.Kind.BURNT:
 		var left := ceili(CLEAN_SECONDS - age)
-		Ui.small(self, Vector2(0, -12), str(left), Ui.GOLD if left > 2 else Ui.CORAL)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * Ui.PX)
+		Ui.small(self, Vector2(0, -18), str(left), Ui.GOLD if left > 2 else Ui.CORAL)
+		draw_set_transform(Vector2.ZERO)
 
 
 func _check(player: Player) -> String:

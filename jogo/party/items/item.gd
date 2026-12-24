@@ -10,9 +10,9 @@ const REFUSED := 0.35
 const ICY := 0.78
 
 const ATLAS := preload("res://art/itens.png")
-const CELL := Vector2(16, 24)
+const CELL := Vector2(24, 36)
 ## Onde o fundo da garrafa encosta, dentro da célula.
-const FOOT := Vector2(8, 22)
+const FOOT := Vector2(12, 33)
 
 var kind: Kind
 ## Quanto a cerveja está gelada, de 0 a 1.
@@ -61,8 +61,9 @@ func frame() -> int:
 	return 6
 
 
-## Desenha com o pé da garrafa em `foot`. `tilt` em radianos.
-func draw(canvas: CanvasItem, foot: Vector2, tilt: float = 0.0, size: Vector2 = Vector2.ONE, tint: Color = Color.WHITE) -> void:
+## Desenha com o pé da garrafa em `foot`. `tilt` em radianos. Quem já desenha em
+## pixels, e não em unidades da festa, pede `size` igual a um.
+func draw(canvas: CanvasItem, foot: Vector2, tilt: float = 0.0, size: Vector2 = Vector2.ONE * Ui.PX, tint: Color = Color.WHITE) -> void:
 	canvas.draw_set_transform(foot, tilt, size)
 	canvas.draw_texture_rect_region(ATLAS, Rect2(-FOOT, CELL), Rect2(Vector2(frame() * CELL.x, 0), CELL), tint)
 	canvas.draw_set_transform(Vector2.ZERO)

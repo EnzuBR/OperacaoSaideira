@@ -8,9 +8,10 @@ size = Vector2(20, 8)
 [node name="Cadeira" type="StaticBody2D" groups=["solido"]]
 
 [node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.666667, 0.666667)
 texture = ExtResource("1")
 centered = false
-offset = Vector2(-16, -36)
+offset = Vector2(-24, -54)
 
 [node name="Colisao" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)

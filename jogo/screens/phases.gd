@@ -9,7 +9,7 @@ var _players: Button
 var _shown := 0
 var _hour := 17.5
 
-@onready var _sky: Backdrop = $Backdrop
+@onready var _sky: Skyline = $Skyline
 
 
 func _ready() -> void:
@@ -17,7 +17,7 @@ func _ready() -> void:
 	Audio.music("pagode", 2.0)
 	for i in HOURS.size():
 		var card := PhaseCard.make(i, HOURS[i])
-		card.position = Vector2(17 + i * 102, 128)
+		card.position = Vector2(24 + i * 153, 176)
 		card.disabled = not Save.unlocked(i)
 		card.pressed.connect(func() -> void:
 			Audio.play("clique")
@@ -29,8 +29,8 @@ func _ready() -> void:
 		Controls.follow_mouse(card)
 		add_child(card)
 		_cards.append(card)
-	_back = _button("BACK", Vector2(17, 322), func() -> void: Game.go("title"))
-	_players = _button("PLAYERS_%d" % Game.players, Vector2(495, 322), _toggle_players)
+	_back = _button("BACK", Vector2(24, 484), func() -> void: Game.go("title"))
+	_players = _button("PLAYERS_%d" % Game.players, Vector2(744, 484), _toggle_players)
 	for i in _cards.size():
 		_cards[i].focus_neighbor_left = _cards[i].get_path_to(_cards[i - 1])
 		_cards[i].focus_neighbor_right = _cards[i].get_path_to(_cards[(i + 1) % _cards.size()])
@@ -58,7 +58,7 @@ func _button(text: String, at: Vector2, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.position = at
-	button.size = Vector2(128, 26)
+	button.size = Vector2(192, 39)
 	button.pressed.connect(func() -> void:
 		Audio.play("clique")
 		action.call())
@@ -87,16 +87,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), Color(Ui.INK, 0.34))
-	Ui.big(self, Vector2(320, 96), tr("PHASES_TITLE"), Ui.GOLD)
+	draw_rect(Ui.SCREEN, Color(Ui.INK, 0.22))
+	Ui.huge(self, Vector2(Ui.MIDDLE, 142), tr("PHASES_TITLE"), Ui.GOLD)
 	var open := Save.unlocked(_shown)
 	var text := tr("PHASE_%d_INFO" % (_shown + 1))
 	if not open:
 		text = tr("PHASE_LOCKED")
 		if Save.best_stars(_shown - 1) > 0:
 			text = tr("PHASE_GATE") % Save.missing_stars(_shown)
-	var lines := Ui.balance(text, 420.0)
-	var box := Rect2(100, 266, 440, 44)
+	var lines := Ui.balance(text, 640.0)
+	var box := Rect2(150, 400, 660, 64)
 	Ui.panel(self, box, Color(Ui.NAVY, 0.94), Ui.LINE)
 	for i in lines.size():
-		Ui.small(self, Vector2(320, box.position.y + 26 - (lines.size() - 1) * 7 + i * 14), lines[i], Ui.CREAM if open else Ui.MUTED, HORIZONTAL_ALIGNMENT_CENTER, false)
+		Ui.small(self, Vector2(Ui.MIDDLE, box.position.y + 39 - (lines.size() - 1) * 11 + i * 22), lines[i], Ui.CREAM if open else Ui.MUTED, HORIZONTAL_ALIGNMENT_CENTER, false)

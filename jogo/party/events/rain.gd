@@ -6,7 +6,7 @@ enum Doing { NONE, WARNING, FALLING, ENDING }
 
 const WARNING_SECONDS := 6.5
 const FALL_SECONDS := 21.0
-const DROPS := 90
+const DROPS := 150
 
 var doing := Doing.NONE
 
@@ -14,6 +14,10 @@ var _timer := 0.0
 var _puddle := 0.0
 var _flash := 0.0
 var _time := 0.0
+
+
+func _ready() -> void:
+	scale = Vector2.ONE * Ui.PX
 
 
 func begin() -> void:
@@ -93,14 +97,16 @@ func _drop_puddle(party: Party) -> void:
 func _draw() -> void:
 	var party := Party.now
 	if _flash > 0.0 and Save.setting("shake") > 0.0:
-		draw_rect(Rect2(-20, -20, 680, 400), Color(0.85, 0.92, 1.0, 0.32 * _flash))
+		draw_rect(Rect2(-30, -30, 1020, 600), Color(0.85, 0.92, 1.0, 0.32 * _flash))
 	if party.rain <= 0.0:
 		return
+	# Três cortinas: a de longe é fina e lenta, a de perto é grossa e rápida.
 	var count := int(DROPS * party.rain)
 	for i in count:
-		var x := fposmod(i * 97.31 - _time * 90.0, 680.0) - 20.0
-		var y := fposmod(i * 53.77 + _time * (430.0 + (i % 5) * 26.0), 390.0) - 20.0
-		var length := 7.0 + float(i % 3) * 2.0
-		if party.is_covered(Vector2(x, y + 30.0)):
+		var near := i % 3
+		var length := 9.0 + near * 5.0
+		var x := fposmod(i * 145.97 - _time * (110.0 + near * 24.0), 1020.0) - 30.0
+		var y := fposmod(i * 80.66 + _time * (560.0 + near * 110.0 + (i % 5) * 20.0), 590.0) - 30.0
+		if party.is_covered(Vector2(x, y + 45.0) * Ui.PX):
 			continue
-		draw_line(Vector2(x, y), Vector2(x - length * 0.22, y + length), Color(0.72, 0.86, 1.0, 0.42), 1.0)
+		draw_line(Vector2(x, y), Vector2(x - length * 0.2, y + length), Color(0.74, 0.88, 1.0, 0.24 + near * 0.1), 1.0 + float(near == 2))

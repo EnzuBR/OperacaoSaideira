@@ -19,6 +19,9 @@
 script = ExtResource("1")
 y_sort_enabled = true
 number = 3
+ground = "claro"
+painting = 2
+painting_x = 450.0
 hour_start = 20.5
 hour_end = 22.0
 seconds = 180.0

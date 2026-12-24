@@ -30,7 +30,7 @@ const TROUBLE_CAST := {
 	"dois_cunhados": ["atores/cunhado 3", "coisas/grelha_acesa", "atores/cunhado 3"],
 	"trenzinho": ["atores/conv_1 7", "atores/conv_5 7", "atores/conv_3 7", "atores/conv_9 7"],
 }
-const BOX := Rect2(130, 62, 380, 230)
+const BOX := Rect2(180, 88, 600, 352)
 
 var party: Party
 
@@ -49,15 +49,15 @@ func _ready() -> void:
 
 func _picture(entry: String) -> Dictionary:
 	if entry == ">":
-		return {"texture": null, "part": Rect2(0, 0, 9, 10)}
+		return {"texture": null, "part": Rect2(0, 0, 14, 15)}
 	if entry in ["casco", "cheia", "espeto"]:
-		return {"texture": Item.ATLAS, "part": Rect2({"casco": 3, "cheia": 0, "espeto": 5}[entry] * 16, 0, 16, 24)}
+		return {"texture": Item.ATLAS, "part": Rect2(Vector2({"casco": 3, "cheia": 0, "espeto": 5}[entry] * Item.CELL.x, 0), Item.CELL)}
 	var parts := entry.split(" ")
 	var texture: Texture2D = load("res://art/%s.png" % parts[0])
 	var cell := Rect2i(Vector2i.ZERO, texture.get_size())
 	if parts.size() > 1:
-		var height := 64 if texture.get_height() >= 64 else 40
-		cell = Rect2i(parts[1].to_int() * 48, 0, 48, height)
+		var height := 96 if texture.get_height() >= 96 else 60
+		cell = Rect2i(parts[1].to_int() * 72, 0, 72, height)
 	# Recorta só o que está pintado, para as figuras ficarem lado a lado de verdade.
 	var used := texture.get_image().get_region(cell).get_used_rect()
 	return {"texture": texture, "part": Rect2(cell.position + used.position, used.size)}
@@ -85,8 +85,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), Color(Ui.INK, 0.62 * minf(1.0, _age * 4.0)))
-	var drop := roundf((1.0 - minf(1.0, _age * 4.0)) * -40.0)
+	draw_rect(Ui.SCREEN, Color(Ui.INK, 0.62 * minf(1.0, _age * 4.0)))
+	var drop := roundf((1.0 - minf(1.0, _age * 4.0)) * -60.0)
 	var box := Rect2(BOX.position + Vector2(0, drop), BOX.size)
 	Ui.panel(self, box, Ui.NAVY, Ui.GOLD)
 	var hour := fposmod(party.hour(), 24.0)
@@ -100,53 +100,59 @@ func _draw() -> void:
 	else:
 		title = tr("PHASE_%d" % party.level.number)
 		line = tr("PHASE_%d_INFO" % party.level.number)
-	Ui.small(self, Vector2(320, box.position.y + 18), clock, Ui.MINT, HORIZONTAL_ALIGNMENT_CENTER, false)
-	Ui.big(self, Vector2(320, box.position.y + 40), title, Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
-	var y := box.position.y + 58.0
-	for text in Ui.balance(line, 340.0):
-		Ui.small(self, Vector2(320, y), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_CENTER, false)
-		y += 13.0
+	Ui.small(self, Vector2(Ui.MIDDLE, box.position.y + 27), clock, Ui.MINT, HORIZONTAL_ALIGNMENT_CENTER, false)
+	Ui.huge(self, Vector2(Ui.MIDDLE, box.position.y + 62), title, Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
+	var y := box.position.y + 90.0
+	for text in Ui.balance(line, 540.0):
+		Ui.small(self, Vector2(Ui.MIDDLE, y), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_CENTER, false)
+		y += 20.0
 	if Game.run != null:
-		Ui.small(self, Vector2(320, y + 4), tr("QUOTA_ROUND") % party.quota, Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
-	_draw_pictures(box.position.y + 148.0)
-	draw_rect(Rect2(150, box.position.y + 158, 340, 1), Ui.LINE)
+		Ui.small(self, Vector2(Ui.MIDDLE, y + 5), tr("QUOTA_ROUND") % party.quota, Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
+	_draw_pictures(box.position.y + 232.0)
+	draw_rect(Rect2(210, box.position.y + 246, 540, 2), Ui.LINE)
 	for i in party.players.size():
-		_draw_controls(Vector2(150, box.position.y + (173 if party.players.size() == 1 else 165) + i * 20), i)
+		_draw_controls(box.position.y + (268 if party.players.size() == 1 else 256) + i * 30, i)
 	if fposmod(_age, 1.0) < 0.7:
-		Ui.small(self, Vector2(320, box.end.y - 9), tr("PRESS_START") % Controls.label(0, "act"), Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
+		Ui.small(self, Vector2(Ui.MIDDLE, box.end.y - 14), tr("PRESS_START") % Controls.label(0, "act"), Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
 
 
 func _draw_pictures(base: float) -> void:
-	var gap := 12.0
+	var gap := 18.0
 	var width := -gap
 	for picture in _pictures:
 		width += picture.part.size.x + gap
-	var x := 320.0 - roundf(width / 2.0)
+	var x := Ui.MIDDLE - roundf(width / 2.0)
 	for i in _pictures.size():
 		var picture := _pictures[i]
 		var size: Vector2 = picture.part.size
 		# Uma por vez, com um pulinho.
 		var enter := clampf((_age - 0.25 - i * 0.09) * 6.0, 0.0, 1.0)
-		var hop := roundf(sin(enter * PI) * 6.0)
+		var hop := roundf(sin(enter * PI) * 9.0)
 		if enter > 0.0:
 			if picture.texture == null:
-				Ui.small(self, Vector2(x + 4, base - 18), "→", Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
+				Ui.small(self, Vector2(x + 7, base - 28), "→", Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
 			else:
 				draw_texture_rect_region(picture.texture, Rect2(Vector2(x, base - size.y - hop), size), picture.part)
 		x += size.x + gap
 
 
-func _draw_controls(at: Vector2, player: int) -> void:
-	draw_circle(at + Vector2(5, 7), 4.0, Ui.PLAYER[player])
-	var x := at.x + 14.0
+func _draw_controls(y: float, player: int) -> void:
 	var source := Controls.sources[player]
 	var moves := tr("STICK")
 	if source >= 100:
 		moves = tr("ARROWS") if source == Controls.KEYS_RIGHT else "%s%s%s%s" % [
 			Controls.key_name(Controls.keys("left", "up")[0]), Controls.key_name(Controls.keys("left", "left")[0]),
 			Controls.key_name(Controls.keys("left", "down")[0]), Controls.key_name(Controls.keys("left", "right")[0])]
-	for pair: Array in [[moves, "DO_MOVE"], [Controls.label(player, "act"), "DO_ACT"], [Controls.label(player, "dash"), "DO_DASH"], [Controls.label(player, "throw"), "DO_THROW"]]:
-		x += Ui.key(self, Vector2(x, at.y), pair[0]) + 3.0
+	var pairs := [[moves, "DO_MOVE"], [Controls.label(player, "act"), "DO_ACT"], [Controls.label(player, "dash"), "DO_DASH"], [Controls.label(player, "throw"), "DO_THROW"]]
+	var width := 22.0 - 16.0
+	for pair: Array in pairs:
+		width += Ui.key_width(pair[0]) + 6.0 + Ui.small_width(tr(pair[1])) + 16.0
+	var x := roundf(Ui.MIDDLE - width / 2.0)
+	draw_circle(Vector2(x + 7, y + 11), 7.0, Ui.INK)
+	draw_circle(Vector2(x + 7, y + 11), 5.0, Ui.PLAYER[player])
+	x += 22.0
+	for pair: Array in pairs:
+		x += Ui.key(self, Vector2(x, y), pair[0]) + 6.0
 		var text := tr(pair[1])
-		Ui.small(self, Vector2(x, at.y + 9), text, Ui.MUTED, HORIZONTAL_ALIGNMENT_LEFT, false)
-		x += Ui.small_width(text) + 8.0
+		Ui.small(self, Vector2(x, y + 17), text, Ui.MUTED, HORIZONTAL_ALIGNMENT_LEFT, false)
+		x += roundf(Ui.small_width(text)) + 16.0

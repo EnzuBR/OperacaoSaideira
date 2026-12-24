@@ -17,8 +17,8 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), Color(Ui.INK, 0.86))
-	Ui.big(self, Vector2(320, _list.position.y - 12), tr(_title), Ui.GOLD)
+	draw_rect(Ui.SCREEN, Color(Ui.INK, 0.86))
+	Ui.huge(self, Vector2(Ui.MIDDLE, _list.position.y - 20), tr(_title), Ui.GOLD)
 
 
 func _page(title: String) -> Menu:
@@ -27,16 +27,16 @@ func _page(title: String) -> Menu:
 	_title = title
 	queue_redraw()
 	_list = Menu.new()
-	_list.add_theme_constant_override("separation", 3)
-	_list.position = Vector2(170, 60)
-	_list.custom_minimum_size.x = 300.0
+	_list.add_theme_constant_override("separation", 6)
+	_list.position = Vector2(252, 90)
+	_list.custom_minimum_size.x = OptionRow.SIZE.x
 	add_child(_list)
 	return _list
 
 
 ## Centraliza a página na tela depois que todas as linhas entraram.
 func _settle(list: Menu) -> void:
-	list.position.y = roundf((372.0 - list.get_combined_minimum_size().y) / 2.0)
+	list.position.y = roundf((570.0 - list.get_combined_minimum_size().y) / 2.0)
 	list.ready_up()
 	queue_redraw()
 
@@ -51,7 +51,7 @@ func _main_page() -> void:
 	if not OS.has_feature("web"):
 		var full := _row(list, OptionRow.Kind.TOGGLE, "OPT_FULLSCREEN", "fullscreen")
 		Save.changed.connect(full.follow.bind("fullscreen"))
-	_row(list, OptionRow.Kind.TOGGLE, "OPT_SHARP", "sharp")
+	_row(list, OptionRow.Kind.TOGGLE, "OPT_SHARP", "exact")
 	_row(list, OptionRow.Kind.TOGGLE, "OPT_CALM", "calm")
 	var lang := _row(list, OptionRow.Kind.CHOICE, "OPT_LANG", "lang")
 	lang.choices = ["pt_BR", "en"]

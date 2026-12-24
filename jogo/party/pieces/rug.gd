@@ -12,13 +12,18 @@ const TILE := preload("res://art/cenario/caquinho.png")
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2(-3, -3), size + Vector2(6, 6)), Color("3a2a34"))
-	draw_rect(Rect2(Vector2(-2, -2), size + Vector2(4, 4)), Color("a89a94"))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * Ui.PX)
+	var whole := size * Ui.UNIT
+	draw_rect(Rect2(Vector2(-5, -5), whole + Vector2(10, 10)), Color("3a2a34"))
+	draw_rect(Rect2(Vector2(-4, -4), whole + Vector2(8, 8)), Color("a89a94"))
+	draw_rect(Rect2(Vector2(-4, -4), Vector2(whole.x + 8, 1)), Color("d2c6bc"))
+	draw_rect(Rect2(Vector2(-1, -1), whole + Vector2(2, 2)), Color("5a3a3c"))
 	var y := 0.0
-	while y < size.y:
+	while y < whole.y:
 		var x := 0.0
-		while x < size.x:
-			var part := Vector2(minf(TILE.get_width(), size.x - x), minf(TILE.get_height(), size.y - y))
+		while x < whole.x:
+			var part := Vector2(minf(TILE.get_width(), whole.x - x), minf(TILE.get_height(), whole.y - y))
 			draw_texture_rect_region(TILE, Rect2(Vector2(x, y), part), Rect2(Vector2.ZERO, part))
 			x += TILE.get_width()
 		y += TILE.get_height()
+	draw_set_transform(Vector2.ZERO)

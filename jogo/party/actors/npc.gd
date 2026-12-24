@@ -3,8 +3,10 @@ extends Node2D
 ## Base de todo mundo que não é jogador: anda desviando dos móveis, leva
 ## empurrão, fala e dança no ritmo.
 ##
-## As folhas têm 8 quadros: 0 parado, 1 e 2 andando, 3 pose da pessoa,
+## As folhas têm 8 quadros de 72 x 96, com os pés em (36, 90): 0 parado, 1 e 2 andando, 3 pose da pessoa,
 ## 4 a 6 o mesmo de costas, 7 a segunda pose.
+
+const SHADOW := preload("res://art/cenario/sombra.png")
 
 var party: Party
 var sprite := Sprite2D.new()
@@ -35,7 +37,7 @@ var _bumped_at: Dictionary = {}
 func _ready() -> void:
 	party = Party.now
 	sprite.centered = false
-	sprite.offset = Vector2(-24, -60)
+	sprite.offset = Vector2(-36, -90)
 	sprite.hframes = 8
 	add_child(sprite)
 	_offbeat = float(party.rng.randi_range(0, 1))
@@ -203,19 +205,19 @@ func animate(delta: float) -> void:
 			_phase += speed * delta / 13.0
 			var step := int(_phase) % 4
 			frame = [0, 1, 0, 2][step] + (4 if looking_up else 0)
-			lift = 1.0 if step % 2 == 1 else 0.0
+			lift = 2.0 if step % 2 == 1 else 0.0
 		else:
 			frame = 4 if looking_up else 0
 	if not walking and grooves and party.music_on():
-		lift = roundf(pow(1.0 - fposmod(Audio.beat() + _offbeat * 0.5, 1.0), 2.0) * 1.7)
+		lift = roundf(pow(1.0 - fposmod(Audio.beat() + _offbeat * 0.5, 1.0), 2.0) * 2.6)
 	sprite.frame = frame
 	sprite.flip_h = flip
-	sprite.position = Vector2(0, sink - lift)
+	sprite.position = Vector2(0, sink - lift * Ui.PX)
 	sprite.rotation = sin(stagger * 22.0) * 0.16 if stagger > 0.0 else 0.0
-	sprite.scale = _squash
+	sprite.scale = _squash * Ui.PX
 	queue_redraw()
 
 
 func _draw() -> void:
 	if not seated:
-		draw_texture(preload("res://art/cenario/sombra.png"), Vector2(-11, -4))
+		draw_texture_rect(SHADOW, Rect2(-11, -4, 22, 8), false)

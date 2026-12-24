@@ -21,6 +21,9 @@
 script = ExtResource("1")
 y_sort_enabled = true
 number = 4
+ground = "cimento"
+painting = 3
+painting_x = 450.0
 hour_start = 21.75
 hour_end = 23.0
 seconds = 180.0
@@ -52,6 +55,7 @@ position = Vector2(440, 270)
 
 [node name="Amarelinha" type="Sprite2D" parent="Chao"]
 position = Vector2(182, 288)
+scale = Vector2(0.666667, 0.666667)
 texture = ExtResource("2")
 
 [node name="Cesta" parent="." instance=ExtResource("3")]

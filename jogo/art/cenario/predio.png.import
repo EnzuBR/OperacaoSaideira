@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2kgfy602p34p"
-path="res://.godot/imported/piso.png-1a50e7a35517374920855d01734683b4.ctex"
+uid="uid://2r2qkde4kn8n"
+path="res://.godot/imported/predio.png-3ded142f9dde860e806534f96f57820a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cenario/piso.png"
-dest_files=["res://.godot/imported/piso.png-1a50e7a35517374920855d01734683b4.ctex"]
+source_file="res://art/cenario/predio.png"
+dest_files=["res://.godot/imported/predio.png-3ded142f9dde860e806534f96f57820a.ctex"]
 
 [params]
 

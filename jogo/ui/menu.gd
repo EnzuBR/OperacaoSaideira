@@ -6,7 +6,7 @@ signal back
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 5)
+	add_theme_constant_override("separation", 7)
 	alignment = BoxContainer.ALIGNMENT_CENTER
 
 
@@ -16,7 +16,7 @@ func add(text: String, action: Callable, enabled: bool = true) -> Button:
 	button.text = text
 	button.disabled = not enabled
 	button.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
-	button.custom_minimum_size = Vector2(168, 26)
+	button.custom_minimum_size = Vector2(252, 39)
 	button.pressed.connect(func() -> void:
 		Audio.play("clique")
 		action.call())

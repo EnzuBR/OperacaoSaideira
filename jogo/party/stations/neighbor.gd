@@ -9,6 +9,9 @@ const SHUT_ART := preload("res://art/coisas/janela.png")
 const OPEN_ART := preload("res://art/coisas/janela_aberta.png")
 const LADY := preload("res://art/atores/vizinha.png")
 const BUCKET := preload("res://art/coisas/balde.png")
+## Canto do desenho da janela e altura do parapeito, em pixels a partir do meio dela.
+const FRAME := Vector2(-48, -45)
+const SILL := 27.0
 
 var party: Party
 var doing := Doing.SHUT
@@ -151,25 +154,30 @@ func _say(id: String) -> void:
 
 func _draw() -> void:
 	var open := _rise > 0.2
-	draw_texture(OPEN_ART if open else SHUT_ART, Vector2(-24, -21))
-	if not open:
-		return
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * Ui.PX)
+	draw_texture(OPEN_ART if open else SHUT_ART, FRAME)
+	if open:
+		_draw_lady()
+	draw_set_transform(Vector2.ZERO)
+
+
+## Ela aparece de trás do parapeito, que é desenhado de novo por cima.
+func _draw_lady() -> void:
 	var frame := 0
 	var bucket := Vector2.INF
 	match doing:
 		Doing.ANGRY: frame = 1 if int(party.clock * 6.0) % 2 == 0 else 0
 		Doing.THROW:
 			frame = 2
-			bucket = Vector2(4, -26) if _timer > 0.5 else Vector2(16, -8)
+			bucket = Vector2(4, -42) if _timer > 0.5 else Vector2(24, -12)
 		Doing.HAPPY: frame = 2 if int(Audio.beat()) % 2 == 0 else 0
-	var height := 28.0 * _rise
-	draw_texture_rect_region(LADY, Rect2(-24, 14 - height, 48, height), Rect2(frame * 48, 4, 48, height))
-	draw_rect(Rect2(-24, 14, 48, 4), Color("dededa"))
-	draw_rect(Rect2(-24, 17, 48, 1), Color("868fa4"))
+	var height := roundf(46.0 * _rise)
+	draw_texture_rect_region(LADY, Rect2(-36, SILL - height, 72, height), Rect2(frame * 72, 6, 72, height))
+	draw_texture_rect_region(OPEN_ART, Rect2(FRAME.x, SILL, 96, 45.0 - SILL), Rect2(0, SILL - FRAME.y, 96, 45.0 - SILL))
 	if bucket != Vector2.INF:
 		draw_texture(BUCKET, bucket)
 	if doing == Doing.ANGRY:
-		# Termômetro da raiva no parapeito.
-		draw_rect(Rect2(-20, 20, 40, 5), Ui.INK)
-		draw_rect(Rect2(-19, 21, 38, 3), Color("2a3657"))
-		draw_rect(Rect2(-19, 21, roundf(38.0 * minf(anger, 1.0)), 3), Ui.CORAL if anger > 0.6 else Ui.GOLD)
+		# Termômetro da raiva embaixo do parapeito.
+		draw_rect(Rect2(-31, 36, 62, 9), Ui.INK)
+		draw_rect(Rect2(-29, 38, 58, 5), Color("2a3657"))
+		draw_rect(Rect2(-29, 38, roundf(58.0 * minf(anger, 1.0)), 5), Ui.CORAL if anger > 0.6 else Ui.GOLD)

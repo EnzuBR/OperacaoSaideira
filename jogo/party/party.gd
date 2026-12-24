@@ -179,7 +179,7 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	_shake = maxf(0.0, _shake - delta * 14.0)
 	var power: float = _shake * Save.setting("shake")
-	camera.offset = Vector2(randf_range(-power, power), randf_range(-power, power)).round()
+	camera.offset = (Vector2(randf_range(-power, power), randf_range(-power, power)) * Ui.UNIT).round() / Ui.UNIT
 	_highlight()
 
 

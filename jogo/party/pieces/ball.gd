@@ -46,7 +46,7 @@ func _kick(from: Vector2, push: Vector2) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(-5, -1, 10, 3), Color(0.03, 0.04, 0.1, 0.35))
-	draw_set_transform(Vector2(0, -6.0 - height).round(), snappedf(_turn, PI / 4.0))
-	draw_texture(ART, Vector2(-10, -10))
+	draw_texture_rect(Npc.SHADOW, Rect2(-7, -3, 14, 5), false)
+	draw_set_transform(Vector2(0, -6.0 - height), snappedf(_turn, PI / 4.0), Vector2.ONE * Ui.PX)
+	draw_texture(ART, -ART.get_size() / 2.0)
 	draw_set_transform(Vector2.ZERO)

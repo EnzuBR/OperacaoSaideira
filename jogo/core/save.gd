@@ -12,7 +12,7 @@ const DEFAULTS := {
 	"version": VERSION,
 	"settings": {
 		"music": 0.8, "effects": 0.9, "shake": 1.0, "rumble": true,
-		"fullscreen": false, "sharp": true, "calm": false, "lang": "", "keys": {},
+		"fullscreen": false, "exact": false, "calm": false, "lang": "", "keys": {},
 	},
 	# Uma lista por quantidade de jogadores: recorde de solo não disputa com o de dupla.
 	"stars": {"1": [], "2": []},
@@ -27,20 +27,12 @@ const DEFAULTS := {
 var persistent := true
 var data: Dictionary = {}
 
-var _fitted := Vector2i.ZERO
-
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_file()
 	_open_window()
 	apply_settings()
-
-
-func _process(_delta: float) -> void:
-	# A tela do jogo tem tamanho fixo, então a janela não avisa quando muda.
-	if get_window().size != _fitted:
-		_fit_pixels()
 
 
 func load_file() -> void:
@@ -92,15 +84,12 @@ func apply_settings() -> void:
 	TranslationServer.set_locale(lang)
 	_volume("Music", setting("music"))
 	_volume("Effects", setting("effects"))
-	if DisplayServer.get_name() == "headless":
-		return
-	_fit_pixels()
-	if OS.has_feature("web"):
+	if DisplayServer.get_name() == "headless" or OS.has_feature("web"):
 		return
 	var window := get_window()
-	window.min_size = Vector2i(640, 360)
-	# O modo exclusivo ocupa a tela exata. O outro deixa uma linha de fora, e a escala
-	# inteira cairia para a de baixo.
+	window.min_size = Vector2i(960, 540)
+	# O modo exclusivo ocupa a tela exata. O outro deixa uma linha de fora, e a conta que
+	# seria redonda deixa de ser.
 	var wanted := Window.MODE_EXCLUSIVE_FULLSCREEN if setting("fullscreen") else Window.MODE_WINDOWED
 	if window.mode != wanted and not (wanted == Window.MODE_WINDOWED and window.mode == Window.MODE_MAXIMIZED):
 		window.mode = wanted
@@ -133,22 +122,12 @@ func _open_window() -> void:
 	var window := get_window()
 	# Desconta a moldura e a barra de título.
 	var room := DisplayServer.screen_get_usable_rect(window.current_screen).size - Vector2i(40, 80)
-	var times := mini(room.x / 640, room.y / 360)
+	var times := mini(room.x / 960, room.y / 540)
 	if times < 2:
 		window.mode = Window.MODE_MAXIMIZED
-	elif times > 2:
-		window.size = Vector2i(640, 360) * times
+	else:
+		window.size = Vector2i(960, 540) * times
 		window.move_to_center()
-
-
-## Pixel exato só cresce de inteiro em inteiro e deixa borda. Quando a borda
-## comeria mais de um quarto da janela, o jogo estica até preencher.
-func _fit_pixels() -> void:
-	var window := get_window()
-	_fitted = window.size
-	var times := minf(window.size.x / 640.0, window.size.y / 360.0)
-	var exact: bool = setting("sharp") and times >= 1.0 and floorf(times) / times >= 0.75
-	window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if exact else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 
 
 func stars(level: int, players: int) -> int:

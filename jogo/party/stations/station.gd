@@ -4,7 +4,7 @@ extends StaticBody2D
 
 var party: Party
 var sprite: Sprite2D
-## Camada por cima do sprite, para o que muda o tempo todo.
+## Camada por cima do sprite, para o que muda o tempo todo. Desenha em pixels.
 var top := Node2D.new()
 var meddler: Brother
 
@@ -12,6 +12,7 @@ var meddler: Brother
 func _ready() -> void:
 	party = Party.now
 	sprite = get_node_or_null("Sprite")
+	top.scale = Vector2.ONE * Ui.PX
 	add_child(top)
 	top.draw.connect(_draw_top)
 	setup()

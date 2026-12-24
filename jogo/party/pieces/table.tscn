@@ -12,9 +12,10 @@ y_sort_enabled = true
 
 [node name="CadeiraE" type="Sprite2D" parent="."]
 position = Vector2(-15, -20)
+scale = Vector2(0.666667, 0.666667)
 texture = ExtResource("1")
 centered = false
-offset = Vector2(-16, -36)
+offset = Vector2(-24, -54)
 
 [node name="LugarE" type="Marker2D" parent="."]
 position = Vector2(-15, -18)
@@ -23,9 +24,10 @@ seated = true
 
 [node name="CadeiraD" type="Sprite2D" parent="."]
 position = Vector2(15, -20)
+scale = Vector2(0.666667, 0.666667)
 texture = ExtResource("1")
 centered = false
-offset = Vector2(-16, -36)
+offset = Vector2(-24, -54)
 
 [node name="LugarD" type="Marker2D" parent="."]
 position = Vector2(15, -18)
@@ -35,9 +37,10 @@ seated = true
 [node name="Corpo" type="StaticBody2D" parent="." groups=["solido"]]
 
 [node name="Sprite" type="Sprite2D" parent="Corpo"]
+scale = Vector2(0.666667, 0.666667)
 texture = ExtResource("3")
 centered = false
-offset = Vector2(-32, -44)
+offset = Vector2(-48, -66)
 
 [node name="Colisao" type="CollisionShape2D" parent="Corpo"]
 position = Vector2(0, -13)

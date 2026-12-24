@@ -141,13 +141,17 @@ func _draw_board() -> void:
 func _draw_clock() -> void:
 	var c := _board
 	var left := ceili(party.time_left())
-	Ui.panel(c, Rect2(5, 4, 98, 21))
+	Ui.panel(c, Rect2(9, 8, 150, 36))
 	var hurry := party.last_call and left % 2 == 0
-	Ui.big(c, Vector2(12, 21), "%d:%02d" % [left / 60, left % 60], Ui.CORAL if hurry else Ui.GOLD, HORIZONTAL_ALIGNMENT_LEFT, false)
+	Ui.big(c, Vector2(19, 32), "%d:%02d" % [left / 60, left % 60], Ui.CORAL if hurry else Ui.GOLD, HORIZONTAL_ALIGNMENT_LEFT, false)
 	var hour := fposmod(party.hour(), 24.0)
-	Ui.small(c, Vector2(96, 18), "%dh%02d" % [int(hour), int(fposmod(hour, 1.0) * 60.0)], Ui.MUTED, HORIZONTAL_ALIGNMENT_RIGHT, false)
-	var t := party.time_left() / party.level_seconds()
-	c.draw_rect(Rect2(6, 23, roundf(96.0 * t), 1), Ui.GOLD if not party.last_call else Ui.CORAL)
+	Ui.small(c, Vector2(149, 31), "%dh%02d" % [int(hour), int(fposmod(hour, 1.0) * 60.0)], Ui.MUTED, HORIZONTAL_ALIGNMENT_RIGHT, false)
+	_meter(c, Rect2(13, 37, 142, 3), party.time_left() / party.level_seconds(), Ui.GOLD if not party.last_call else Ui.CORAL)
+
+
+static func _meter(c: Node2D, rect: Rect2, part: float, tone: Color) -> void:
+	c.draw_rect(rect, Color("0d1526"))
+	c.draw_rect(Rect2(rect.position, Vector2(roundf(rect.size.x * clampf(part, 0.0, 1.0)), rect.size.y)), tone)
 
 
 ## Uma garrafinha por casco, com a cor do que está acontecendo com ela.
@@ -169,53 +173,64 @@ func _draw_cascos() -> void:
 	for guest in party.guests:
 		used += int(guest.holding != null and guest.holding.kind == Item.Kind.BEER)
 	var total := maxi(0, party.cascos)
-	var gap := 8 if total <= 14 else 7
-	var width := maxi(total, 4) * gap + 11
-	var left := 320 - width / 2
-	var shake := roundf(sin(_casco_kick * 40.0) * 2.0 * _casco_kick)
+	var gap := 12 if total <= 14 else 10
+	var width := maxi(total, 4) * gap + 16
+	var left := 480 - width / 2
+	var shake := roundf(sin(_casco_kick * 40.0) * 3.0 * _casco_kick)
 	var danger := total <= 3 and fposmod(party.clock, 0.6) < 0.3
-	Ui.panel(c, Rect2(left + shake, 4, width, 21), Ui.NAVY.lerp(Ui.CORAL, 0.6 * _casco_kick), Ui.CORAL if danger else Ui.LINE)
+	Ui.panel(c, Rect2(left + shake, 8, width, 36), Ui.NAVY.lerp(Ui.CORAL, 0.6 * _casco_kick), Ui.CORAL if danger else Ui.LINE)
 	for i in total:
-		var tone := Color("5d6b84")
+		var state := 3
 		if i < cold:
-			tone = Ui.ICE
+			state = 0
 		elif i < cold + warm:
-			tone = Color("c8733a")
+			state = 1
 		elif i < cold + warm + used:
-			tone = Ui.GOLD
-		var x := left + 6 + i * gap + shake
-		c.draw_rect(Rect2(x + 1, 7, 3, 5), tone.darkened(0.12))
-		c.draw_rect(Rect2(x, 11, 5, 10), tone)
-		c.draw_rect(Rect2(x, 14, 5, 3), tone.lightened(0.45))
+			state = 2
+		_small_bottle(c, Vector2(left + 10 + i * gap + shake, 14), state)
+
+
+## Garrafinha de 8 x 24: gelada, quente, na mão de alguém ou casco vazio.
+static func _small_bottle(c: Node2D, at: Vector2, state: int) -> void:
+	var glass: Color = [Ui.ICE, Color("b8622e"), Ui.GOLD, Color("4d5b76")][state]
+	var shine := glass.lightened(0.5)
+	c.draw_rect(Rect2(at + Vector2(2, 1), Vector2(4, 8)), glass)
+	c.draw_rect(Rect2(at + Vector2(1, 8), Vector2(6, 2)), glass)
+	c.draw_rect(Rect2(at + Vector2(0, 10), Vector2(8, 14)), glass)
+	c.draw_rect(Rect2(at + Vector2(6, 10), Vector2(2, 14)), glass.darkened(0.22))
+	c.draw_rect(Rect2(at + Vector2(1, 10), Vector2(1, 13)), shine)
+	if state != 3:
+		c.draw_rect(Rect2(at + Vector2(2, 0), Vector2(4, 2)), Color("ffe08a"))
+		c.draw_rect(Rect2(at + Vector2(0, 14), Vector2(8, 6)), Color("fff6e0"))
+		c.draw_rect(Rect2(at + Vector2(2, 16), Vector2(4, 2)), Color("e0605a") if state != 0 else Color("4f8fcf"))
 
 
 func _draw_score() -> void:
 	var c := _board
-	Ui.panel(c, Rect2(521, 4, 114, 21))
-	var lift := roundf(_score_kick * 2.0)
-	Ui.big(c, Vector2(628, 21 - lift), str(roundi(_shown_score)), Ui.CREAM.lerp(Ui.GOLD, _score_kick), HORIZONTAL_ALIGNMENT_RIGHT, false)
+	Ui.panel(c, Rect2(781, 8, 170, 36))
+	var lift := roundf(_score_kick * 3.0)
+	Ui.big(c, Vector2(941, 32 - lift), str(roundi(_shown_score)), Ui.CREAM.lerp(Ui.GOLD, _score_kick), HORIZONTAL_ALIGNMENT_RIGHT, false)
 	# Multiplicador e quanto falta para o próximo.
 	var tone: Color = [Ui.MUTED, Ui.MINT, Ui.GOLD, Ui.CORAL][party.combo - 1]
-	Ui.big(c, Vector2(528, 21), "x%d" % party.combo, tone, HORIZONTAL_ALIGNMENT_LEFT, false)
+	Ui.big(c, Vector2(791, 32), "x%d" % party.combo, tone, HORIZONTAL_ALIGNMENT_LEFT, false)
 	for i in 3:
 		var on := party.combo >= Party.TOP_COMBO or i < party.streak % 3
-		c.draw_rect(Rect2(549, 17 - i * 4, 4, 3), tone if on else Ui.LINE)
+		c.draw_rect(Rect2(823, 27 - i * 6, 6, 5), tone if on else Color("263654"))
 	if Game.run != null:
 		_draw_quota(c)
 		return
 	# Estrelas pelo caminho.
 	var goals := star_scores(party)
 	var full := float(goals.y) * 1.08
-	c.draw_rect(Rect2(522, 23, 112, 1), Ui.LINE)
-	c.draw_rect(Rect2(522, 23, roundf(112.0 * minf(1.0, _shown_score / full)), 1), Ui.GOLD)
+	_meter(c, Rect2(785, 37, 162, 3), _shown_score / full, Ui.GOLD)
 	for i in 2:
 		var age := _star_age[i]
 		var color := Color("63738f")
 		var hop := 0.0
 		if age >= 0.0:
 			color = Ui.CREAM if age < 0.6 and fposmod(age, 0.16) < 0.08 else Ui.GOLD
-			hop = roundf(sin(minf(age * 7.0, PI)) * 6.0)
-		Ui.tiny_star(c, Vector2(roundf(522.0 + 112.0 * goals[i] / full), 28.0 - hop), color)
+			hop = roundf(sin(minf(age * 7.0, PI)) * 9.0)
+		Ui.tiny_star(c, Vector2(roundf(785.0 + 162.0 * goals[i] / full), 43.0 - hop), color)
 
 
 ## A meta da rodada: a barra enche e muda de cor quando bate.
@@ -224,9 +239,8 @@ func _draw_quota(c: Node2D) -> void:
 	var tone := Ui.MINT if met else Ui.GOLD
 	if party.last_call and not met and fposmod(party.clock, 0.6) < 0.3:
 		tone = Ui.CORAL
-	c.draw_rect(Rect2(522, 23, 112, 1), Ui.LINE)
-	c.draw_rect(Rect2(522, 23, roundf(112.0 * minf(1.0, _shown_score / maxf(1.0, party.quota))), 1), tone)
-	Ui.small(c, Vector2(633, 36), tr("QUOTA_DONE") if met else tr("QUOTA") % party.quota, tone, HORIZONTAL_ALIGNMENT_RIGHT)
+	_meter(c, Rect2(785, 37, 162, 3), _shown_score / maxf(1.0, party.quota), tone)
+	Ui.small(c, Vector2(949, 64), tr("QUOTA_DONE") if met else tr("QUOTA") % party.quota, tone, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
 static func star_scores(from: Party) -> Vector2i:
@@ -236,22 +250,34 @@ static func star_scores(from: Party) -> Vector2i:
 
 func _draw_banners() -> void:
 	var c := _board
-	for i in _banners.size():
-		var entry := _banners[i]
+	var y := 92.0
+	for entry in _banners:
 		var enter := minf(1.0, entry.age * 6.0)
 		var leave := clampf((entry.life - entry.age) * 5.0, 0.0, 1.0)
 		var open := enter * leave
-		var y := 62.0 + i * 24.0
-		var width: float = (Ui.big_width(entry.text) + 60.0) * open
-		c.draw_rect(Rect2(320 - width / 2.0, y - 11, width, 22), Color(Ui.INK, 0.88))
-		c.draw_rect(Rect2(320 - width / 2.0, y - 11, width, 1), entry.color)
-		c.draw_rect(Rect2(320 - width / 2.0, y + 10, width, 1), entry.color)
+		var high := 54.0 if entry.big else 36.0
+		var words: float = Ui.huge_width(entry.text) if entry.big else Ui.big_width(entry.text)
+		var half := roundf((words + 90.0) * open / 2.0)
+		var middle := y + high / 2.0
+		c.draw_rect(Rect2(Ui.MIDDLE - half, y, half * 2.0, high), Color(Ui.INK, 0.88))
+		# As pontas da faixa somem em degraus, como fita desfiada.
+		for i in 4:
+			var strip := Vector2(6, high - 6.0 - i * high * 0.22)
+			for side: float in [-1.0, 1.0]:
+				var x := Ui.MIDDLE + side * (half + 5.0 + i * 8.0) - 3.0
+				c.draw_rect(Rect2(Vector2(x, roundf(middle - strip.y / 2.0)), Vector2(strip.x, roundf(strip.y))), Color(entry.color, (0.7 - i * 0.16) * open))
+		c.draw_rect(Rect2(Ui.MIDDLE - half, y, half * 2.0, 2), entry.color)
+		c.draw_rect(Rect2(Ui.MIDDLE - half, y + high - 2.0, half * 2.0, 2), entry.color)
 		if open > 0.7:
-			var bounce := roundf(sin(minf(entry.age * 9.0, PI)) * 3.0)
+			var bounce := roundf(sin(minf(entry.age * 9.0, PI)) * 4.0)
 			var color: Color = entry.color
-			if entry.big and fposmod(entry.age, 0.24) < 0.12:
-				color = Ui.CREAM
-			Ui.big(c, Vector2(320, y + 7 - bounce), entry.text, color)
+			if entry.big:
+				if fposmod(entry.age, 0.24) < 0.12:
+					color = Ui.CREAM
+				Ui.huge(c, Vector2(Ui.MIDDLE, middle + 13.0 - bounce), entry.text, color)
+			else:
+				Ui.big(c, Vector2(Ui.MIDDLE, middle + 8.0 - bounce), entry.text, color)
+		y += high + 6.0
 
 
 # --- em cima do mundo ------------------------------------------------------------------
@@ -270,6 +296,11 @@ func _draw_world() -> void:
 			_draw_wiggle(c, player)
 
 
+## Ponto da festa, medido em unidades, no pixel da tela.
+static func on_screen(point: Vector2) -> Vector2:
+	return (point * Ui.UNIT).round()
+
+
 ## `taken` guarda onde já há dica escrita, para a do outro jogador ir para a linha de baixo.
 func _draw_prompt(c: Node2D, player: Player, taken: Array[Rect2]) -> void:
 	if player.target == null or player.mode != Player.Mode.FREE:
@@ -279,13 +310,12 @@ func _draw_prompt(c: Node2D, player: Player, taken: Array[Rect2]) -> void:
 		return
 	var label := Controls.label(player.index, "act")
 	var text := tr("VERB_" + verb) if coach.still_learning(verb) else ""
-	var width := maxf(13.0, Ui.small_width(label) + 7.0) + (Ui.small_width(text) + 4.0 if not text.is_empty() else 0.0)
-	var at := Vector2(player.position.x - width / 2.0, player.position.y + 7.0)
-	at.x = clampf(at.x, 4.0, 636.0 - width)
-	if at.y > 342.0:
-		at.y = player.position.y - 88.0
-	at = at.round()
-	var box := Rect2(at, Vector2(width, 14))
+	var width := Ui.key_width(label) + (Ui.small_width(text) + 7.0 if not text.is_empty() else 0.0)
+	var foot := on_screen(player.position)
+	var at := Vector2(clampf(foot.x - width / 2.0, 6.0, 954.0 - width), foot.y + 10.0)
+	if at.y > 510.0:
+		at.y = foot.y - 134.0
+	var box := Rect2(at.round(), Vector2(width, 25))
 	for other in taken:
 		if other.intersects(box):
 			box.position.y = other.end.y
@@ -293,44 +323,48 @@ func _draw_prompt(c: Node2D, player: Player, taken: Array[Rect2]) -> void:
 	at = box.position
 	var used := Ui.key(c, at, label, Controls.held(player.index, Controls.Btn.ACT))
 	if not text.is_empty():
-		Ui.small(c, at + Vector2(used + 4.0, 9.0), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
+		Ui.small(c, at + Vector2(used + 7.0, 17.0), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 
 
 func _draw_progress(c: Node2D, player: Player) -> void:
 	if player.target == null or player.target.progress <= 0.0:
 		return
-	var at := (player.target.place() + Vector2(0, -34)).round()
-	c.draw_circle(at, 10.0, Ui.INK)
-	c.draw_circle(at, 8.0, Color("2a3657"))
-	c.draw_arc(at, 6.0, -PI / 2.0, -PI / 2.0 + TAU * player.target.progress, 24, Ui.MINT, 4.0)
+	var at := on_screen(player.target.place()) + Vector2(0, -52)
+	c.draw_circle(at, 16.0, Ui.INK)
+	c.draw_circle(at, 13.0, Color("2a3657"))
+	c.draw_arc(at, 9.5, -PI / 2.0, -PI / 2.0 + TAU * player.target.progress, 32, Ui.MINT, 6.0)
 
 
 func _draw_aim(c: Node2D, player: Player) -> void:
 	if player.aim.is_empty():
 		return
-	var from := player.hands()
-	var to: Vector2 = player.aim.to
+	var from := on_screen(player.hands())
+	var to := on_screen(player.aim.to)
 	var color := Ui.PLAYER[player.index]
-	var height := 12.0 + from.distance_to(to) * 0.16
+	var height := 18.0 + from.distance_to(to) * 0.16
 	var time := Time.get_ticks_msec() * 0.004
-	for i in 14:
-		var t := fposmod((i + time) / 14.0, 1.0)
-		var at := from.lerp(to, t) - Vector2(0, sin(t * PI) * height)
-		c.draw_rect(Rect2(at.round() - Vector2.ONE, Vector2(2, 2)), Color(color, 0.9))
+	for i in 16:
+		var t := fposmod((i + time) / 16.0, 1.0)
+		var at := (from.lerp(to, t) - Vector2(0, sin(t * PI) * height)).round()
+		c.draw_rect(Rect2(at - Vector2(3, 3), Vector2(6, 6)), Ui.INK)
+		c.draw_rect(Rect2(at - Vector2(2, 2), Vector2(4, 4)), color)
 	if player.aim.node != null:
-		c.draw_arc(to, 13.0 + sin(time * 4.0) * 1.5, 0.0, TAU, 20, color, 2.0)
+		c.draw_arc(to, 20.0 + sin(time * 4.0) * 2.0, 0.0, TAU, 28, Ui.INK, 5.0)
+		c.draw_arc(to, 20.0 + sin(time * 4.0) * 2.0, 0.0, TAU, 28, color, 3.0)
 	else:
-		for angle in [0.25, 0.75, 1.25, 1.75]:
-			c.draw_line(to + Vector2.from_angle(angle * PI) * 3.0, to + Vector2.from_angle(angle * PI) * 8.0, Ui.CORAL, 2.0)
+		for angle: float in [0.25, 0.75, 1.25, 1.75]:
+			var way := Vector2.from_angle(angle * PI)
+			c.draw_line(to + way * 3.0, to + way * 13.0, Ui.INK, 5.0)
+			c.draw_line(to + way * 4.0, to + way * 12.0, Ui.CORAL, 3.0)
 
 
 func _draw_wiggle(c: Node2D, player: Player) -> void:
-	var at := player.position + Vector2(0, 10)
-	var side := roundf(sin(party.clock * 16.0) * 5.0)
-	Ui.small(c, at + Vector2(side - 12, 8), "←", Ui.GOLD)
-	Ui.small(c, at + Vector2(side + 12, 8), "→", Ui.GOLD)
-	c.draw_rect(Rect2(at + Vector2(-16, 12), Vector2(32, 4)), Ui.INK)
-	c.draw_rect(Rect2(at + Vector2(-15, 13), Vector2(roundf(30.0 * minf(1.0, player.escape)), 2)), Ui.MINT)
+	var at := on_screen(player.position) + Vector2(0, 14)
+	var side := roundf(sin(party.clock * 16.0) * 7.0)
+	Ui.small(c, at + Vector2(side - 18, 14), "←", Ui.GOLD)
+	Ui.small(c, at + Vector2(side + 18, 14), "→", Ui.GOLD)
+	c.draw_rect(Rect2(at + Vector2(-25, 19), Vector2(50, 7)), Ui.INK)
+	c.draw_rect(Rect2(at + Vector2(-23, 21), Vector2(roundf(46.0 * minf(1.0, player.escape)), 3)), Ui.MINT)
 
 
 func _draw_danger(c: Node2D) -> void:
@@ -338,11 +372,11 @@ func _draw_danger(c: Node2D) -> void:
 	if party.tv == null or goal == null or goal.danger() <= 0.0:
 		return
 	# A bola com um anel que esvazia: quanto falta para o lance acabar.
-	var at := party.tv.global_position + Vector2(0, -72)
+	var at := on_screen(party.tv.global_position) + Vector2(0, -112)
 	var hurry := goal.danger() < 0.4
 	if hurry and party.tv.needs_fix:
-		at.x += roundf(sin(party.clock * 40.0))
-	c.draw_circle(at, 14.0, Ui.INK)
-	c.draw_circle(at, 12.5, Color("2a3657"))
-	c.draw_arc(at, 11.0, -PI / 2.0, -PI / 2.0 + TAU * goal.danger(), 28, Ui.CORAL if hurry else Ui.GOLD, 3.0)
-	c.draw_texture(BALL, at - Vector2(10, 9))
+		at.x += roundf(sin(party.clock * 40.0) * 2.0)
+	c.draw_circle(at, 22.0, Ui.INK)
+	c.draw_circle(at, 19.0, Color("2a3657"))
+	c.draw_arc(at, 16.5, -PI / 2.0, -PI / 2.0 + TAU * goal.danger(), 36, Ui.CORAL if hurry else Ui.GOLD, 5.0)
+	c.draw_texture(BALL, at - (BALL.get_size() / 2.0).floor())

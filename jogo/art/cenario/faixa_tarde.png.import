@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjp683xchfw1x"
-path="res://.godot/imported/vizinha.png-50519e1c0df940b76550e5e11e844a37.ctex"
+uid="uid://cfrwa5kotw0k4"
+path="res://.godot/imported/faixa_tarde.png-ad253ab9ce97e3bec496ab69a99b6713.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cenario/vizinha.png"
-dest_files=["res://.godot/imported/vizinha.png-50519e1c0df940b76550e5e11e844a37.ctex"]
+source_file="res://art/cenario/faixa_tarde.png"
+dest_files=["res://.godot/imported/faixa_tarde.png-ad253ab9ce97e3bec496ab69a99b6713.ctex"]
 
 [params]
 

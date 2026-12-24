@@ -71,7 +71,7 @@ func _ready() -> void:
 	add_child(shape)
 	sprite.texture = load("res://art/atores/%s.png" % LOOKS[index])
 	sprite.centered = false
-	sprite.offset = Vector2(-24, -60)
+	sprite.offset = Vector2(-36, -90)
 	sprite.hframes = 8
 	sprite.vframes = 2
 	add_child(sprite)
@@ -140,7 +140,7 @@ func drop_top(way: Vector2) -> void:
 	if stack.is_empty():
 		return
 	var item: Item = stack.pop_back()
-	var to := position + way * 22.0 + Vector2(randf_range(-12, 12), randf_range(-7, 7))
+	var to := position + way * 22.0 + Vector2(_party.rng.randf_range(-12, 12), _party.rng.randf_range(-7, 7))
 	_party.toss(item, position, to, null, null, true)
 	Audio.play("oops", -2.0)
 
@@ -416,7 +416,7 @@ func _animate(delta: float) -> void:
 		sprite.flip_h = true
 	elif facing.x > 0.2:
 		sprite.flip_h = false
-	# A célula tem 48 px e os pés ficam no meio, então espelhar não desloca.
+	# Os pés ficam no meio da célula, então espelhar não desloca.
 	var before := int(_phase)
 	if moving:
 		_phase += velocity.length() * delta / 15.0
@@ -431,7 +431,7 @@ func _animate(delta: float) -> void:
 	var frame := walk_frame + (4 if _up else 0)
 	if not stack.is_empty():
 		frame = (11 if _up else 8) + walk_frame
-	var lift := 1.0 if moving and step % 2 == 1 else 0.0
+	var lift := 2.0 if moving and step % 2 == 1 else 0.0
 	match mode:
 		Mode.SLIP: frame = 7
 		Mode.DIZZY: frame = 15
@@ -439,21 +439,26 @@ func _animate(delta: float) -> void:
 		_:
 			if working:
 				frame = 14 if stack.is_empty() else frame
-				lift = absf(sin(Time.get_ticks_msec() * 0.02)) * 2.0
+				lift = roundf(absf(sin(Time.get_ticks_msec() * 0.02)) * 3.0)
 			elif _cheer > 0.0 and stack.is_empty() and not moving:
 				frame = 3
 	sprite.frame = frame
-	sprite.position.y = -lift
-	sprite.scale = _squash
-	pile.position.y = -lift * 1.0
+	sprite.position.y = -lift * Ui.PX
+	sprite.scale = _squash * Ui.PX
+	pile.position.y = -lift * Ui.PX
 	queue_redraw()
 
 
 func _draw() -> void:
-	draw_texture(preload("res://art/cenario/sombra.png"), Vector2(-11, -4))
+	draw_texture_rect(Npc.SHADOW, Rect2(-11, -4, 22, 8), false)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * Ui.PX)
 	if _party.players.size() > 1 or _party.clock < 6.0:
 		var color := Ui.PLAYER[index]
-		draw_arc(Vector2(0, -1), 11.0, 0.0, TAU, 18, Color(color, 0.8), 1.0)
+		for i in 28:
+			var at := Vector2.from_angle(TAU * i / 28.0) * Vector2(19, 9) + Vector2(0, -1)
+			draw_rect(Rect2(at.round() - Vector2.ONE, Vector2(3, 2)), Color(color, 0.85))
 	if mode == Mode.DASH:
-		for i in 3:
-			draw_rect(Rect2(-_dash_way * (10.0 + i * 7.0) + Vector2(-3, -24 - i * 3), Vector2(6, 1)), Color(1, 1, 1, 0.5 - i * 0.14))
+		for i in 4:
+			var trail := (-_dash_way * (15.0 + i * 11.0) + Vector2(-6 + i, -36 - i * 7)).round()
+			draw_rect(Rect2(trail, Vector2(12 - i * 2, 2)), Color(1, 1, 1, 0.5 - i * 0.12))
+	draw_set_transform(Vector2.ZERO)

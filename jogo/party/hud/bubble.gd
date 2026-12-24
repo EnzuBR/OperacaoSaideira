@@ -3,6 +3,7 @@ extends Node2D
 ## Balão do pedido: o que a pessoa quer e quanto ainda espera.
 
 const ICONS := {Item.Kind.BEER: 2, Item.Kind.MEAT: 5}
+const HEART := Vector2(0, -21)
 
 var kind := Item.Kind.BEER
 var patience := 1.0
@@ -16,6 +17,7 @@ var _time := 0.0
 
 func _ready() -> void:
 	z_index = 60
+	scale = Vector2.ONE * Ui.PX
 
 
 func _process(delta: float) -> void:
@@ -28,25 +30,23 @@ func _draw() -> void:
 	if _open <= 0.05:
 		return
 	var urgent := patience < 0.3 or angry
-	var shake := Vector2(roundf(sin(_time * 46.0)), 0) if urgent and fposmod(_time, 0.6) < 0.3 else Vector2.ZERO
-	var bob := roundf(sin(_time * 3.0) * 1.0)
+	var shake := Vector2(roundf(sin(_time * 46.0) * 1.6), 0) if urgent and fposmod(_time, 0.6) < 0.3 else Vector2.ZERO
+	var bob := roundf(sin(_time * 3.0) * 1.6)
 	var size := 1.0 + 0.18 * sin(minf(_open, 1.0) * PI)
 	draw_set_transform(shake + Vector2(0, bob), 0.0, Vector2.ONE * (_open * size))
 	var tone := Ui.MINT if patience > 0.6 else (Ui.GOLD if patience > 0.3 else Ui.CORAL)
 	if angry:
 		tone = Ui.CORAL
-	draw_circle(Vector2(0, -13), 14.0, Ui.INK)
-	draw_colored_polygon(PackedVector2Array([Vector2(-5, -2), Vector2(5, -2), Vector2(0, 5)]), Ui.INK)
-	draw_circle(Vector2(0, -13), 12.5, Color("2a3657"))
+	draw_colored_polygon(PackedVector2Array([Vector2(-8, -4), Vector2(8, -4), Vector2(0, 7)]), Ui.INK)
+	draw_circle(HEART, 21.0, Ui.INK)
+	draw_circle(HEART, 18.5, Color("2a3657"))
 	# Anel que esvazia no sentido do relógio.
-	if not angry:
-		draw_arc(Vector2(0, -13), 11.5, -PI / 2.0, -PI / 2.0 + TAU * patience, 24, tone, 2.5)
-	else:
-		draw_arc(Vector2(0, -13), 11.5, 0, TAU, 24, tone, 2.5)
-	draw_circle(Vector2(0, -13), 9.5, Ui.CREAM)
+	draw_arc(HEART, 16.8, -PI / 2.0, -PI / 2.0 + TAU * (1.0 if angry else patience), 36, tone, 3.6)
+	draw_circle(HEART, 14.0, Ui.INK)
+	draw_circle(HEART, 13.0, Ui.CREAM)
+	draw_arc(HEART, 11.5, PI * 0.15, PI * 0.85, 14, Color("e6d2a4"), 2.0)
 	if angry:
-		Ui.small(self, Vector2(0, -9), "!", Ui.CORAL, HORIZONTAL_ALIGNMENT_CENTER, false)
+		Ui.big(self, HEART + Vector2(1, 8), "!", Ui.CORAL, HORIZONTAL_ALIGNMENT_CENTER, false)
 	else:
-		var cell := Rect2(ICONS[kind] * 16, 4, 16, 20)
-		draw_texture_rect_region(Item.ATLAS, Rect2(-8, -23, 16, 20), cell)
+		draw_texture_rect_region(Item.ATLAS, Rect2(HEART - Vector2(12, 18), Item.CELL), Rect2(ICONS[kind] * Item.CELL.x, 0, Item.CELL.x, Item.CELL.y))
 	draw_set_transform(Vector2.ZERO)

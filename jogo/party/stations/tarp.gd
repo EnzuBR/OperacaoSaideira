@@ -15,6 +15,7 @@ func setup() -> void:
 	party.tarp = self
 	reach(30.0, _check, _use, 1.3)
 	_roof.z_index = 40
+	_roof.scale = Vector2.ONE * Ui.PX
 	party.air.add_child(_roof)
 	_roof.draw.connect(_draw_roof)
 
@@ -42,33 +43,49 @@ func _use(_player: Player) -> void:
 
 
 func _draw_top() -> void:
-	top.draw_rect(Rect2(-4, -34, 8, 34), Ui.INK)
-	top.draw_rect(Rect2(-3, -33, 6, 32), Color("8a5a3c"))
-	top.draw_rect(Rect2(-3, -33, 2, 32), Color("b87c50"))
-	top.draw_rect(Rect2(-6, -4, 12, 4), Ui.INK)
+	var c := top
+	c.draw_rect(Rect2(-6, -51, 12, 51), Ui.INK)
+	c.draw_rect(Rect2(-4, -49, 8, 47), Color("8a5a3c"))
+	c.draw_rect(Rect2(-4, -49, 2, 47), Color("b87c50"))
+	c.draw_rect(Rect2(2, -49, 2, 47), Color("6a4230"))
+	c.draw_rect(Rect2(-10, -6, 20, 6), Ui.INK)
+	c.draw_rect(Rect2(-8, -5, 16, 3), Color("a9b3c4"))
 	var turn := party.clock * 6.0 if open > 0.0 and open < 1.0 else 0.6
-	top.draw_line(Vector2(0, -26), Vector2(0, -26) + Vector2.from_angle(turn) * 8.0, Ui.INK, 4.0)
-	top.draw_line(Vector2(0, -26), Vector2(0, -26) + Vector2.from_angle(turn) * 7.0, Color("c8a064"), 2.0)
-	top.draw_circle(Vector2(0, -26), 3.0, Ui.INK)
+	var axis := Vector2(0, -39)
+	var tip := axis + Vector2.from_angle(turn) * 13.0
+	c.draw_line(axis, tip, Ui.INK, 7.0)
+	c.draw_line(axis, tip, Color("c8a064"), 3.0)
+	c.draw_circle(axis, 6.0, Ui.INK)
+	c.draw_circle(axis, 4.0, Color("a9b3c4"))
+	c.draw_circle(tip, 5.0, Ui.INK)
+	c.draw_circle(tip, 3.0, Ui.CORAL)
 	if _check(null) != "" and fposmod(party.clock, 0.6) < 0.4:
-		Ui.small(top, Vector2(0, -46), "!", Ui.CORAL)
+		Ui.big(c, Vector2(0, -66), "!", Ui.CORAL)
 
 
 func _draw_roof() -> void:
 	# Rolo sempre à vista, preso no alto.
-	var edge := cover.position + Vector2(0, -34)
-	_roof.draw_rect(Rect2(edge + Vector2(-2, -4), Vector2(cover.size.x + 4, 7)), Ui.INK)
-	_roof.draw_rect(Rect2(edge + Vector2(-1, -3), Vector2(cover.size.x + 2, 5)), Color("3f7fc0"))
-	_roof.draw_rect(Rect2(edge + Vector2(-1, -3), Vector2(cover.size.x + 2, 1)), Color("8fc4f0"))
-	if open <= 0.0:
-		return
-	var height := (cover.size.y) * open
-	var sway := sin(party.clock * 7.0) * 1.5 * party.rain
-	var step := 12
-	for i in int(cover.size.x / step):
-		var x := edge.x + i * step
-		var tone := Color("4a90d4") if i % 2 == 0 else Color("3f7fc0")
-		_roof.draw_rect(Rect2(x, edge.y + 3, step, height + roundf(sin(i * 0.9 + party.clock * 5.0) * 1.0 + sway)), Color(tone, 0.34))
-	_roof.draw_rect(Rect2(edge.x, edge.y + 2 + height, cover.size.x, 2), Color("8fc4f0", 0.7))
-	for x: float in [edge.x, edge.x + cover.size.x - 1]:
-		_roof.draw_line(Vector2(x, edge.y + height + 3), Vector2(x, edge.y + height + 40), Color("d8b27a", 0.7), 1.0)
+	var edge := (cover.position + Vector2(0, -34)) * Ui.UNIT
+	var size := cover.size * Ui.UNIT
+	var blue := Color("3f7fc0")
+	var light := Color("8fc4f0")
+	if open > 0.0:
+		var height := roundf(size.y * open)
+		var sway := sin(party.clock * 7.0) * 2.0 * party.rain
+		var step := 18
+		for i in int(size.x / step):
+			var x := edge.x + i * step
+			var tone := Color("4a90d4") if i % 2 == 0 else blue
+			var fall := height + roundf(sin(i * 0.9 + party.clock * 5.0) * 1.5 + sway)
+			_roof.draw_rect(Rect2(x, edge.y + 5, step, fall), Color(tone, 0.34))
+			# Barra ondulada na ponta de cada pano.
+			_roof.draw_rect(Rect2(x, edge.y + 5 + fall, step, 3), Color(light, 0.75))
+			_roof.draw_rect(Rect2(x + 3, edge.y + 8 + fall, step - 6, 3), Color(tone, 0.55))
+		for x: float in [edge.x, edge.x + size.x - 2]:
+			_roof.draw_line(Vector2(x, edge.y + height + 5), Vector2(x, edge.y + height + 60), Color("d8b27a", 0.7), 2.0)
+	_roof.draw_rect(Rect2(edge + Vector2(-4, -7), Vector2(size.x + 8, 12)), Ui.INK)
+	_roof.draw_rect(Rect2(edge + Vector2(-2, -5), Vector2(size.x + 4, 8)), blue)
+	_roof.draw_rect(Rect2(edge + Vector2(-2, -5), Vector2(size.x + 4, 2)), light)
+	_roof.draw_rect(Rect2(edge + Vector2(-2, 1), Vector2(size.x + 4, 2)), Color("2c5c94"))
+	for i in int(size.x / 54.0) + 1:
+		_roof.draw_rect(Rect2(edge + Vector2(i * 54.0, -7), Vector2(4, 12)), Color("d8b27a"))

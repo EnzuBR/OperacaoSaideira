@@ -1,15 +1,27 @@
 class_name Ui
 ## Cores, fontes e jeitos de escrever na tela, iguais no jogo todo.
+##
+## A tela tem 960 x 540 pixels. A festa mede em unidades, e cabem 640 x 360 delas na tela:
+## as regras não mudam se um dia o desenho ficar ainda maior.
 
-const SMALL := preload("res://fonts/saideira.fnt")
-const BIG := preload("res://fonts/Jersey10-Regular.ttf")
-const SMALL_SIZE := 12
-const BIG_SIZE := 20
+## Tamanho de um pixel em unidades da festa, e quantos pixels há em cada unidade.
+const PX := 2.0 / 3.0
+const UNIT := 1.5
+const SCREEN := Rect2(0, 0, 960, 540)
+const MIDDLE := 480.0
+
+const SMALL := preload("res://fonts/Jersey20-Regular.ttf")
+const BIG := preload("res://fonts/Jersey25-Regular.ttf")
+const SYMBOLS := preload("res://fonts/simbolos.fnt")
+## Fonte de pixel só fica nítida no tamanho em que foi desenhada, ou em múltiplos dele.
+const SMALL_SIZE := 20
+const BIG_SIZE := 25
+const HUGE_SIZE := 40
 
 const INK := Color("0b1222")
 const NAVY := Color("111c32")
 const PANEL := Color("16233f")
-const LINE := Color("2c3f63")
+const LINE := Color("34496f")
 const MINT := Color("86e6c4")
 const GOLD := Color("ffca73")
 const CORAL := Color("f47a74")
@@ -17,10 +29,22 @@ const CREAM := Color("fff1d0")
 const MUTED := Color("acbdcc")
 const ICE := Color("a8dcf4")
 
-const TINY_STAR: Array[String] = ["...#...", "..###..", "#######", ".#####.", "..###..", ".##.##.", ".#...#."]
+const TINY_STAR: Array[String] = [
+	".....#.....", ".....#.....", "....###....", "....###....", "###########", ".#########.",
+	"..#######..", "..#######..", ".####.####.", ".###...###.", ".#.......#.",
+]
+const EDGE: Array[Vector2] = [
+	Vector2(-2, -1), Vector2(-1, -2), Vector2(1, -2), Vector2(2, -1), Vector2(2, 1), Vector2(1, 2), Vector2(-1, 2), Vector2(-2, 1), Vector2(0, 3),
+]
 
 ## Cor de cada jogador, usada no marcador, no contorno e no alvo.
 const PLAYER: Array[Color] = [Color("86e6c4"), Color("ff9a5c")]
+
+
+static func _static_init() -> void:
+	var spare: Array[Font] = [SYMBOLS]
+	SMALL.set_fallbacks(spare)
+	BIG.set_fallbacks(spare)
 
 
 ## Texto pequeno com contorno. `where` é o meio da base quando `align` é CENTER.
@@ -32,12 +56,21 @@ static func big(canvas: CanvasItem, where: Vector2, text: String, color: Color =
 	_write(canvas, BIG, BIG_SIZE, where, text, color, align, outline)
 
 
+## Letreiro: os gritos da festa e os títulos de tela.
+static func huge(canvas: CanvasItem, where: Vector2, text: String, color: Color = CREAM, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER, outline: bool = true) -> void:
+	_write(canvas, SMALL, HUGE_SIZE, where, text, color, align, outline)
+
+
 static func small_width(text: String) -> float:
 	return SMALL.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL_SIZE).x
 
 
 static func big_width(text: String) -> float:
 	return BIG.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, BIG_SIZE).x
+
+
+static func huge_width(text: String) -> float:
+	return SMALL.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, HUGE_SIZE).x
 
 
 ## Quebra em linhas que cabem em `width`.
@@ -63,7 +96,7 @@ static func balance(text: String, width: float) -> PackedStringArray:
 		return lines
 	var narrow := width
 	while narrow > width * 0.5:
-		narrow -= 8.0
+		narrow -= 12.0
 		var attempt := Ui.wrap(text, narrow)
 		if attempt.size() > lines.size():
 			break
@@ -71,48 +104,72 @@ static func balance(text: String, width: float) -> PackedStringArray:
 	return lines
 
 
-## Painel com canto cortado de um pixel, no lugar de canto redondo borrado.
+## Painel de canto cortado: contorno escuro, filete colorido e um fio de luz em cima.
 static func panel(canvas: CanvasItem, rect: Rect2, fill: Color = NAVY, border: Color = LINE) -> void:
-	canvas.draw_rect(Rect2(rect.position + Vector2(1, 0), rect.size - Vector2(2, 0)), border)
-	canvas.draw_rect(Rect2(rect.position + Vector2(0, 1), rect.size - Vector2(0, 2)), border)
-	canvas.draw_rect(rect.grow(-1), fill)
+	slab(canvas, rect.grow(2.0), Color(INK, border.a))
+	slab(canvas, rect, border)
+	slab(canvas, rect.grow(-2.0), fill)
+	canvas.draw_rect(Rect2(rect.position + Vector2(5, 2), Vector2(rect.size.x - 10, 1)), Color(fill.lightened(0.14), fill.a))
+
+
+## Retângulo com os cantos em degrau. As faixas não se cobrem, para cor transparente não somar.
+static func slab(canvas: CanvasItem, rect: Rect2, color: Color) -> void:
+	var high := rect.size.y
+	for band: Vector3 in [Vector3(3, 0, 1), Vector3(1, 1, 2), Vector3(0, 3, high - 6.0), Vector3(1, high - 3.0, 2), Vector3(3, high - 1.0, 1)]:
+		canvas.draw_rect(Rect2(rect.position + Vector2(band.x, band.y), Vector2(rect.size.x - band.x * 2.0, band.z)), color)
 
 
 ## Desenho de tecla ou botão com a letra dentro. Devolve a largura usada.
 static func key(canvas: CanvasItem, where: Vector2, label: String, pressed: bool = false) -> float:
-	var width := maxf(13.0, small_width(label) + 7.0)
-	var rect := Rect2(where + Vector2(0, 1 if pressed else 0), Vector2(width, 13))
-	canvas.draw_rect(Rect2(rect.position + Vector2(1, 0), Vector2(width - 2, 15 if not pressed else 14)), INK)
-	canvas.draw_rect(Rect2(rect.position + Vector2(0, 1), Vector2(width, 13 if not pressed else 12)), INK)
+	var width := key_width(label)
+	var down := 3.0 if pressed else 0.0
+	var rect := Rect2(where + Vector2(0, down), Vector2(width, 20))
+	slab(canvas, Rect2(rect.position, Vector2(width, 23.0 - down)), INK)
 	if not pressed:
-		canvas.draw_rect(Rect2(rect.position + Vector2(1, 11), Vector2(width - 2, 2)), Color("b9a988"))
-	canvas.draw_rect(Rect2(rect.position + Vector2(1, 1), Vector2(width - 2, 10)), CREAM)
-	small(canvas, rect.position + Vector2(floorf(width / 2.0), 9), label, INK, HORIZONTAL_ALIGNMENT_CENTER, false)
+		canvas.draw_rect(Rect2(rect.position + Vector2(2, 17), Vector2(width - 4, 4)), Color("b08f6a"))
+	canvas.draw_rect(Rect2(rect.position + Vector2(2, 2), Vector2(width - 4, 16)), CREAM)
+	canvas.draw_rect(Rect2(rect.position + Vector2(2, 2), Vector2(width - 4, 1)), Color.WHITE)
+	small(canvas, rect.position + Vector2(floorf(width / 2.0), 16), label, INK, HORIZONTAL_ALIGNMENT_CENTER, false)
 	return width
 
 
-## Estrela de cinco pontas com contorno. Apagada quando `on` é falso.
+static func key_width(label: String) -> float:
+	return maxf(21.0, small_width(label) + 11.0)
+
+
+## Estrela de cinco pontas em relevo. Apagada quando `on` é falso.
 static func star(canvas: CanvasItem, at: Vector2, size: float, on: bool) -> void:
-	for ring in 2:
-		var reach := size + (size * 0.17 if ring == 0 else 0.0)
-		var points := PackedVector2Array()
-		for i in 10:
-			points.append(at + Vector2.from_angle(-PI / 2.0 + i * PI / 5.0) * (reach if i % 2 == 0 else reach * 0.48))
-		canvas.draw_colored_polygon(points, INK if ring == 0 else (GOLD if on else Color("2a3657")))
+	var edge := size + maxf(2.0, size * 0.16)
+	var outer := PackedVector2Array()
+	var inner := PackedVector2Array()
+	for i in 10:
+		var way := Vector2.from_angle(-PI / 2.0 + i * PI / 5.0) * (1.0 if i % 2 == 0 else 0.5)
+		outer.append(at + way * edge)
+		inner.append(at + way * size)
+	canvas.draw_colored_polygon(outer, INK)
+	var face := GOLD if on else Color("2a3657")
+	for i in 10:
+		var next := (i + 1) % 10
+		var tone := face.lightened(0.28) if i % 2 == 1 else face.darkened(0.14)
+		# A luz vem do alto, pela esquerda.
+		if i in [1, 2, 3]:
+			tone = face.darkened(0.2) if i % 2 == 0 else face
+		canvas.draw_colored_polygon(PackedVector2Array([at, inner[i], inner[next]]), tone)
 
 
-## Estrelinha de 7 px, desenhada ponto a ponto para não borrar.
+## Estrelinha de 11 px, desenhada ponto a ponto para não borrar.
 static func tiny_star(canvas: CanvasItem, at: Vector2, color: Color) -> void:
 	for ring in 2:
 		for y in TINY_STAR.size():
-			for x in TINY_STAR[y].length():
-				if TINY_STAR[y][x] != "#":
-					continue
-				var dot := at + Vector2(x - 3, y - 3)
-				if ring == 0:
-					canvas.draw_rect(Rect2(dot - Vector2.ONE, Vector2(3, 3)), INK)
-				else:
-					canvas.draw_rect(Rect2(dot, Vector2.ONE), color)
+			var from := TINY_STAR[y].find("#")
+			var line := TINY_STAR[y]
+			while from >= 0:
+				var to := from
+				while to < line.length() and line[to] == "#":
+					to += 1
+				var strip := Rect2(at + Vector2(from - 5, y - 5), Vector2(to - from, 1))
+				canvas.draw_rect(strip.grow(2.0) if ring == 0 else strip, INK if ring == 0 else color)
+				from = line.find("#", to)
 
 
 static func _write(canvas: CanvasItem, font: Font, size: int, where: Vector2, text: String, color: Color, align: HorizontalAlignment, outline: bool) -> void:
@@ -124,6 +181,6 @@ static func _write(canvas: CanvasItem, font: Font, size: int, where: Vector2, te
 		at.x -= width
 	if outline:
 		var ink := Color(INK, color.a)
-		for step: Vector2 in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1), Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2(0, 2)]:
+		for step in EDGE:
 			canvas.draw_string(font, at + step, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, ink)
 	canvas.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)

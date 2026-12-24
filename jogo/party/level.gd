@@ -6,6 +6,12 @@ extends Node2D
 
 @export var number := 1
 
+@export_group("Cenário")
+@export_enum("cimento", "ceramica", "claro") var ground := "cimento"
+## Frase pintada na mureta, na ordem da folha, e onde ela começa, em pixels.
+@export_range(0, 5) var painting := 0
+@export var painting_x := 452.0
+
 @export_group("Relógio")
 ## Hora da noite no começo e no fim. 25.5 é uma e meia da manhã.
 @export var hour_start := 17.5

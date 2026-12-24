@@ -158,36 +158,44 @@ func _draw_top() -> void:
 		var value := slots[i]
 		if value < 0.0:
 			continue
-		var x := -16.0 + i * 9.0
-		var tone := Color("e85c5c")
+		var x := roundf(-20.25 + i * 13.5)
+		var tone := Color("ec6a62")
 		if value < 1.0:
-			tone = tone.lerp(Color("b8683a"), value)
+			tone = tone.lerp(Color("bb6a38"), value)
 		elif value < 2.0:
-			tone = Color("b8683a").lerp(Color("4a2c26"), pow(value - 1.0, 2.0))
+			tone = Color("bb6a38").lerp(Color("4a2c26"), pow(value - 1.0, 2.0))
 		else:
-			tone = Color("2a2430")
-		c.draw_rect(Rect2(x + 2, -42, 1, 17), Color("e8be76"))
+			tone = Color("2f2632")
+		# O palito, da brasa até a mão de quem vai pegar.
+		c.draw_rect(Rect2(x - 2, -66, 4, 30), Ui.INK)
+		c.draw_rect(Rect2(x - 1, -65, 2, 28), Color("e8be76"))
 		for k in 3:
-			var y := -40.0 + k * 5.0
-			c.draw_rect(Rect2(x - 1, y - 1, 7, 6), Ui.INK)
-			c.draw_rect(Rect2(x, y, 5, 4), tone if k != 1 else tone.lerp(Color("ffe6a8"), 0.45 if value < 2.0 else 0.1))
-			c.draw_rect(Rect2(x, y, 5, 1), tone.lightened(0.28))
+			var y := -62.0 + k * 8.0
+			var face := tone if k != 1 else tone.lerp(Color("ffe6a8"), 0.42 if value < 2.0 else 0.08)
+			c.draw_rect(Rect2(x - 5, y, 11, 9), Ui.INK)
+			c.draw_rect(Rect2(x - 4, y + 1, 9, 7), face)
+			c.draw_rect(Rect2(x - 4, y + 1, 9, 2), face.lightened(0.26))
+			c.draw_rect(Rect2(x - 4, y + 6, 9, 2), face.darkened(0.24))
+			if value >= 0.8:
+				c.draw_rect(Rect2(x - 2, y + 3, 2, 3), face.darkened(0.45))
+				c.draw_rect(Rect2(x + 2, y + 3, 2, 3), face.darkened(0.45))
 	# Um marcador por espeto: enche, fica verde, pisca, queima.
 	for i in SLOTS:
 		var value := slots[i]
 		if value < 0.0:
 			continue
-		var box := Rect2(-17.0 + i * 9.0, -52, 7, 7)
+		var box := Rect2(roundf(-20.25 + i * 13.5) - 5.0, -79, 11, 11)
 		c.draw_rect(box, Ui.INK)
-		var inner := box.grow(-1)
+		var inner := box.grow(-2)
 		if value < 1.0:
 			c.draw_rect(inner, Color("2a3657"))
-			var height := ceilf(5.0 * value)
-			c.draw_rect(Rect2(inner.position.x, inner.end.y - height, 5, height), Ui.GOLD)
+			var height := ceilf(7.0 * value)
+			c.draw_rect(Rect2(inner.position.x, inner.end.y - height, 7, height), Ui.GOLD)
 		elif value < 2.0:
 			var hurry := value > 1.55 and fposmod(party.clock, 0.3) < 0.15
 			c.draw_rect(inner, Ui.CORAL if hurry else Ui.MINT)
+			c.draw_rect(Rect2(inner.position, Vector2(7, 2)), Color(1, 1, 1, 0.45))
 		else:
 			c.draw_rect(inner, Color("4a4452"))
 	if not lit and fposmod(party.clock, 0.8) < 0.5:
-		Ui.small(c, Vector2(0, -50), "!", Ui.CORAL)
+		Ui.big(c, Vector2(0, -78), "!", Ui.CORAL)

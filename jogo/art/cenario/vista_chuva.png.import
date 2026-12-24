@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx8ppa3lwjn3c"
-path="res://.godot/imported/saideira.png-4b5449fe8c2d79b2b0ef81ab2450b1b6.ctex"
+uid="uid://b66rr3qmo6peb"
+path="res://.godot/imported/vista_chuva.png-412df0be66611351d3f4870475480972.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://fonts/saideira.png"
-dest_files=["res://.godot/imported/saideira.png-4b5449fe8c2d79b2b0ef81ab2450b1b6.ctex"]
+source_file="res://art/cenario/vista_chuva.png"
+dest_files=["res://.godot/imported/vista_chuva.png-412df0be66611351d3f4870475480972.ctex"]
 
 [params]
 

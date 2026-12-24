@@ -16,7 +16,7 @@ func _ready() -> void:
 	_count_up()
 	_lines = _gossip()
 	var menu := Menu.new()
-	menu.position = Vector2(236, 246)
+	menu.position = Vector2(354, 374)
 	add_child(menu)
 	if Game.run != null:
 		_endless_buttons(menu)
@@ -110,40 +110,40 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), Color(Ui.INK, 0.7 * minf(1.0, _age * 4.0)))
-	var drop := roundf((1.0 - minf(1.0, _age * 5.0)) * 30.0)
-	var box := Rect2(150, 38 + drop, 340, 202)
+	draw_rect(Ui.SCREEN, Color(Ui.INK, 0.7 * minf(1.0, _age * 4.0)))
+	var drop := roundf((1.0 - minf(1.0, _age * 5.0)) * 45.0)
+	var box := Rect2(210, 56 + drop, 540, 304)
 	Ui.panel(self, box, Ui.NAVY, Ui.GOLD if party.won else Ui.CORAL)
 	var title := tr("RESULT_WON") if party.won else tr("RESULT_LOST")
 	if Game.run != null:
 		title = tr("ROUND_DONE") % Game.run.round_number if party.won else tr("ENDLESS_OVER") % Game.run.round_number
-	Ui.big(self, Vector2(320, box.position.y + 24), title, Ui.GOLD if party.won else Ui.CORAL, HORIZONTAL_ALIGNMENT_CENTER, false)
-	var y := box.position.y + 34.0
+	Ui.huge(self, Vector2(Ui.MIDDLE, box.position.y + 44), title, Ui.GOLD if party.won else Ui.CORAL, HORIZONTAL_ALIGNMENT_CENTER, false)
+	var y := box.position.y + 56.0
 	if Game.run == null and party.won:
 		for i in 3:
 			var enter := clampf((_age - 0.35 - i * 0.32) * 5.0, 0.0, 1.0)
-			var size := 15.0 * (1.0 + 0.5 * sin(enter * PI)) if i < _rung else 13.0
-			Ui.star(self, Vector2(320 + (i - 1) * 46, y + 24 - (4 if i == 1 else 0)), size, i < _rung)
+			var size := 26.0 * (1.0 + 0.5 * sin(enter * PI)) if i < _rung else 22.0
+			Ui.star(self, Vector2(Ui.MIDDLE + (i - 1) * 74, y + 38 - (7 if i == 1 else 0)), size, i < _rung)
 	else:
 		var text := tr("CASCOS_LEFT") % party.cascos
 		if not party.won:
 			text = tr("LOST_WHY") if party.cascos <= 0 else tr("LOST_QUOTA") % (party.quota - party.score)
-		Ui.small(self, Vector2(320, y + 28), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_CENTER, false)
-	y += 66.0
+		Ui.small(self, Vector2(Ui.MIDDLE, y + 42), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_CENTER, false)
+	y += 98.0
 	var total := party.score + (Game.run.score if Game.run != null else 0)
-	Ui.big(self, Vector2(320, y), tr("POINTS") % total, Ui.CREAM, HORIZONTAL_ALIGNMENT_CENTER, false)
-	y += 14.0
+	Ui.big(self, Vector2(Ui.MIDDLE, y), tr("POINTS") % total, Ui.CREAM, HORIZONTAL_ALIGNMENT_CENTER, false)
+	y += 22.0
 	var note := ""
 	if _beaten:
 		note = tr("NEW_RECORD")
 	elif Game.run == null and party.won and _stars < 3:
 		var goals := Hud.star_scores(party)
 		note = tr("NEXT_STAR") % ((goals.x if _stars < 2 else goals.y) - party.score)
-	Ui.small(self, Vector2(320, y), note, Ui.MINT, HORIZONTAL_ALIGNMENT_CENTER, false)
-	draw_rect(Rect2(170, y + 9, 300, 1), Ui.LINE)
+	Ui.small(self, Vector2(Ui.MIDDLE, y), note, Ui.MINT, HORIZONTAL_ALIGNMENT_CENTER, false)
+	draw_rect(Rect2(250, y + 13, 460, 2), Ui.LINE)
 	if Game.run == null and party.won and Game.level + 1 < Game.LEVELS.size() and not Save.unlocked(Game.level + 1):
-		Ui.small(self, Vector2(320, box.end.y - 10), tr("NEXT_GATE") % Save.missing_stars(Game.level + 1), Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
-	y += 25.0
+		Ui.small(self, Vector2(Ui.MIDDLE, box.end.y - 14), tr("NEXT_GATE") % Save.missing_stars(Game.level + 1), Ui.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false)
+	y += 38.0
 	for i in _lines.size():
 		if _age > 0.7 + i * 0.25:
-			Ui.small(self, Vector2(320, y + i * 14), _lines[i], Ui.MUTED, HORIZONTAL_ALIGNMENT_CENTER, false)
+			Ui.small(self, Vector2(Ui.MIDDLE, y + i * 21), _lines[i], Ui.MUTED, HORIZONTAL_ALIGNMENT_CENTER, false)

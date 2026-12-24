@@ -1,12 +1,18 @@
 class_name Fx
 extends Node2D
 ## Partículas e letreiros. Tudo quadradinho, desenhado de uma vez só.
+##
+## Quem chama fala em unidades da festa; o desenho sai em pixels.
 
 const LIMIT := 420
 
 var _bits: Array[Dictionary] = []
 var _words: Array[Dictionary] = []
 var _rings: Array[Dictionary] = []
+
+
+func _ready() -> void:
+	scale *= Ui.PX if get_parent() is Node2D else 1.0
 
 
 func _process(delta: float) -> void:
@@ -38,20 +44,24 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	for ring in _rings:
 		var t: float = ring.age / 0.35
-		draw_arc(ring.at, lerpf(4.0, ring.size, 1.0 - pow(1.0 - t, 3.0)), 0.0, TAU, 20, Color(ring.color, 1.0 - t), 1.0 + (1.0 - t) * 1.5, false)
+		draw_arc((ring.at as Vector2) * Ui.UNIT, lerpf(6.0, ring.size * Ui.UNIT, 1.0 - pow(1.0 - t, 3.0)), 0.0, TAU, 28, Color(ring.color, 1.0 - t), 2.0 + (1.0 - t) * 2.0, false)
 	for bit in _bits:
 		var fade := clampf(bit.life / bit.fade, 0.0, 1.0)
-		var size: float = bit.size if fade > 0.5 else maxf(1.0, bit.size - 1.0)
-		draw_rect(Rect2((bit.at as Vector2).round() - Vector2(size, size) / 2.0, Vector2(size, size)), Color(bit.color, bit.color.a * minf(1.0, fade * 2.0)))
+		var side := roundf((bit.size if fade > 0.5 else maxf(1.0, bit.size - 1.0)) * Ui.UNIT)
+		var size := Vector2(side, side)
+		# Papel picado vira no ar: some e volta a largura.
+		if bit.spin > 0.0:
+			size.x = maxf(1.0, roundf(side * absf(cos(bit.life * bit.spin))))
+		draw_rect(Rect2(((bit.at as Vector2) * Ui.UNIT - size / 2.0).round(), size), Color(bit.color, bit.color.a * minf(1.0, fade * 2.0)))
 	for word in _words:
 		var t: float = word.age / word.life
-		var rise := 14.0 * (1.0 - pow(1.0 - minf(1.0, t * 1.6), 3.0))
+		var rise := 21.0 * (1.0 - pow(1.0 - minf(1.0, t * 1.6), 3.0))
 		var alpha := clampf((1.0 - t) * 4.0, 0.0, 1.0)
 		# Entra com um tranco de dois quadros antes de assentar.
-		var kick := 3.0 if word.age < 0.05 else (1.0 if word.age < 0.1 else 0.0)
-		var where: Vector2 = word.at - Vector2(0, rise + kick)
-		where.x = clampf(where.x, 34.0, 606.0)
-		where.y = maxf(where.y, 42.0)
+		var kick := 5.0 if word.age < 0.05 else (2.0 if word.age < 0.1 else 0.0)
+		var where: Vector2 = (word.at as Vector2) * Ui.UNIT - Vector2(0, rise + kick)
+		where.x = clampf(where.x, 51.0, 909.0)
+		where.y = maxf(where.y, 64.0)
 		if word.big:
 			Ui.big(self, where, word.text, Color(word.color, alpha))
 		else:
@@ -62,7 +72,7 @@ func word(at: Vector2, text: String, color: Color = Ui.CREAM, big: bool = false,
 	# Letreiros no mesmo lugar sobem uma linha em vez de se atropelar.
 	for other in _words:
 		if other.age < 0.5 and absf(other.at.x - at.x) < 40.0 and absf(other.at.y - at.y) < 10.0:
-			at.y = other.at.y - (16.0 if big else 11.0)
+			at.y = other.at.y - (18.0 if big else 13.0)
 	_words.append({"at": at, "text": text, "color": color, "big": big, "age": 0.0, "life": life})
 
 
@@ -101,14 +111,14 @@ func hearts(at: Vector2, count: int = 4) -> void:
 
 func confetti(count: int = 90) -> void:
 	for i in count:
-		_add(Vector2(randf_range(20, 620), randf_range(-30, 30)), Vector2(randf_range(-30, 30), randf_range(20, 80)), [Ui.MINT, Ui.GOLD, Ui.CORAL, Ui.CREAM, Color("6fa8ff")].pick_random(), randf_range(1.6, 3.2), 40.0, float(randi_range(2, 3)), 0.6)
+		_add(Vector2(randf_range(20, 620), randf_range(-30, 30)), Vector2(randf_range(-30, 30), randf_range(20, 80)), [Ui.MINT, Ui.GOLD, Ui.CORAL, Ui.CREAM, Color("6fa8ff")].pick_random(), randf_range(1.6, 3.2), 40.0, float(randi_range(2, 3)), 0.6, 0.0, randf_range(5.0, 12.0))
 
 
 func splash(at: Vector2) -> void:
 	_add(at, Vector2(randf_range(-20, 20), randf_range(-42, -20)), Color(0.75, 0.9, 1.0, 0.8), 0.22, 260.0, 1.0, 0.0)
 
 
-func _add(at: Vector2, speed: Vector2, color: Color, life: float, gravity: float, size: float, drag: float, ground: float = 0.0) -> void:
+func _add(at: Vector2, speed: Vector2, color: Color, life: float, gravity: float, size: float, drag: float, ground: float = 0.0, spin: float = 0.0) -> void:
 	if _bits.size() >= LIMIT:
 		return
-	_bits.append({"at": at, "speed": speed, "color": color, "life": life, "fade": maxf(life, 0.01), "gravity": gravity, "size": size, "drag": drag, "floor": ground})
+	_bits.append({"at": at, "speed": speed, "color": color, "life": life, "fade": maxf(life, 0.01), "gravity": gravity, "size": size, "drag": drag, "floor": ground, "spin": spin})

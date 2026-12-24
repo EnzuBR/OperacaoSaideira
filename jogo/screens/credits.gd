@@ -7,7 +7,7 @@ const AUTHOR := "Enzo Ristori"
 var _menu: Menu
 var _licenses: RichTextLabel
 
-@onready var _sky: Backdrop = $Backdrop
+@onready var _sky: Skyline = $Skyline
 
 
 func _ready() -> void:
@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func _front() -> void:
 	_menu = Menu.new()
-	_menu.position = Vector2(236, 284)
+	_menu.position = Vector2(354, 430)
 	_menu.back.connect(func() -> void: Game.go("title"))
 	_menu.add("CREDITS_LICENSES", _show_licenses)
 	_menu.add("BACK", func() -> void: Game.go("title"))
@@ -31,15 +31,15 @@ func _front() -> void:
 func _show_licenses() -> void:
 	_menu.queue_free()
 	_licenses = RichTextLabel.new()
-	_licenses.position = Vector2(60, 30)
-	_licenses.size = Vector2(520, 278)
+	_licenses.position = Vector2(90, 40)
+	_licenses.size = Vector2(780, 420)
 	_licenses.focus_mode = Control.FOCUS_NONE
 	_licenses.add_theme_font_override("normal_font", Ui.SMALL)
 	_licenses.add_theme_font_size_override("normal_font_size", Ui.SMALL_SIZE)
-	_licenses.text = "Godot Engine\n\n%s\n\nJersey 10\n\n%s" % [Engine.get_license_text(), FileAccess.get_file_as_string("res://fonts/Jersey10-OFL.txt")]
+	_licenses.text = "Godot Engine\n\n%s\n\nJersey 20, Jersey 25\n\n%s" % [Engine.get_license_text(), FileAccess.get_file_as_string("res://fonts/Jersey-OFL.txt")]
 	add_child(_licenses)
 	_menu = Menu.new()
-	_menu.position = Vector2(236, 318)
+	_menu.position = Vector2(354, 478)
 	var leave := func() -> void:
 		_licenses.queue_free()
 		_menu.queue_free()
@@ -54,16 +54,16 @@ func _show_licenses() -> void:
 func _process(delta: float) -> void:
 	if is_instance_valid(_licenses):
 		var way := Input.get_axis("ui_up", "ui_down")
-		_licenses.get_v_scroll_bar().value += way * delta * 220.0
+		_licenses.get_v_scroll_bar().value += way * delta * 330.0
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), Color(Ui.INK, 0.6 if not is_instance_valid(_licenses) else 0.9))
+	draw_rect(Ui.SCREEN, Color(Ui.INK, 0.5 if not is_instance_valid(_licenses) else 0.9))
 	if is_instance_valid(_licenses) and not _licenses.is_queued_for_deletion():
 		return
-	draw_texture(LOGO, Vector2(183, 34))
-	Ui.small(self, Vector2(320, 150), tr("CREDITS_BY"), Ui.MUTED)
-	Ui.big(self, Vector2(320, 172), AUTHOR, Ui.CREAM)
-	Ui.small(self, Vector2(320, 204), tr("CREDITS_MADE"), Ui.MUTED)
-	Ui.small(self, Vector2(320, 219), tr("CREDITS_FONT"), Ui.MUTED)
-	Ui.small(self, Vector2(320, 250), tr("CREDITS_THANKS"), Ui.MINT)
+	draw_texture(LOGO, Vector2(roundf(Ui.MIDDLE - LOGO.get_width() / 2.0), 52))
+	Ui.small(self, Vector2(Ui.MIDDLE, 226), tr("CREDITS_BY"), Ui.MUTED)
+	Ui.huge(self, Vector2(Ui.MIDDLE, 264), AUTHOR, Ui.CREAM)
+	Ui.small(self, Vector2(Ui.MIDDLE, 314), tr("CREDITS_MADE"), Ui.MUTED)
+	Ui.small(self, Vector2(Ui.MIDDLE, 338), tr("CREDITS_FONT"), Ui.MUTED)
+	Ui.small(self, Vector2(Ui.MIDDLE, 386), tr("CREDITS_THANKS"), Ui.MINT)

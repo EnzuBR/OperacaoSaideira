@@ -6,7 +6,10 @@ signal changed(value: Variant)
 
 enum Kind { BAR, TOGGLE, CHOICE, KEY }
 
-const SIZE := Vector2(300, 18)
+const SIZE := Vector2(456, 27)
+## Onde começam os dez tracinhos do volume, e o passo entre eles.
+const BAR_X := 284.0
+const BAR_STEP := 16.0
 
 var kind := Kind.TOGGLE
 var label := ""
@@ -67,8 +70,8 @@ func _gui_input(event: InputEvent) -> void:
 		_press()
 		accept_event()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if kind == Kind.BAR and event.position.x > 170.0:
-			_change(clampf(roundf((event.position.x - 180.0) / 100.0 * 10.0) / 10.0, 0.0, 1.0))
+		if kind == Kind.BAR and event.position.x > BAR_X - 16.0:
+			_change(clampf(roundf((event.position.x - BAR_X) / BAR_STEP) / 10.0, 0.0, 1.0))
 		else:
 			_press()
 		accept_event()
@@ -100,16 +103,18 @@ func _change(new_value: Variant) -> void:
 func _draw() -> void:
 	var on := has_focus()
 	Ui.panel(self, Rect2(Vector2.ZERO, size), Color("22345c") if on else Ui.PANEL, Ui.GOLD if on else Ui.LINE)
-	Ui.small(self, Vector2(8, 12), tr(label), Ui.CREAM if on else Ui.MUTED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	var right := size.x - 8.0
+	Ui.small(self, Vector2(12, 19), tr(label), Ui.CREAM if on else Ui.MUTED, HORIZONTAL_ALIGNMENT_LEFT, false)
+	var right := size.x - 12.0
 	match kind:
 		Kind.BAR:
 			for i in 10:
 				var lit := float(value) * 10.0 > i + 0.05
-				draw_rect(Rect2(180 + i * 11, 5, 9, 8), Ui.GOLD if lit else Ui.LINE)
+				draw_rect(Rect2(BAR_X + i * BAR_STEP, 8, 13, 11), Ui.GOLD if lit else Ui.LINE)
+				if lit:
+					draw_rect(Rect2(BAR_X + i * BAR_STEP, 8, 13, 2), Color("ffe6b0"))
 		Kind.TOGGLE:
-			Ui.small(self, Vector2(right, 12), tr("ON") if value else tr("OFF"), Ui.MINT if value else Ui.MUTED, HORIZONTAL_ALIGNMENT_RIGHT, false)
+			Ui.small(self, Vector2(right, 19), tr("ON") if value else tr("OFF"), Ui.MINT if value else Ui.MUTED, HORIZONTAL_ALIGNMENT_RIGHT, false)
 		Kind.CHOICE:
-			Ui.small(self, Vector2(right, 12), "← %s →" % tr(names[maxi(0, choices.find(value))]), Ui.MINT, HORIZONTAL_ALIGNMENT_RIGHT, false)
+			Ui.small(self, Vector2(right, 19), "← %s →" % tr(names[maxi(0, choices.find(value))]), Ui.MINT, HORIZONTAL_ALIGNMENT_RIGHT, false)
 		Kind.KEY:
-			Ui.small(self, Vector2(right, 12), tr("PRESS_KEY") if listening else Controls.key_name(int(value)), Ui.GOLD if listening else Ui.MINT, HORIZONTAL_ALIGNMENT_RIGHT, false)
+			Ui.small(self, Vector2(right, 19), tr("PRESS_KEY") if listening else Controls.key_name(int(value)), Ui.GOLD if listening else Ui.MINT, HORIZONTAL_ALIGNMENT_RIGHT, false)

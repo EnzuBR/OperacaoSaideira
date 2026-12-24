@@ -5,7 +5,8 @@ extends Station
 enum Where { HOME, LEAVING, AWAY, COMING }
 
 const ROOM := 6
-const LEDGE := -38.0
+## Topo da mureta, em pixels acima da base da cesta.
+const LEDGE := -57.0
 const HOIST := 0.55
 
 const WICKER := preload("res://art/coisas/cesta.png")
@@ -134,59 +135,67 @@ func trip_left() -> float:
 func _draw_top() -> void:
 	var c := top
 	# Braço da roldana preso na mureta.
-	c.draw_rect(Rect2(-16, -62, 3, 30), Ui.INK)
-	c.draw_rect(Rect2(-15, -61, 1, 29), Color("8a93a8"))
-	c.draw_rect(Rect2(-16, -64, 20, 3), Ui.INK)
-	c.draw_rect(Rect2(-15, -63, 18, 1), Color("aab3c6"))
-	c.draw_texture(PULLEY, Vector2(-8, -68))
+	c.draw_rect(Rect2(-25, -94, 5, 48), Ui.INK)
+	c.draw_rect(Rect2(-24, -93, 3, 46), Color("8a93a8"))
+	c.draw_rect(Rect2(-24, -93, 1, 46), Color("c2cad8"))
+	c.draw_rect(Rect2(-25, -97, 31, 5), Ui.INK)
+	c.draw_rect(Rect2(-24, -96, 29, 3), Color("8a93a8"))
+	c.draw_rect(Rect2(-24, -96, 29, 1), Color("c2cad8"))
+	c.draw_line(Vector2(-22, -78), Vector2(-6, -93), Ui.INK, 4.0)
+	c.draw_line(Vector2(-22, -78), Vector2(-6, -93), Color("8a93a8"), 2.0)
+	c.draw_texture(PULLEY, Vector2(-12, -103))
 	var rise := 0.0
 	var behind := false
 	match where:
 		Where.LEAVING:
 			var t := 1.0 - _timer / HOIST
-			rise = lerpf(0.0, 34.0, minf(1.0, t * 1.7)) if t < 0.6 else 34.0 - (t - 0.6) / 0.4 * 34.0
+			rise = lerpf(0.0, 51.0, minf(1.0, t * 1.7)) if t < 0.6 else 51.0 - (t - 0.6) / 0.4 * 51.0
 			behind = t >= 0.6
 		Where.AWAY:
 			behind = true
-			rise = -60.0
+			rise = -90.0
 		Where.COMING:
 			var t := _timer / HOIST
-			rise = lerpf(0.0, 34.0, minf(1.0, t * 1.7)) if t < 0.6 else 34.0 - (t - 0.6) / 0.4 * 34.0
+			rise = lerpf(0.0, 51.0, minf(1.0, t * 1.7)) if t < 0.6 else 51.0 - (t - 0.6) / 0.4 * 51.0
 			behind = t >= 0.6
+	rise = roundf(rise)
 	# Corda, da roldana até a alça.
-	var handle := -40.0 - rise
+	var handle := -61.0 - rise
 	if behind:
-		handle = maxf(handle, LEDGE - 6.0) if rise > -20.0 else LEDGE
-	c.draw_line(Vector2(0.5, -50), Vector2(0.5, minf(handle + 3.0, LEDGE if behind else 0.0)), Color("d8b27a"), 1.0)
+		handle = maxf(handle, LEDGE - 9.0) if rise > -30.0 else LEDGE
+	var rope := minf(handle + 4.0, LEDGE if behind else 0.0)
+	c.draw_rect(Rect2(-1, -76, 3, rope + 76.0), Color("7a5a34"))
+	c.draw_rect(Rect2(0, -76, 1, rope + 76.0), Color("e0bd84"))
 	if where == Where.AWAY:
 		_draw_clock(c)
 		return
-	var base := Vector2(-24, -48 - rise)
-	var cut := 52.0
+	var base := Vector2(-36, -74 - rise)
+	var cut := 78.0
 	if behind:
-		cut = clampf(LEDGE - base.y, 0.0, 52.0)
-	c.draw_texture_rect_region(WICKER, Rect2(base, Vector2(48, cut)), Rect2(0, 0, 48, cut))
+		cut = clampf(LEDGE - base.y, 0.0, 78.0)
+	c.draw_texture_rect_region(WICKER, Rect2(base, Vector2(72, cut)), Rect2(0, 0, 72, cut))
 	if behind:
 		return
 	# Gargalos aparecendo por cima da borda.
 	for i in items.size():
-		var x := -11.0 + i * 4.4
-		c.draw_texture_rect_region(Item.ATLAS, Rect2(roundf(x) - 8.0, -31.0 - rise, 16, 10), Rect2(items[i].frame() * 16, 5, 16, 10))
-	c.draw_texture_rect_region(WICKER, Rect2(base + Vector2(0, 28), Vector2(48, 24)), Rect2(0, 28, 48, 24))
+		var x := roundf(-17.0 + i * 6.8)
+		c.draw_texture_rect_region(Item.ATLAS, Rect2(x - 12.0, -49.0 - rise, 24, 18), Rect2(items[i].frame() * 24, 2, 24, 18))
+	c.draw_texture_rect_region(WICKER, Rect2(base + Vector2(0, 42), Vector2(72, 36)), Rect2(0, 42, 72, 36))
 
 
 func _draw_clock(c: CanvasItem) -> void:
-	var at := Vector2(0, -26)
-	c.draw_circle(at, 8.0, Ui.INK)
-	c.draw_circle(at, 6.5, Color("2a3657"))
+	var at := Vector2(0, -39)
+	c.draw_circle(at, 13.0, Ui.INK)
+	c.draw_circle(at, 11.0, Ui.CREAM)
+	c.draw_circle(at, 9.0, Color("2a3657"))
 	var points := PackedVector2Array([at])
 	var turn := 1.0 - trip_left()
-	for i in 17:
-		points.append(at + Vector2.from_angle(-PI / 2.0 + TAU * turn * i / 16.0) * 6.0)
+	for i in 25:
+		points.append(at + Vector2.from_angle(-PI / 2.0 + TAU * turn * i / 24.0) * 9.0)
 	if turn > 0.03:
 		c.draw_colored_polygon(points, Ui.GOLD)
 
 
 func _draw() -> void:
 	if where == Where.HOME:
-		draw_texture(preload("res://art/cenario/sombra.png"), Vector2(-11, -5))
+		draw_texture_rect(Npc.SHADOW, Rect2(-14, -6, 28, 9), false)

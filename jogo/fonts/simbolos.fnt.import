@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bm80i2mw3uquh"
+path="res://.godot/imported/simbolos.fnt-0957eec7645027fd89a67e32547bd5ab.fontdata"
+
+[deps]
+
+source_file="res://fonts/simbolos.fnt"
+dest_files=["res://.godot/imported/simbolos.fnt-0957eec7645027fd89a67e32547bd5ab.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -7,7 +7,7 @@ var loud := true
 var sad := false
 
 var _note := 0.0
-var _base := Vector2.ONE
+var _base := Vector2.ONE * Ui.PX
 
 
 func setup() -> void:
@@ -84,4 +84,4 @@ func gossip() -> String:
 func _draw_top() -> void:
 	if loud:
 		return
-	Ui.small(top, Vector2(0, -52), tr("LOW_VOLUME"), Ui.MUTED)
+	Ui.small(top, Vector2(0, -80), tr("LOW_VOLUME"), Ui.MUTED)

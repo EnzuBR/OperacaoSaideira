@@ -42,22 +42,25 @@ func _ready() -> void:
 	if Game.players == 2:
 		_girl = _actor("moca", Vector2(350, 228), 14, 2)
 	# Os dois que não acharam a porta.
-	_actor("conv_3", Vector2(462, 157), 4, 1, 4.0)
-	_actor("conv_5", Vector2(97, 210), 0, 1, 11.0)
-	_actor("caramelo", Vector2(208, 272), 5, 1, 0.0, 36.0)
+	_actor("conv_3", Vector2(462, 157), 4, 1, 6.0)
+	_actor("conv_5", Vector2(97, 210), 0, 1, 16.0)
+	_actor("caramelo", Vector2(208, 272), 5, 1, 0.0, 54.0)
 	_uncle = _actor("tio", DOOR, 0, 1)
 	_uncle.visible = false
 	_mess.draw.connect(_draw_mess)
-	add_child(_text)
-	_text.z_index = 50
+	var front := CanvasLayer.new()
+	front.add_child(_text)
+	add_child(front)
 	_text.draw.connect(_draw_text)
 
 
-func _actor(look: String, at: Vector2, frame: int, rows: int, sink: float = 0.0, foot: float = 60.0) -> Sprite2D:
+## `sink` e `foot` em pixels: quanto o corpo desce, e onde ficam os pés na célula.
+func _actor(look: String, at: Vector2, frame: int, rows: int, sink: float = 0.0, foot: float = 90.0) -> Sprite2D:
 	var actor := Sprite2D.new()
 	actor.texture = load(SHEET % look)
 	actor.centered = false
-	actor.offset = Vector2(-24, -foot + sink)
+	actor.offset = Vector2(-36, -foot + sink)
+	actor.scale = Vector2.ONE * Ui.PX
 	actor.hframes = 8
 	actor.vframes = rows
 	actor.frame = frame
@@ -118,7 +121,7 @@ func _faint() -> void:
 		# Cai duro, de costas.
 		one.frame = 7
 		one.rotation = -PI / 2.0
-		one.offset = Vector2(-24, -36)
+		one.offset = Vector2(-36, -54)
 		one.position += Vector2(-16, 6)
 		_fx.dust(one.position)
 		_fx.dust(one.position + Vector2(-20, 0))
@@ -137,24 +140,26 @@ func _leave() -> void:
 		Game.go("credits")
 
 
-## O que ficou no chão: papel picado, poça e casco.
+## O que ficou no chão: papel picado e casco.
 func _draw_mess() -> void:
 	var luck := RandomNumberGenerator.new()
 	luck.seed = 24
-	for i in 130:
-		var at := Vector2(luck.randf_range(6, 634), luck.randf_range(112, 300)).round()
+	_mess.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * Ui.PX)
+	for i in 190:
+		var at := Vector2(luck.randf_range(6, 954), luck.randf_range(168, 450)).round()
 		var tone: Color = [Ui.MINT, Ui.GOLD, Ui.CORAL, Ui.CREAM, Color("6fa8ff")][luck.randi() % 5]
-		_mess.draw_rect(Rect2(at, Vector2(luck.randi_range(1, 3), luck.randi_range(1, 2))), Color(tone, 0.75))
+		_mess.draw_rect(Rect2(at, Vector2(luck.randi_range(2, 5), luck.randi_range(2, 3))), Color(tone, 0.75))
+	_mess.draw_set_transform(Vector2.ZERO)
 	for i in LEFTOVERS.size():
 		var tilt := PI / 2.0 if i % 2 == 0 else -PI / 2.0
-		_mess.draw_rect(Rect2(LEFTOVERS[i] + Vector2(-8, -1), Vector2(16, 3)), Color(0.03, 0.04, 0.1, 0.3))
-		_bottles[i].draw(_mess, LEFTOVERS[i] + Vector2(-8.0 * signf(tilt), -3), tilt)
+		_mess.draw_texture_rect(Npc.SHADOW, Rect2(LEFTOVERS[i] + Vector2(-11, -3), Vector2(22, 6)), false)
+		_bottles[i].draw(_mess, LEFTOVERS[i] + Vector2(-10.0 * signf(tilt), -3), tilt)
 
 
 func _draw_text() -> void:
-	_text.draw_rect(Rect2(0, 0, 640, 14), Ui.INK)
-	_text.draw_rect(Rect2(0, 304, 640, 56), Ui.INK)
+	_text.draw_rect(Rect2(0, 0, 960, 21), Ui.INK)
+	_text.draw_rect(Rect2(0, 456, 960, 84), Ui.INK)
 	if _line < 0:
 		return
 	var alpha := clampf(_shown * 3.0, 0.0, 1.0)
-	Ui.big(_text, Vector2(320, 338), tr(LINES[_line][1]), Color(Ui.GOLD if _line == 5 else Ui.CREAM, alpha), HORIZONTAL_ALIGNMENT_CENTER, false)
+	Ui.big(_text, Vector2(Ui.MIDDLE, 507), tr(LINES[_line][1]), Color(Ui.GOLD if _line == 5 else Ui.CREAM, alpha), HORIZONTAL_ALIGNMENT_CENTER, false)
