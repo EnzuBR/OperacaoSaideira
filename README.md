@@ -7,6 +7,10 @@ Churrasco na laje, do pôr do sol ao amanhecer. Você é o anfitrião: mantenha 
 
 ![A festa na terceira fase, com trenzinho atravessando a laje](docs/imagens/casa-cheia.png)
 
+| 18h, o sol se pondo | 4h, temporal | 5h30, quase dia |
+| --- | --- | --- |
+| ![Fim de tarde na primeira fase, com sombras compridas](docs/imagens/por-do-sol.png) | ![Chuva na última fase, com a lona puxada sobre a churrasqueira](docs/imagens/temporal.png) | ![Amanhecer no fim da última fase](docs/imagens/amanhecer.png) |
+
 ## Como jogar
 
 A festa tem um número contado de garrafas, os cascos. Pegue uma gelada no isopor, sirva quem está pedindo, recolha o casco vazio e devolva na cesta. O bar lá embaixo troca por uma cheia, que sobe quente e precisa gelar de novo.
@@ -65,7 +69,7 @@ O primeiro confere se todos os scripts e cenas abrem. O segundo põe robôs para
 
 ## Créditos
 
-- **Jersey 10:** The Soft Type Project Authors. Licença SIL Open Font License 1.1 em `jogo/fonts/Jersey10-OFL.txt`.
+- **Jersey 20 e Jersey 25:** The Soft Type Project Authors. Licença SIL Open Font License 1.1 em `jogo/fonts/Jersey-OFL.txt`.
 - **Shrikhand:** Jonny Pinhorn. Licença SIL Open Font License 1.1. Usada só para desenhar o logotipo.
 - **Godot Engine:** Juan Linietsky, Ariel Manzur e colaboradores. Licença MIT.
 - Arte, música e efeitos produzidos para este projeto, sem amostras externas.

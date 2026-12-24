@@ -80,6 +80,7 @@ Rodadas de 80 segundos, com os cascos passando de uma para a outra.
 - **Meta de pontos** por rodada, que sobe sempre no mesmo passo. É ela que encerra a partida: sem a meta, dava para sobreviver para sempre segurando as garrafas na mão.
 - Vencida a rodada, chegam 2 cascos e o jogador escolhe **uma de três ajudas**, já sabendo qual **encrenca** vem a seguir.
 - A lotação cresce e a paciência encurta a cada rodada.
+- Cada rodada parece outra laje: mudam o piso, o tapete, a planta do canto, a frase do muro e as bandeirinhas. Os móveis ficam no lugar, para a rota aprendida continuar valendo.
 - O recorde é gravado a cada rodada vencida e também na desistência: sair no meio nunca joga fora o que já foi feito.
 - Partida jogada no modo tranquilo guarda recorde em casa, mas não disputa o placar mundial.
 
@@ -99,11 +100,25 @@ Os personagens falam enrolado, em sílabas sem idioma, para a piada funcionar em
 
 ## Tela
 
-- Resolução interna de 640 x 360. Cresce de inteiro em inteiro quando cabe e estica quando a borda desperdiçaria a janela.
-- Personagem adulto tem cerca de 48 px de altura, e tudo está na mesma grade de pixel.
+- Desenho em 960 x 540: exatamente o dobro em 1080p e o quádruplo em 4K. Nas outras medidas, um acabamento (`core/picture.gd`) amacia só a emenda entre um pixel e outro, e a opção **Pixel exato** troca isso por uma borda escura.
+- Personagem adulto tem 72 px de altura, e tudo está na mesma grade de pixel.
+- As regras contam em unidades de 640 x 360 (uma unidade vale 1,5 pixel): velocidades, distâncias e posições das fases não dependem do tamanho do desenho.
 - Câmera fixa, laje inteira visível, para funcionar em dupla.
 - O placar fica sobre o céu, nunca sobre a área jogável.
 - O jogo pronto abre em tela cheia. Trocar de janela no meio da festa pausa sozinho.
+
+## Cenário e luz
+
+A noite anda durante a fase, e o cenário anda junto. `party/skyline.gd` tem a tabela das horas (tarde, crepúsculo, noite, amanhecer e temporal) e mistura as duas vizinhas. `party/lamplight.gd` é uma folha por cima do piso e das paredes: escurece tudo com a cor da hora e devolve a cor onde bate lâmpada, brasa, TV, letreiro ou sol. As pessoas escurecem menos que o chão, para ninguém sumir.
+
+- **Fim de tarde e amanhecer:** o sol passa por cima da mureta, dourando um pedaço do piso, e estica a sombra de tudo.
+- **Noite:** poças de luz morna embaixo das lâmpadas, letreiro de neon com mau contato, mariposas.
+- **Chuva:** chão molhado com reflexo, raio, roupa e bandeirinhas ao vento.
+- **Gol e vitória:** fogos na cidade, que clareiam a laje.
+
+Cada fase tem os próprios enfeites, em três nós da cena dela: `Chao` (pintado no piso), `Parede` (preso nas casas e na mureta) e `Mureta` (contra o céu). Eles não têm colisão. Para pôr um enfeite novo, basta soltar um `Sprite2D` no nó certo: a luz já cai em cima dele.
+
+O que é jogo tem contorno escuro e cor viva; o que é enfeite fica mais apagado e nunca no caminho dos balões de pedido.
 
 ## Steam
 
