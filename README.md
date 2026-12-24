@@ -4,7 +4,7 @@ Churrasco na laje, do pôr do sol ao amanhecer. Você é o anfitrião: mantenha 
 
 ### [Baixar para Windows](https://github.com/EnzuBR/OperacaoSaideira/releases/latest/download/OperacaoSaideira-Windows.zip)
 
-São 47 MB, em zip. Descompacte e abra `OperacaoSaideira.exe`; não precisa instalar. O jogo ainda não tem assinatura digital, então o Windows pode mostrar um aviso na primeira vez: clique em **Mais informações** e depois em **Executar assim mesmo**.
+São 45 MB, em zip. Descompacte e abra `OperacaoSaideira.exe`; não precisa instalar. O jogo ainda não tem assinatura digital, então o Windows pode mostrar um aviso na primeira vez: clique em **Mais informações** e depois em **Executar assim mesmo**.
 
 **Autor:** Enzo Provenza Trivellato Ristori  
 **Código-fonte:** [github.com/EnzuBR/OperacaoSaideira](https://github.com/EnzuBR/OperacaoSaideira)
