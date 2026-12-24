@@ -27,6 +27,8 @@ var _prey: Dictionary = {}
 var _rethink := 0.0
 var _dances := false
 var _thirsty := false
+## Quanto falta para agradecer. O gole vem antes, e os pontos sobem sem balão na frente.
+var _thanks := 0.0
 
 
 func setup() -> void:
@@ -71,6 +73,14 @@ func think(delta: float) -> void:
 	bubble.patience = patience
 	bubble.kind = want
 	bubble.position = Vector2(0, -56 + sink)
+	bubble.hop = touch.hop()
+	leap = touch.hop() * 6.0
+	if _thanks > 0.0:
+		_thanks -= delta
+		if _thanks <= 0.0:
+			bark("BARK_THANKS", 1.4)
+	if party.warm_up:
+		_keep_place()
 	if conga:
 		_ride(delta)
 		return
@@ -85,7 +95,8 @@ func think(delta: float) -> void:
 				if timer <= 0.0 and party.director.may_ask():
 					ask()
 		Mood.WANTING:
-			pose = -1
+			# Braço para cima, uma batida sim e outra não: "é aqui!"
+			pose = 7 if touch.calling and int(Audio.beat() + _offbeat) % 2 == 0 else -1
 			_lose_patience(delta)
 		Mood.ENJOYING:
 			timer -= delta
@@ -130,7 +141,7 @@ func ask(what: int = -1) -> void:
 	pose = -1
 	looking_up = false if not seated else looking_up
 	Audio.play("pede", -8.0, 1.0 if want == Item.Kind.BEER else 0.86)
-	if party.rng.randf() < 0.2:
+	if party.rng.randf() < 0.2 or (party.warm_up and party.stats.served == 0):
 		bark("BARK_BEER" if want == Item.Kind.BEER else "BARK_MEAT", 1.6)
 
 
@@ -147,9 +158,16 @@ func serve(item: Item, player: Player, thrown: bool) -> bool:
 	stop()
 	mood = Mood.ENJOYING
 	timer = party.rng.randf_range(6.5, 10.0) if item.kind == Item.Kind.BEER else party.rng.randf_range(3.5, 5.5)
+	if party.warm_up:
+		# Sede de quem acabou de chegar: o casco aparece antes de a pessoa se perguntar "e agora?".
+		timer *= 0.35
 	_squash = Vector2(0.88, 1.14)
 	party.served(self, item, player, quick, thrown, back)
 	return true
+
+
+func thank() -> void:
+	_thanks = 0.8
 
 
 func give_up() -> void:
@@ -164,6 +182,8 @@ func give_up() -> void:
 # --- trechos --------------------------------------------------------------------
 
 func _lose_patience(delta: float) -> void:
+	if party.warm_up:
+		return
 	patience -= delta * party.hurry() / wait
 	if patience <= 0.0:
 		give_up()
@@ -184,6 +204,12 @@ func _ride(delta: float) -> void:
 			timer -= delta
 			if timer <= 0.0:
 				_finish()
+
+
+## No esquenta, quem foi empurrado volta para onde estava: a laje fica fácil de ler.
+func _keep_place() -> void:
+	if spot != null and arrived() and position.distance_to(spot.global_position) > 10.0 and not party.guarded(position, 26.0):
+		go_to(spot.global_position)
 
 
 func _groove() -> void:
@@ -217,6 +243,9 @@ func _finish() -> void:
 	if holding != null and holding.kind == Item.Kind.BEER:
 		party.drop(Item.make(Item.Kind.EMPTY), party.free_ground_near(position, 17.0))
 		Audio.play("casco", -8.0, 0.9)
+		# O primeiro casco da noite cai com um "valeu!", para o olho voltar para lá.
+		if party.warm_up and party.floor_items.is_empty() and party.stats.empties == 0:
+			bark("BARK_THANKS", 1.6)
 	holding = null
 	if _thirsty:
 		_thirsty = false
@@ -234,7 +263,7 @@ func _finish() -> void:
 			return
 	mood = Mood.RESTING
 	timer = party.rest_seconds()
-	if party.rng.randf() < 0.3:
+	if party.rng.randf() < 0.3 and not party.warm_up:
 		var other := party.free_spot(position)
 		if other != null:
 			_free_spot()
@@ -330,7 +359,8 @@ func _use(player: Player) -> void:
 	var item := player.stack[at]
 	if not _accepts(item):
 		bark("BARK_WARM", 1.8)
-		patience = maxf(0.05, patience - 0.06)
+		if not party.warm_up:
+			patience = maxf(0.05, patience - 0.06)
 		Audio.play("recusa")
 		_squash = Vector2(1.12, 0.9)
 		return
@@ -365,7 +395,7 @@ func on_shove(player: Player, way: Vector2) -> void:
 
 ## Conversa de convidado é tempero: com três balões na tela, os outros ficam quietos.
 func bark(id: String, seconds: float = 2.0) -> void:
-	if id in ["BARK_LEAVE", "BARK_YOURS", "BARK_WARM"] or party.talkers() < 3:
+	if id in ["BARK_LEAVE", "BARK_YOURS", "BARK_WARM"] or id.begins_with("HINT_") or party.talkers() < 3:
 		super(id, seconds)
 
 

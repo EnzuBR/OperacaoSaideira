@@ -14,7 +14,12 @@ var _world := Node2D.new()
 var _banners: Array[Dictionary] = []
 var _score_kick := 0.0
 var _casco_kick := 0.0
+var _casco_gain := 0.0
 var _shown_score := 0.0
+## Quanto do relógio e dos pontos já desceu para a tela. No esquenta, cada um só aparece
+## quando passa a querer dizer alguma coisa.
+var _clock_in := 1.0
+var _score_in := 1.0
 ## Há quanto tempo cada estrela da barra acendeu. Negativo: ainda apagada.
 var _star_age: Array[float] = [-1.0, -1.0]
 var _panel: Control
@@ -34,6 +39,9 @@ func _ready() -> void:
 func setup(owner_party: Party) -> void:
 	party = owner_party
 	coach.setup(party)
+	if party.warm_up:
+		_clock_in = 0.0
+		_score_in = 0.0
 	Game.pad_lost.connect(pause)
 
 
@@ -56,6 +64,10 @@ func bump_score() -> void:
 
 func bump_cascos() -> void:
 	_casco_kick = 1.0
+
+
+func gain_cascos() -> void:
+	_casco_gain = 1.0
 
 
 func finish(victory: bool) -> void:
@@ -103,7 +115,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	_score_kick = move_toward(_score_kick, 0.0, delta * 5.0)
 	_casco_kick = move_toward(_casco_kick, 0.0, delta * 2.0)
+	_casco_gain = move_toward(_casco_gain, 0.0, delta * 1.2)
 	if party != null:
+		if not party.warm_up:
+			_clock_in = move_toward(_clock_in, 1.0, delta * 2.4)
+		if not party.warm_up or party.score > 0:
+			_score_in = move_toward(_score_in, 1.0, delta * 2.4)
 		_shown_score = move_toward(_shown_score, party.score, delta * maxf(60.0, absf(party.score - _shown_score) * 6.0))
 		_light_stars(delta)
 	if not get_tree().paused:
@@ -132,10 +149,20 @@ func _light_stars(delta: float) -> void:
 func _draw_board() -> void:
 	if party == null:
 		return
+	_slide_in(_clock_in)
 	_draw_clock()
+	_slide_in(1.0)
 	_draw_cascos()
+	_slide_in(_score_in)
 	_draw_score()
+	_slide_in(1.0)
 	_draw_banners()
+
+
+## O que se desenha daqui para a frente desce do alto da tela, com um tranco no fim.
+func _slide_in(part: float) -> void:
+	var over := sin(part * PI) * 10.0 * part
+	_board.draw_set_transform(Vector2(0, roundf((1.0 - pow(1.0 - part, 3.0)) * 62.0 - 62.0 + over)))
 
 
 func _draw_clock() -> void:
@@ -177,8 +204,9 @@ func _draw_cascos() -> void:
 	var width := maxi(total, 4) * gap + 16
 	var left := 480 - width / 2
 	var shake := roundf(sin(_casco_kick * 40.0) * 3.0 * _casco_kick)
-	var danger := total <= 3 and fposmod(party.clock, 0.6) < 0.3
-	Ui.panel(c, Rect2(left + shake, 8, width, 36), Ui.NAVY.lerp(Ui.CORAL, 0.6 * _casco_kick), Ui.CORAL if danger else Ui.LINE)
+	var danger := total <= 3 and not party.warm_up and fposmod(party.clock, 0.6) < 0.3
+	var fill := Ui.NAVY.lerp(Ui.CORAL, 0.6 * _casco_kick).lerp(Ui.MINT, 0.5 * _casco_gain)
+	Ui.panel(c, Rect2(left + shake, 8, width, 36), fill, Ui.CORAL if danger else Ui.LINE.lerp(Ui.MINT, _casco_gain))
 	for i in total:
 		var state := 3
 		if i < cold:
@@ -292,6 +320,7 @@ func _draw_world() -> void:
 		_draw_aim(c, player)
 		_draw_progress(c, player)
 		_draw_prompt(c, player, prompts)
+		_draw_escape(c, player, prompts)
 		if player.mode == Player.Mode.HUGGED:
 			_draw_wiggle(c, player)
 
@@ -308,8 +337,23 @@ func _draw_prompt(c: Node2D, player: Player, taken: Array[Rect2]) -> void:
 	var verb: String = player.target.verb(player)
 	if verb.is_empty():
 		return
-	var label := Controls.label(player.index, "act")
-	var text := tr("VERB_" + verb) if coach.still_learning(verb) else ""
+	# No esquenta o nome da ação aparece para todo mundo.
+	var text := tr("VERB_" + verb) if party.warm_up or coach.still_learning(verb) else ""
+	_draw_key(c, player, "act", Controls.Btn.ACT, text, taken)
+
+
+## A tecla da arrancada aparece quando ela é a resposta: com o tio no encalço.
+func _draw_escape(c: Node2D, player: Player, taken: Array[Rect2]) -> void:
+	if player.mode != Player.Mode.FREE or not coach.still_learning("DASH"):
+		return
+	for npc in party.crowd:
+		if npc is Uncle and npc.hunting(player) and npc.position.distance_to(player.position) < 130.0:
+			_draw_key(c, player, "dash", Controls.Btn.DASH, tr("KEY_DASH"), taken)
+			return
+
+
+func _draw_key(c: Node2D, player: Player, action: String, button: Controls.Btn, text: String, taken: Array[Rect2]) -> void:
+	var label := Controls.label(player.index, action)
 	var width := Ui.key_width(label) + (Ui.small_width(text) + 7.0 if not text.is_empty() else 0.0)
 	var foot := on_screen(player.position)
 	var at := Vector2(clampf(foot.x - width / 2.0, 6.0, 954.0 - width), foot.y + 10.0)
@@ -321,7 +365,7 @@ func _draw_prompt(c: Node2D, player: Player, taken: Array[Rect2]) -> void:
 			box.position.y = other.end.y
 	taken.append(box)
 	at = box.position
-	var used := Ui.key(c, at, label, Controls.held(player.index, Controls.Btn.ACT))
+	var used := Ui.key(c, at, label, Controls.held(player.index, button))
 	if not text.is_empty():
 		Ui.small(c, at + Vector2(used + 7.0, 17.0), text, Ui.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 

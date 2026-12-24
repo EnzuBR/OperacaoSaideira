@@ -10,6 +10,8 @@ var patience := 1.0
 var shown := false
 ## Vira outra coisa quando a pessoa já desistiu e está indo embora.
 var angry := false
+## Pulo de quem está vendo a cerveja chegar, de 0 a 1.
+var hop := 0.0
 
 var _open := 0.0
 var _time := 0.0
@@ -31,8 +33,8 @@ func _draw() -> void:
 		return
 	var urgent := patience < 0.3 or angry
 	var shake := Vector2(roundf(sin(_time * 46.0) * 1.6), 0) if urgent and fposmod(_time, 0.6) < 0.3 else Vector2.ZERO
-	var bob := roundf(sin(_time * 3.0) * 1.6)
-	var size := 1.0 + 0.18 * sin(minf(_open, 1.0) * PI)
+	var bob := roundf(sin(_time * 3.0) * 1.6 - hop * 7.0)
+	var size := 1.0 + 0.18 * sin(minf(_open, 1.0) * PI) + 0.1 * hop
 	draw_set_transform(shake + Vector2(0, bob), 0.0, Vector2.ONE * (_open * size))
 	var tone := Ui.MINT if patience > 0.6 else (Ui.GOLD if patience > 0.3 else Ui.CORAL)
 	if angry:

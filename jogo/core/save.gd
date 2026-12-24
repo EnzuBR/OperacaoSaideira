@@ -191,12 +191,6 @@ func seen(key: String) -> bool:
 	return data.seen.get(key, false)
 
 
-func mark_seen(key: String) -> void:
-	if not seen(key):
-		data.seen[key] = true
-		write()
-
-
 func _volume(bus: String, amount: float) -> void:
 	var index := AudioServer.get_bus_index(bus)
 	if index < 0:

@@ -6,7 +6,6 @@ signal closed
 
 ## Quem é novidade em cada fase. Número depois do nome é a célula da folha.
 const CAST := {
-	1: ["coisas/isopor", ">", "atores/conv_1 3", ">", "casco", ">", "coisas/cesta", ">", "cheia"],
 	2: ["coisas/carnes", ">", "coisas/grelha_acesa", ">", "espeto", "atores/caramelo 4"],
 	3: ["atores/tia 3", "atores/cunhado 3", "coisas/caixa_som", "atores/conv_2 7"],
 	4: ["coisas/tv", "atores/conv_4 7", "coisas/bola"],

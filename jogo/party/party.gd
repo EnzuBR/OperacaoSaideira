@@ -24,8 +24,12 @@ var rng := RandomNumberGenerator.new()
 var grid := Grid.new()
 
 var clock := 0.0
-## Na primeira fase o tempo só corre depois da primeira entrega.
-var clock_held := false
+## Segundos desde o começo. Anda também no esquenta, quando o relógio espera.
+var age := 0.0
+## O esquenta: ninguém desiste e garrafa não quebra, até um casco dar a volta completa.
+var warm_up := false
+## Garrafas que o bar ainda vai mandar. Sobem na cesta, junto com as trocadas.
+var owed := 0
 var last_call := false
 var score := 0
 ## Meta de pontos da rodada no infinito. Na campanha é zero: basta chegar ao fim.
@@ -64,7 +68,6 @@ var stats := {
 }
 
 var _shake := 0.0
-var _hiccup := 0.0
 var _looks: Array[String] = []
 var _shown_looks: Array[Touch] = []
 
@@ -112,6 +115,7 @@ func _ready() -> void:
 		var player := Player.make(i, level.start(i))
 		cast.add_child(player)
 		players.append(player)
+	warm_up = Game.run == null and level.opening.x > 0
 	_stock()
 	director.setup(self)
 	director.fill()
@@ -119,16 +123,24 @@ func _ready() -> void:
 	hud.setup(self)
 	pick_music()
 	Audio.layers = 1.0
-	clock_held = Game.run == null and level.number == 1 and Save.stars(0, players.size()) == 0
-	hud.intro()
+	# Quem chega para o esquenta já entra andando: não há relógio para esperar por ninguém.
+	if warm_up:
+		begin()
+	else:
+		hud.intro()
 
 
-## Quatro já gelando, ou mais quando a cesta não dá conta do resto.
+## Quatro já gelando, ou mais quando a cesta não dá conta do resto. No esquenta são poucas,
+## todas geladas, e o bar fica devendo o resto do engradado.
 func _stock() -> void:
 	if Game.run != null:
 		cascos = Game.run.cascos
 	else:
 		cascos = (level.cascos.x if players.size() == 1 else level.cascos.y) + mods.cascos
+	if warm_up:
+		var few := mini(cascos, level.opening.x if players.size() == 1 else level.opening.y)
+		owed = cascos - few
+		cascos = few
 	var left := cascos
 	var cold := maxi(4, ceili(float(cascos - baskets.size() * Basket.ROOM) / coolers.size()))
 	for cooler in coolers:
@@ -150,7 +162,8 @@ func begin() -> void:
 		return
 	state = State.PLAYING
 	Controls.flush()
-	Audio.play("comeca")
+	if not warm_up:
+		Audio.play("comeca")
 	pick_music()
 
 
@@ -161,14 +174,17 @@ func _physics_process(delta: float) -> void:
 		touch.tick(delta)
 	if state != State.PLAYING:
 		return
-	if clock_held and (stats.served > 0 or _hiccup > 45.0):
-		clock_held = false
-	_hiccup += delta
-	if not clock_held:
+	age += delta
+	if not warm_up:
 		clock += delta
+	elif _came_full_circle():
+		_kick_off()
 	director.tick(delta)
 	_bump_into_each_other(delta)
-	if speaker == null or speaker.loud:
+	if warm_up:
+		# A roda vai chegando junto com as primeiras entregas.
+		Audio.layers = 1.0 + 0.5 * minf(stats.served, 2.0)
+	elif speaker == null or speaker.loud:
 		Audio.layers = 5.0 if last_call else 2.0 + 2.0 * clampf(clock / (level_seconds() * 0.6), 0.0, 1.0)
 	if not last_call and time_left() <= LAST_CALL:
 		_start_last_call()
@@ -260,6 +276,27 @@ func hour() -> float:
 		# No infinito a noite nunca acaba: cada rodada anda uma hora.
 		return 20.0 + fposmod(float(Game.run.round_number - 1) + clock / level_seconds(), 7.0)
 	return lerpf(level.hour_start, level.hour_end, clampf(clock / level.seconds, 0.0, 1.0))
+
+
+## Um casco desceu, voltou cheio e entrou no gelo: quem joga já viu a volta inteira.
+func _came_full_circle() -> bool:
+	if stats.returned == 0:
+		return false
+	for cooler in coolers:
+		for item in cooler.slots:
+			if item.chill < Cooler.DRINKABLE:
+				return true
+	return false
+
+
+## Acabou o esquenta. Chega mais gente e o relógio começa a valer.
+func _kick_off() -> void:
+	warm_up = false
+	hud.banner(tr("KICK_OFF"), Ui.GOLD, true)
+	backdrop.sky.celebrate(4)
+	Audio.play("comeca")
+	Audio.play("eee", -6.0)
+	director.kick_off()
 
 
 func _start_last_call() -> void:
@@ -438,7 +475,7 @@ func served(guest: Guest, item: Item, player: Player, quick: bool, thrown: bool,
 	if player != null:
 		player.cheer(0.45)
 	if rng.randf() < 0.3:
-		guest.bark("BARK_THANKS", 1.4)
+		guest.thank()
 	used("SERVED")
 
 
@@ -510,6 +547,11 @@ func land(item: Item, where: Vector2) -> void:
 				Audio.play("quebra", -10.0, 0.8)
 			return
 	if item.is_bottle():
+		if warm_up:
+			drop(item, where)
+			Audio.play("casco", -2.0, 0.8)
+			fx.word(where + Vector2(0, -16), tr("PHEW"), Ui.MINT)
+			return
 		if mods.tape > 0:
 			mods.tape -= 1
 			drop(item, where)
@@ -563,6 +605,21 @@ func lose_casco(where: Vector2, why: String) -> void:
 		Audio.play("perdeu")
 	fx.word(where, tr("MINUS_CASCO"), Ui.CORAL, false, 1.4)
 	hud.bump_cascos()
+
+
+## Casco desceu, o bar ficou contente: manda junto o que faltava do engradado.
+func restock(basket: Basket) -> void:
+	var extra := mini(owed, Basket.ROOM - basket.items.size())
+	if extra <= 0:
+		return
+	for i in extra:
+		basket.items.append(Item.make(Item.Kind.BEER))
+	owed -= extra
+	cascos += extra
+	var text := tr("PLUS_CASCO") if extra == 1 else tr("PLUS_CASCOS") % extra
+	fx.word(basket.global_position + Vector2(0, -46), text, Ui.MINT, true, 1.8)
+	Audio.play("estrela", -6.0, 0.9)
+	hud.gain_cascos()
 
 
 func add_puddle(where: Vector2, glass: bool, seconds: float) -> void:
@@ -679,7 +736,7 @@ func door_used() -> void:
 	backdrop.open_door()
 
 
-## Avisa a tutoria e o placar que algo aconteceu.
+## Avisa a ajuda que algo aconteceu.
 func used(verb: String) -> void:
 	hud.coach.heard(verb)
 

@@ -7,11 +7,12 @@ const CHILL_SECONDS := 8.5
 const DRINKABLE := 0.5
 
 var slots: Array[Item] = []
+var touch: Touch
 
 
 func setup() -> void:
 	party.coolers.append(self)
-	reach(36.0, _check, _use, 0.0, Vector2(0, -4))
+	touch = reach(36.0, _check, _use, 0.0, Vector2(0, -4))
 
 
 func size() -> int:
@@ -20,6 +21,15 @@ func size() -> int:
 
 func has_space() -> bool:
 	return slots.size() < size()
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	# O gelo pula junto com a caixa.
+	sprite.position.y = -roundf(touch.hop() * 6.0) * Ui.PX
+	top.position.y = sprite.position.y
+	if touch.calling and randf() < delta * 7.0:
+		party.fx.sparkle(global_position + Vector2(randf_range(-20, 20), -32))
 
 
 func _physics_process(delta: float) -> void:

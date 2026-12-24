@@ -24,6 +24,8 @@ var push := Vector2.ZERO
 var voice := ""
 ## Balança no ritmo quando está parado.
 var grooves := true
+## Pulo de quem quer ser visto, em pixels.
+var leap := 0.0
 
 var _path := PackedVector2Array()
 var _step := 0
@@ -209,7 +211,7 @@ func animate(delta: float) -> void:
 		else:
 			frame = 4 if looking_up else 0
 	if not walking and grooves and party.music_on():
-		lift = roundf(pow(1.0 - fposmod(Audio.beat() + _offbeat * 0.5, 1.0), 2.0) * 2.6)
+		lift = roundf(maxf(pow(1.0 - fposmod(Audio.beat() + _offbeat * 0.5, 1.0), 2.0) * 2.6, leap))
 	sprite.frame = frame
 	sprite.flip_h = flip
 	sprite.position = Vector2(0, sink - lift * Ui.PX)

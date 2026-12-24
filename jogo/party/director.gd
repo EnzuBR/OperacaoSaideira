@@ -39,13 +39,13 @@ func setup(owner_party: Party) -> void:
 func fill() -> void:
 	var start := _per_players(party.level.guests_start)
 	for i in start + party.mods.guests:
-		var spot := party.free_spot(Vector2.INF)
+		var spot := party.level.opening_spot(i) if party.warm_up else party.free_spot(Vector2.INF)
 		if spot == null:
 			break
 		var guest := Guest.new()
 		party.cast.add_child(guest)
 		guest.settle(spot)
-		guest.timer = 1.2 + i * 2.6
+		guest.timer = 1.0 + i * 0.2 if party.warm_up else 1.2 + i * 2.6
 
 
 func tick(delta: float) -> void:
@@ -53,7 +53,7 @@ func tick(delta: float) -> void:
 	_arrival -= delta
 	while not _agenda.is_empty() and _agenda[0].at <= party.clock:
 		happen(_agenda.pop_front().what)
-	if _arrival <= 0.0 and party.guests.size() < crowd_wanted() and party.time_left() > 12.0:
+	if _arrival <= 0.0 and not party.warm_up and party.guests.size() < crowd_wanted() and party.time_left() > 12.0:
 		_arrival = party.rng.randf_range(4.0, 7.0)
 		_arrive()
 
@@ -77,10 +77,19 @@ func may_ask() -> bool:
 	for guest in party.guests:
 		if guest.mood == Guest.Mood.WANTING:
 			waiting += 1
+	# No esquenta, um pedido para cada um que joga. Depois da primeira entrega, a turma toda.
+	if party.warm_up and party.stats.served == 0 and waiting >= party.players.size():
+		return false
 	if waiting >= 2 + party.players.size() + party.guests.size() / 4:
 		return false
 	_ask_gap = 1.3 if party.players.size() == 1 else 0.8
 	return true
+
+
+## Fim do esquenta: mais gente na porta, uma pessoa para cada um que joga.
+func kick_off() -> void:
+	for i in party.players.size():
+		_arrive()
 
 
 func guest_left() -> void:

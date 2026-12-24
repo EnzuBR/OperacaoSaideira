@@ -19,8 +19,11 @@ var seconds := 0.0
 var progress := 0.0
 ## Desenho que ganha contorno quando está ao alcance.
 var glow: CanvasItem
+## Serve para o que está na mão de quem joga, e quem joga ainda está aprendendo: quica no ritmo.
+var calling := false
 
 var _worked := false
+var _eager := 0.0
 
 
 static func make(owner: Node2D, reach: float, on_check: Callable, on_use: Callable, hold: float = 0.0) -> Touch:
@@ -53,8 +56,14 @@ func work(player: Player, delta: float) -> bool:
 	return true
 
 
+## Altura do pulo de quem está chamando, de 0 a 1. Cai no chão junto com a batida.
+func hop() -> float:
+	return absf(sin(Audio.beat() * PI)) * _eager
+
+
 ## Largar no meio não zera na hora, mas o trabalho vai se desfazendo.
 func tick(delta: float) -> void:
 	if not _worked and progress > 0.0:
 		progress = maxf(0.0, progress - delta * 0.6)
+	_eager = move_toward(_eager, 1.0 if calling else 0.0, delta * 5.0)
 	_worked = false

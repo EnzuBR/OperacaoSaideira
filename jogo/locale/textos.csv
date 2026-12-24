@@ -122,6 +122,10 @@ QUIT,Cansou de esperar,Tired of waiting
 SAVED,Salvou!,Saved!
 TAPED,Fita crepe!,Taped up!
 MINUS_CASCO,-1 casco,-1 bottle
+PLUS_CASCO,+1 casco,+1 bottle
+PLUS_CASCOS,+%d cascos,+%d bottles
+PHEW,Ufa!,Phew!
+KICK_OFF,TÁ CHEGANDO GENTE!,HERE COMES THE CROWD!
 GOAL,GOOOL!,GOOOAL!
 GOAL_MISSED,O sinal caiu na hora do gol,The signal dropped right on the goal
 LAST_CALL,SAIDEIRA! Tudo vale o dobro,LAST CALL! Double points
@@ -150,11 +154,20 @@ VERB_SERVE,Servir,Serve
 VERB_GIVE,Dar,Give
 VERB_FREE,Resgatar,Rescue
 VERB_PET,Carinho (segure),Pet (hold)
-TIP_TAKE,{act} no isopor: pegue uma gelada. Cabem três na mão.,{act} at the cooler: grab a cold one. You can carry three.
-TIP_SERVE,"Leve para quem está pedindo, antes que esquente.","Take it to whoever is asking, before it warms up."
-TIP_PICK,"Bebeu, largou o casco no chão. Recolha com {act}.","Done drinking, bottle on the floor. Pick it up with {act}."
-TIP_RETURN,Leve o casco para a cesta: o bar troca por uma cheia.,Take the empty to the basket: the bar swaps it for a full one.
-TIP_CHILL,A cerveja sobe quente. Ponha no isopor para gelar.,Refills come up warm. Put them in the cooler to chill.
+HINT_TAKE_COLD_1,A gelada tá no isopor!,Cold ones are in the cooler!
+HINT_TAKE_COLD_2,Abre esse isopor!,Crack that cooler open!
+HINT_SERVE_1,"Aqui, ó!",Over here!
+HINT_SERVE_2,Essa é pra mim?,Is that one for me?
+HINT_PICK_1,Junta os cascos do chão!,Grab the empties off the floor!
+HINT_PICK_2,Casco no chão não vira cerveja!,Empties on the floor won't refill themselves!
+HINT_RETURN_1,Casco vai na cesta!,Empties go in the basket!
+HINT_RETURN_2,Põe na cesta que o bar manda cheia!,Basket it! The bar sends a full one back!
+HINT_TRADE_1,Troca na cesta!,Swap it at the basket!
+HINT_TAKE_FULL_1,Subiu cerveja na cesta!,Beer's up! It's in the basket!
+HINT_TAKE_FULL_2,A cesta chegou cheia!,That basket came back full!
+HINT_CHILL_1,Quente não! Põe no isopor.,Not warm! Put it in the cooler.
+HINT_CHILL_2,Gela isso aí primeiro!,Chill that first!
+HINT_SWAP_1,Troca pela que já gelou!,Swap it for a cold one!
 TIP_UNCLE,"O tio fareja gelada na mão dos outros. Corra, ou dê uma para ele sossegar.","Uncle can smell a cold one in your hands. Run, or give him one."
 TIP_AUNT,A tia puxou conversa: balance o direcional para escapar.,Auntie wants to chat: wiggle left and right to escape.
 TIP_BROTHER,O cunhado mexe no que não deve. Um esbarrão com {dash} resolve.,Your brother-in-law tampers with things. A bump with {dash} fixes it.
@@ -166,7 +179,6 @@ TIP_QUIT,Quem cansa de esperar leva um casco embora. Recupere com {dash}.,Guests
 TIP_CONGA,O trenzinho não para nem para beber: sirva andando ou jogue.,The conga won't even stop for a beer: serve on the move or throw it.
 TIP_LAST_CALL,Últimos 30 segundos: todo mundo pede e tudo vale o dobro.,Last 30 seconds: everyone orders and everything counts double.
 TIP_GRILL,"Espere o marcador ficar verde. Passou disso, queima.","Wait for the marker to turn green. Past that, it burns."
-TIP_DASH,{dash} dá uma arrancada. Em cima de poça é tombo.,{dash} to dash. Over a puddle you'll slip.
 TIP_THROW,"{throw} joga o que está na mão: segure para mirar, solte para jogar.","{throw} to throw what you carry: hold to aim, release to let go."
 BARK_HEY,Ei! Devolve!,Hey! Give it back!
 BARK_BREAK,Êêêêê!,Heeey!

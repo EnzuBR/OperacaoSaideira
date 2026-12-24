@@ -14,14 +14,17 @@ const PULLEY := preload("res://art/coisas/roldana.png")
 
 var where := Where.HOME
 var items: Array[Item] = []
+var touch: Touch
 
 var _timer := 0.0
 var _since := 0.0
+## Quanto dura a viagem em curso.
+var _trip := 1.0
 
 
 func setup() -> void:
 	party.baskets.append(self)
-	reach(36.0, _check, _use, 0.0, Vector2(0, -2))
+	touch = reach(36.0, _check, _use, 0.0, Vector2(0, -2))
 
 
 func free_room() -> int:
@@ -47,24 +50,30 @@ func _physics_process(delta: float) -> void:
 		return
 	_timer -= delta
 	_since += delta
+	if touch.calling and randf() < delta * 5.0:
+		party.fx.sparkle(global_position + Vector2(randf_range(-16, 16), -26), Ui.GOLD)
+	# No esquenta a cesta não faz cerimônia: desce com o primeiro casco e volta logo.
+	var patience := 0.9 if party.warm_up else 2.4
 	match where:
 		Where.HOME:
 			var empties := count(Item.Kind.EMPTY)
 			var full := count(Item.Kind.BEER)
-			if empties > 0 and ((empties >= 3 and _since > 0.5 and full == 0) or (_since > 2.4 and full == 0) or items.size() == ROOM and empties >= 4):
+			if empties > 0 and ((empties >= 3 and _since > 0.5 and full == 0) or (_since > patience and full == 0) or items.size() == ROOM and empties >= 4):
 				where = Where.LEAVING
 				_timer = HOIST
+				_trip = 3.2 if party.warm_up else party.mods.basket_trip
 				Audio.play("cesta_desce", -3.0)
 		Where.LEAVING:
 			if _timer <= 0.0:
 				where = Where.AWAY
-				_timer = maxf(0.6, party.mods.basket_trip - HOIST * 2.0)
+				_timer = maxf(0.6, _trip - HOIST * 2.0)
 		Where.AWAY:
 			if _timer <= 0.0:
 				for item in items:
 					if item.kind == Item.Kind.EMPTY:
 						item.kind = Item.Kind.BEER
 						item.chill = 0.0
+				party.restock(self)
 				where = Where.COMING
 				_timer = HOIST
 				Audio.play("cesta_sobe", -3.0)
@@ -125,11 +134,10 @@ func do_catch(item: Item, _thrower: Player) -> void:
 func trip_left() -> float:
 	if where == Where.HOME:
 		return 0.0
-	var total := party.mods.basket_trip
 	match where:
-		Where.LEAVING: return (_timer + total - HOIST) / total
-		Where.AWAY: return (_timer + HOIST) / total
-	return _timer / total
+		Where.LEAVING: return (_timer + _trip - HOIST) / _trip
+		Where.AWAY: return (_timer + HOIST) / _trip
+	return _timer / _trip
 
 
 func _draw_top() -> void:
@@ -144,7 +152,7 @@ func _draw_top() -> void:
 	c.draw_line(Vector2(-22, -78), Vector2(-6, -93), Ui.INK, 4.0)
 	c.draw_line(Vector2(-22, -78), Vector2(-6, -93), Color("8a93a8"), 2.0)
 	c.draw_texture(PULLEY, Vector2(-12, -103))
-	var rise := 0.0
+	var rise := touch.hop() * 8.0 if where == Where.HOME else 0.0
 	var behind := false
 	match where:
 		Where.LEAVING:

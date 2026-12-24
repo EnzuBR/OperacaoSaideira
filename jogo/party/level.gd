@@ -22,6 +22,10 @@ extends Node2D
 @export var hour_end := 19.0
 @export var seconds := 150.0
 
+## Geladas na laje antes de a festa valer: o relógio espera a primeira volta do casco.
+## Zero: a fase já começa com o tempo correndo.
+@export var opening := Vector2i.ZERO
+
 @export_group("Convidados")
 @export var guests_start := Vector2i(2, 3)
 @export var guests_max := Vector2i(4, 6)
@@ -62,6 +66,12 @@ func door() -> Vector2:
 
 func start(player: int) -> Vector2:
 	return get_node("Inicio%d" % (player + 1)).global_position
+
+
+## No esquenta a turma ocupa os lugares na ordem da cena, para o primeiro casco cair no
+## caminho entre o isopor e a cesta.
+func opening_spot(turn: int) -> Spot:
+	return $Lugares.get_child(turn)
 
 
 func spots() -> Array[Spot]:

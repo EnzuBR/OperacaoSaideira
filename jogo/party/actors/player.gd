@@ -290,6 +290,7 @@ func _start_dash() -> void:
 	pile.kick(-_dash_way.x * 4.0)
 	Audio.play("arrancada", -4.0)
 	_party.fx.dust(position, _dash_way * 2.0)
+	_party.used("DASH")
 
 
 ## Balançar o direcional solta da tia. Qualquer botão ajuda um pouco.
@@ -354,6 +355,9 @@ func _best_touch(verb: String) -> Touch:
 		var score := distance - touch.priority * 4.0 - 7.0 * facing.dot(way.normalized())
 		if touch == target:
 			score -= 5.0
+		# Oferecer o que vai ser recusado fica para quando não há nada melhor por perto.
+		if possible == "SERVE" and not touch.node.can_catch(stack[find(touch.node.want)]):
+			score += 60.0
 		if score < best_score:
 			best_score = score
 			best = touch

@@ -93,6 +93,10 @@ func think(delta: float) -> void:
 				timer = 0.5
 
 
+func hunting(player: Player) -> bool:
+	return doing == Doing.CHASE and _prey == player
+
+
 func _smell() -> Player:
 	var best: Player = null
 	for player in party.players:

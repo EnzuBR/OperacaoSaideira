@@ -44,12 +44,14 @@ func _physics_process(delta: float) -> void:
 		item.kind = Item.Kind.BURNT
 	if item.is_food() and age > 26.0:
 		queue_free()
+	if touch.calling and randf() < delta * 5.0:
+		Party.now.fx.sparkle(position, Ui.GOLD)
 	queue_redraw()
 
 
 func _draw() -> void:
 	draw_texture_rect(Npc.SHADOW, Rect2(-11, -3, 22, 6), false)
-	var lift := absf(sin(_hop * PI * 2.0)) * 5.0 * _hop
+	var lift := maxf(absf(sin(_hop * PI * 2.0)) * 5.0 * _hop, touch.hop() * 5.0)
 	# Deitada: o meio da garrafa fica no ponto do chão.
 	item.draw(self, Vector2(-10.0 * signf(tilt), -3.0 - lift), tilt)
 	if item.is_food() and item.kind != Item.Kind.BURNT:
