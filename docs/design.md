@@ -71,7 +71,31 @@ Nos últimos 30 segundos de toda fase é a **saideira**: todos pedem ao mesmo te
 | 5. Abaixa esse som | 22h30 | Duas lajes ligadas por uma tábua, e a vizinha | 7 |
 | 6. A última, mesmo | 00h00 | Temporal e amanhecer, com tudo junto | 9 |
 
-Chegar ao fim já vale uma estrela; as outras duas vêm da pontuação. A primeira fase só começa a contar o tempo depois da primeira entrega.
+Chegar ao fim já vale uma estrela; as outras duas vêm da pontuação.
+
+## Aprender jogando
+
+Dá para entrar na primeira fase sem saber nada. Ela abre num **esquenta** que mostra a volta inteira do casco sem parar o jogo e sem caixa de texto:
+
+1. A pessoa já entra andando. As teclas estão riscadas de giz no chão, perto dos pés; com controle, o desenho vira um direcional.
+2. O bar mandou só 3 garrafas (4 em dupla), todas geladas e a um passo de quem joga. Um convidado pede, e os outros esperam a primeira entrega.
+3. Servidas as geladas, o isopor está vazio e os cascos estão no chão. O caminho que sobra é a cesta, com uma placa que mostra a troca. Ela volta com o resto do engradado.
+4. Quando a primeira cerveja trocada entra no isopor, a volta está completa: chega mais gente, o relógio desce e a festa começa a valer.
+
+No esquenta o relógio espera, ninguém desiste e garrafa não quebra. Também não adianta enrolar para juntar pontos: só existem aquelas geladas.
+
+A ajuda vem em degraus, e só até onde a pessoa precisa (`party/hud/coach.gd`):
+
+| Quando | O que acontece |
+| --- | --- |
+| Sempre | O que serve para a mão de quem joga quica no ritmo do pagode |
+| 5,5 segundos sem avançar | Um convidado dá a dica em voz alta |
+| 11 segundos sem avançar | Uma seta aponta o lugar |
+| O tio vem atrás | Aparece a tecla da arrancada |
+
+Fora do esquenta, tudo isso some assim que a pessoa usa cada verbo algumas vezes. As novidades das outras fases ganham uma frase no alto da tela, uma vez só.
+
+Depois disso a primeira fase aperta de verdade: a lotação sobe, o tio chega no último minuto e a terceira estrela pede sequência alta e uma boa saideira.
 
 ## Só mais uma
 
@@ -91,6 +115,8 @@ Os números foram ajustados com robôs que usam os mesmos botões de uma pessoa,
 - Quem está aprendendo termina as duas primeiras fases sempre e pode perder a partir da terceira.
 - A segunda estrela é o resultado de um jogo regular; a terceira pede sequência alta e saideira bem aproveitada.
 - No modo sem fim, os robôs param em média entre as rodadas 6 e 10; em dupla se vai um pouco mais longe.
+
+A abertura da primeira fase tem um robô só para ela: ele não conhece as regras e vai apenas até o que está chamando a atenção. Se ele trava, a abertura não está ensinando.
 
 ## Som
 
