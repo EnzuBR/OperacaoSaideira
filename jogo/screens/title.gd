@@ -44,8 +44,7 @@ func _build() -> void:
 		_show_lock(_endless)
 	_menu.add("OPTIONS", _options)
 	_menu.add("CREDITS", func() -> void: Game.go("credits"))
-	if not OS.has_feature("web"):
-		_menu.add("QUIT_GAME", Game.leave)
+	_menu.add("QUIT_GAME", Game.leave)
 	add_child(_menu)
 	_menu.ready_up(_start)
 

@@ -71,8 +71,7 @@ func _input(event: InputEvent) -> void:
 			return
 		if event.pressed and (event.physical_keycode == KEY_F11 or (event.alt_pressed and event.physical_keycode == KEY_ENTER)):
 			get_viewport().set_input_as_handled()
-			if not OS.has_feature("web"):
-				Save.set_setting("fullscreen", not Save.setting("fullscreen"))
+			Save.set_setting("fullscreen", not Save.setting("fullscreen"))
 			return
 		var code := key_code(event)
 		if event.pressed:
@@ -82,7 +81,7 @@ func _input(event: InputEvent) -> void:
 		else:
 			_keys.erase(code)
 			if event.physical_keycode == KEY_SHIFT and event.location == KEY_LOCATION_UNSPECIFIED:
-				# Alguns navegadores não dizem de que lado foi: solta os dois.
+				# Nem todo teclado diz de que lado foi: solta os dois.
 				_keys.erase(RIGHT_SHIFT)
 	elif event is InputEventJoypadButton and event.pressed:
 		using_pad = true
@@ -164,8 +163,7 @@ func key_name(code: int) -> String:
 		KEY_ENTER: return "Enter"
 		KEY_PERIOD: return tr("KEY_DOT")
 		KEY_KP_0: return "Num 0"
-	# O navegador não sabe dizer qual letra está em cada posição do teclado.
-	var knows := not DisplayServer.get_name() in ["headless", "web"]
+	var knows := DisplayServer.get_name() != "headless"
 	var shown := DisplayServer.keyboard_get_keycode_from_physical(code) if knows else code
 	return OS.get_keycode_string(shown if shown != KEY_NONE else code)
 

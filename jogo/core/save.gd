@@ -38,7 +38,7 @@ func _ready() -> void:
 func load_file() -> void:
 	data = DEFAULTS.duplicate(true)
 	# Quem abre o jogo pronto espera tela cheia; quem testa pelo editor, uma janela.
-	data.settings.fullscreen = OS.has_feature("template") and not OS.has_feature("web")
+	data.settings.fullscreen = OS.has_feature("template")
 	# O computador pode cair no meio de uma gravação: vale a primeira que abrir inteira.
 	for path: String in [PATH, PATH + ".novo", PATH + ".antes"]:
 		if not FileAccess.file_exists(path):
@@ -85,7 +85,7 @@ func apply_settings() -> void:
 	_volume("Master", setting("volume"))
 	_volume("Music", setting("music"))
 	_volume("Effects", setting("effects"))
-	if DisplayServer.get_name() == "headless" or OS.has_feature("web"):
+	if DisplayServer.get_name() == "headless":
 		return
 	var window := get_window()
 	window.min_size = Vector2i(960, 540)
@@ -109,7 +109,7 @@ func _smooth_motion() -> void:
 func _guess_lang() -> String:
 	if OS.get_locale_language() == "pt":
 		return "pt_BR"
-	if not DisplayServer.get_name() in ["headless", "web"]:
+	if DisplayServer.get_name() != "headless":
 		for i in DisplayServer.keyboard_get_layout_count():
 			if DisplayServer.keyboard_get_layout_language(i).begins_with("pt"):
 				return "pt_BR"
@@ -118,7 +118,7 @@ func _guess_lang() -> String:
 
 ## Fora da tela cheia, a janela abre no maior múltiplo inteiro do jogo que couber no monitor.
 func _open_window() -> void:
-	if not OS.has_feature("template") or OS.has_feature("web") or DisplayServer.get_name() == "headless":
+	if not OS.has_feature("template") or DisplayServer.get_name() == "headless":
 		return
 	var window := get_window()
 	# Desconta a moldura e a barra de título.

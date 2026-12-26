@@ -44,12 +44,11 @@ F11 ou Alt+Enter liga e desliga a tela cheia. As teclas podem ser trocadas em **
 
 O jogo é feito em **Godot 4.7.2**. Abra `jogo/project.godot` no editor e pressione F5.
 
-As exportações para Windows, Linux e navegador já estão configuradas em **Projeto > Exportar**. Pela linha de comando:
+As exportações para Windows e Linux já estão configuradas em **Projeto > Exportar**. Pela linha de comando:
 
 ```
 godot --headless --path jogo --import
 godot --headless --path jogo --export-release Windows
-godot --headless --path jogo --export-release Web
 ```
 
 Os arquivos saem em `jogo/build/`.
@@ -69,7 +68,6 @@ O primeiro confere se todos os scripts e cenas abrem. O segundo põe robôs para
 | --- | --- |
 | `jogo/` | O projeto do Godot |
 | `docs/design.md` | Regras, personagens e o motivo das escolhas |
-| `Assets/`, `Packages/`, `ProjectSettings/` | A primeira versão, feita em Unity 6000.3.26f1 para a disciplina Jogos Digitais |
 
 ## Créditos
 
@@ -77,5 +75,3 @@ O primeiro confere se todos os scripts e cenas abrem. O segundo põe robôs para
 - **Shrikhand:** Jonny Pinhorn. Licença SIL Open Font License 1.1. Usada só para desenhar o logotipo.
 - **Godot Engine:** Juan Linietsky, Ariel Manzur e colaboradores. Licença MIT.
 - Arte, música e efeitos produzidos para este projeto, sem amostras externas.
-
-Na versão em Unity: **Tiny5** (The Tiny5 Project Authors) e **Chakra Petch** (The Chakra Petch Project Authors), ambas SIL OFL 1.1, com as licenças em `Assets/Saideira/Fonts/`, e o [tutorial da disciplina](https://slender-ceder-1da.notion.site/Tutorial-Introdu-o-R-pida-1a6d1ae1773780a7a59cf823a8b599ec) como base de aprendizado.

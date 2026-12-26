@@ -24,7 +24,6 @@ boot_splash/show_image=false
 [audio]
 
 buses/default_bus_layout="res://audio/buses.tres"
-general/default_playback_type.web=0
 
 [autoload]
 
